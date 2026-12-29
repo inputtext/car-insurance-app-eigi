@@ -101,7 +101,7 @@ function CarScene(props: CarSceneProps) {
     <>
       <ambientLight intensity={1.7} />
       <hemisphereLight args={["#fff6e8", "#c99a68", 1.6]} />
-      <directionalLight position={[4, 7, 5]} intensity={3.0} castShadow />
+      <directionalLight position={[4, 7, 5]} intensity={2.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} />
       <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#ffd9a8" />
       <pointLight position={[0, 4, 2]} intensity={0.9} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} receiveShadow>
@@ -227,13 +227,16 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [5.15, 2.65, 5.85], fov: 34, near: 0.1, far: 60 }}
+        camera={{ position: [5.15, 2.65, 5.85], fov: 30, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl, scene }) => {
-          gl.toneMappingExposure = 1.15;
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.12;
+          gl.outputColorSpace = THREE.SRGBColorSpace;
+          gl.shadowMap.type = THREE.PCFSoftShadowMap;
           const pmrem = new THREE.PMREMGenerator(gl);
           scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-          scene.environmentIntensity = 0.55;
+          scene.environmentIntensity = 0.85;
         }}
         fallback={<div className="vehicle-3d-fallback">3D preview is not available in this browser.</div>}
       >

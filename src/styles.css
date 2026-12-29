@@ -135,8 +135,8 @@ button, input, select { accent-color: var(--orange); }
 .gauge-tick.hot { stroke: #d94f2a; opacity: .9; }
 .gauge-tick.hot.active { stroke: #c93a1e; opacity: 1; }
 .gauge-label { fill: #8a725c; font-size: 11px; font-weight: 600; }
-.gauge-needle { stroke: var(--dark); stroke-width: 2.6; stroke-linecap: round; transition: all .45s cubic-bezier(.2,.8,.2,1); }
-.gauge-needle-dot { fill: var(--dark); transition: all .45s cubic-bezier(.2,.8,.2,1); }
+.gauge-needle { stroke: var(--dark); stroke-width: 2.6; stroke-linecap: round; }
+.gauge-needle-dot { fill: var(--dark); }
 .gauge-score {
   position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 1px;
