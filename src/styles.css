@@ -721,3 +721,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .premium-reveal, .premium-reveal-dot { animation: none; }
 }
+
+/* ---------- Edge-to-edge full-screen landing (reference layout) ---------- */
+.app-shell { max-width: none; padding: 0; }
+.topbar {
+  position: absolute; z-index: 20; top: 0; left: 0; right: 0;
+  padding: 18px clamp(18px, 2.4vw, 40px);
+}
+.landing {
+  min-height: 100svh;
+  border-radius: 0;
+  padding-top: 84px;
+}
+.landing-grid { padding: 10px clamp(18px, 2.4vw, 40px) 26px; }
+.premium-strip { padding-left: clamp(18px, 2.4vw, 40px); padding-right: clamp(18px, 2.4vw, 40px); }
+.entry { padding-left: clamp(18px, 2.4vw, 40px); padding-right: clamp(18px, 2.4vw, 40px); }
+.page-footer { padding-left: clamp(18px, 2.4vw, 40px); padding-right: clamp(18px, 2.4vw, 40px); }
+@media (max-width: 720px) {
+  .topbar { padding: 14px 16px; }
+  .landing { padding-top: 76px; }
+  .landing-grid { padding: 6px 16px 20px; }
+  .premium-strip, .entry, .page-footer { padding-left: 16px; padding-right: 16px; }
+}
