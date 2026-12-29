@@ -9,7 +9,7 @@ import {
   type WheelEvent,
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, Html } from "@react-three/drei";
+import { ContactShadows, Float } from "@react-three/drei";
 import * as Slider from "@radix-ui/react-slider";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -121,9 +121,6 @@ function CarScene(props: CarSceneProps) {
             yaw={props.yaw}
             dragging={props.dragging}
           />
-          <Html position={[0, 1.85, 0]} center distanceFactor={9} occlude={false}>
-            <span className="car-html-label">Simulated · 3D</span>
-          </Html>
         </Float>
       ) : null}
       <ContactShadows position={[0, 0.02, 0]} opacity={0.42} scale={9} blur={2.4} far={2.2} color="#5a3418" />
