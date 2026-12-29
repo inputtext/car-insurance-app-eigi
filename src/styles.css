@@ -1061,3 +1061,23 @@ html[data-theme="dark"] .compare-tab-note { color: #c9b8a3; }
   animation: detail-in .3s ease both;
 }
 .card-detail-backdrop { border: 0; }
+
+/* ---------- Compact drag-scrollable model selector ---------- */
+.model-selector-wrap { display: flex; align-items: center; gap: 6px; }
+.model-selector {
+  flex: 1; cursor: grab; scroll-behavior: smooth;
+  scrollbar-width: thin; scrollbar-color: #e05f2a66 transparent;
+}
+.model-selector:active { cursor: grabbing; }
+.model-selector::-webkit-scrollbar { display: block; height: 4px; }
+.model-selector::-webkit-scrollbar-thumb { background: #e05f2a66; border-radius: 99px; }
+.model-chip { padding: 8px 12px; min-height: 44px; border-radius: 13px; }
+.model-chip strong { font-size: 11.5px; }
+.model-chip small { font-size: 10px; }
+.model-scroll-btn {
+  flex: none; width: 30px; height: 44px; border: 1px solid #ecdcc2; border-radius: 12px;
+  background: #fffdf9; color: #6f5136; font-size: 19px; cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.model-scroll-btn:hover { background: #f6a24b; color: #211912; transform: scale(1.06); }
+html[data-theme="dark"] .model-scroll-btn { background: #171310; border-color: #ffffff1a; color: #ffe3c2; }
