@@ -54,14 +54,35 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
           const el = e.currentTarget;
           el.dataset.dragX = String(e.clientX);
           el.dataset.scrollX = String(el.scrollLeft);
-          el.setPointerCapture(e.pointerId);
+          delete el.dataset.dragging;
         }}
         onPointerMove={(e) => {
           const el = e.currentTarget;
           if (el.dataset.dragX === undefined) return;
-          el.scrollLeft = Number(el.dataset.scrollX) - (e.clientX - Number(el.dataset.dragX));
+          const dx = e.clientX - Number(el.dataset.dragX);
+          if (!el.dataset.dragging && Math.abs(dx) < 6) return;
+          if (!el.dataset.dragging) {
+            el.dataset.dragging = "1";
+            el.setPointerCapture(e.pointerId);
+          }
+          el.scrollLeft = Number(el.dataset.scrollX) - dx;
         }}
-        onPointerUp={(e) => { delete e.currentTarget.dataset.dragX; }}
+        onPointerUp={(e) => {
+          const el = e.currentTarget;
+          const wasDragging = !!el.dataset.dragging;
+          delete el.dataset.dragX;
+          delete el.dataset.dragging;
+          if (wasDragging) {
+            el.dataset.suppressClick = "1";
+            window.setTimeout(() => delete el.dataset.suppressClick, 80);
+          }
+        }}
+        onClickCapture={(e) => {
+          if (e.currentTarget.dataset.suppressClick) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
       >
         {CAR_MODELS.map((model) => (
           <button
