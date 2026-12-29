@@ -13,7 +13,7 @@
   --dark: #1a140f;
 }
 * { box-sizing: border-box; }
-html { min-width: 320px; background: #f2eadf; scroll-behavior: smooth; }
+html { min-width: 320px; background: #f2eadf; }
 body {
   margin: 0;
   min-width: 320px;
