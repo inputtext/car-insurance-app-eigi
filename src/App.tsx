@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Lenis from "lenis";
 import barba from "@barba/core";
+import { Car, Moon, Sun } from "lucide-react";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Switch from "@radix-ui/react-switch";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -119,7 +120,7 @@ function App() {
       <div className="tracing-beam" aria-hidden="true"><span /></div>
       <header className="topbar">
         <a className="brand" href="/" aria-label="Eigi Motor home">
-          <span className="brand-symbol" aria-hidden="true">◉</span>
+          <span className="brand-symbol" aria-hidden="true"><Car size={17} /></span>
           <span>eigi motor</span>
         </a>
 
@@ -144,7 +145,7 @@ function App() {
             All quotes are simulated — no real providers
           </Tooltip.Content></Tooltip.Portal></Tooltip.Root></Tooltip.Provider>
           <Switch.Root className="theme-toggle" checked={dark} onCheckedChange={setDark} aria-label="Dark AMOLED mode">
-            {dark ? "☀" : "☾"}
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
           </Switch.Root>
           <span className="profile-avatar" aria-label="Demo profile">E</span>
         </div>
