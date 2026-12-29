@@ -1,12 +1,19 @@
-import { useMemo, useRef } from "react";
+import {
+  useMemo,
+  useRef,
+  type KeyboardEvent,
+  type MutableRefObject,
+  type PointerEvent,
+  type WheelEvent,
+} from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 interface CarSceneProps {
-  yaw: React.MutableRefObject<number>;
-  pitch: React.MutableRefObject<number>;
-  distance: React.MutableRefObject<number>;
-  dragging: React.MutableRefObject<boolean>;
+  yaw: MutableRefObject<number>;
+  pitch: MutableRefObject<number>;
+  distance: MutableRefObject<number>;
+  dragging: MutableRefObject<boolean>;
 }
 
 function makeSideWindow(points: [number, number][]) {
@@ -58,7 +65,13 @@ function Wheel({ x, z }: { x: number; z: number }) {
   );
 }
 
-function CarModel({ yaw }: { yaw: React.MutableRefObject<number> }) {
+function CarModel({
+  yaw,
+  dragging,
+}: {
+  yaw: MutableRefObject<number>;
+  dragging: MutableRefObject<boolean>;
+}) {
   const carRef = useRef<THREE.Group>(null);
 
   const bodyShape = useMemo(() => {
@@ -91,6 +104,7 @@ function CarModel({ yaw }: { yaw: React.MutableRefObject<number> }) {
   );
 
   useFrame((_, delta) => {
+    if (!dragging.current) yaw.current += delta * 0.13;
     if (carRef.current) carRef.current.rotation.y = yaw.current;
   });
 
@@ -225,7 +239,7 @@ function CarScene(props: CarSceneProps) {
         <circleGeometry args={[2.5, 64]} />
         <meshBasicMaterial color="#b8d9ef" transparent opacity={0.15} />
       </mesh>
-      <CarModel yaw={props.yaw} />
+      <CarModel yaw={props.yaw} dragging={props.dragging} />
       <CameraRig pitch={props.pitch} distance={props.distance} />
     </>
   );
@@ -238,14 +252,14 @@ export function Vehicle3DViewer() {
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
 
-  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
     dragging.current = true;
     lastPointer.current = { x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
-  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (!dragging.current) return;
     const deltaX = event.clientX - lastPointer.current.x;
     const deltaY = event.clientY - lastPointer.current.y;
@@ -254,19 +268,19 @@ export function Vehicle3DViewer() {
     lastPointer.current = { x: event.clientX, y: event.clientY };
   }
 
-  function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+  function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
     dragging.current = false;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
   }
 
-  function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
+  function handleWheel(event: WheelEvent<HTMLDivElement>) {
     event.preventDefault();
     distance.current = THREE.MathUtils.clamp(distance.current + event.deltaY * 0.006, 5.4, 9.2);
   }
 
-  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowLeft") yaw.current -= 0.16;
     else if (event.key === "ArrowRight") yaw.current += 0.16;
     else if (event.key === "ArrowUp") pitch.current = THREE.MathUtils.clamp(pitch.current - 0.06, -0.3, 0.38);
