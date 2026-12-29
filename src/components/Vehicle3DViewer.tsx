@@ -101,7 +101,7 @@ function CarScene(props: CarSceneProps) {
     <>
       <ambientLight intensity={1.7} />
       <hemisphereLight args={["#fff6e8", "#c99a68", 1.6]} />
-      <directionalLight position={[4, 7, 5]} intensity={2.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} />
+      <directionalLight position={[4, 7, 5]} intensity={2.6} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0002} />
       <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#ffd9a8" />
       <pointLight position={[0, 4, 2]} intensity={0.9} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} receiveShadow>
@@ -136,8 +136,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
 
   useEffect(() => {
     let cancelled = false;
-    setSwiftScene(null);
-    setAssetStatus("loading");
+    setAssetStatus((prev) => (prev === "loaded" ? "loaded" : "loading"));
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -226,7 +225,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
     >
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.75]}
         camera={{ position: [5.15, 2.65, 5.85], fov: 30, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl, scene }) => {

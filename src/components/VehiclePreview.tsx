@@ -1,5 +1,6 @@
 import type { VehicleDetails } from "../types/quote";
 import { Vehicle3DViewer } from "./Vehicle3DViewer";
+import { useEffect } from "react";
 import { CAR_MODELS, type CarModelOption } from "../data/carModels";
 
 interface VehiclePreviewProps {
@@ -9,6 +10,17 @@ interface VehiclePreviewProps {
 }
 
 export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: VehiclePreviewProps) {
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const handle = idle(() => {
+      for (const model of CAR_MODELS) {
+        if (model.id !== selectedModel.id) void fetch(model.file).catch(() => undefined);
+      }
+    });
+    return () => window.cancelIdleCallback?.(handle as number);
+    // Preload once after first paint so switching cars never blocks.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const coverLabel =
     vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party only";
   const fuelLabel = vehicle.fuelType
@@ -27,7 +39,7 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
 
       <div className="car-stage car-stage-3d">
         <span className="stage-glow" />
-        <Vehicle3DViewer key={selectedModel.id} modelUrl={selectedModel.file} />
+        <Vehicle3DViewer modelUrl={selectedModel.file} />
       </div>
 
       <div className="model-selector" role="radiogroup" aria-label="Choose a car model">
