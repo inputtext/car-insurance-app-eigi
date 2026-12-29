@@ -262,7 +262,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
         </div>
 
         <div className="landing-center">
-          <h1>Coverage Score</h1>
+          <h1 className="split-text" aria-label="Coverage Score">{"Coverage Score".split("").map((c,i)=>(<span key={i} style={{animationDelay:`${i*45}ms`}} aria-hidden="true">{c===" "?"\u00a0":c}</span>))}</h1>
           <p className="landing-sub">
             {vehicle.vehicleModel || "Your car"} · {coverLabel.toLowerCase()} cover · updated live
           </p>
@@ -295,7 +295,9 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
               <strong>Enter details ↓</strong>
             </div>
           </div>
-          <a className="landing-cta" href="#entry">
+          <a className="landing-cta magnet" href="#entry"
+            onMouseMove={(e)=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.25}px,${(e.clientY-r.top-r.height/2)*0.35}px)`;}}
+            onMouseLeave={(e)=>{e.currentTarget.style.transform="";}}>
             Enter your car details <span aria-hidden="true">↓</span>
           </a>
         </div>
