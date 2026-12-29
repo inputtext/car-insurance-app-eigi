@@ -440,3 +440,114 @@ button, input, select { accent-color: var(--orange); }
   .vehicle-3d-viewer, .vehicle-3d-viewer.model-loaded canvas { animation: none; }
 }
 
+
+/* ---------- Premium entry redesign: blended gradient, no hard borders ---------- */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+body {
+  background:
+    radial-gradient(ellipse 55% 40% at 78% 8%, #f2a0a84d, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 0%, #f9d9b8, transparent 68%),
+    radial-gradient(ellipse 50% 38% at 12% 88%, #f7c18440, transparent 70%),
+    linear-gradient(180deg, #f8efe0 0%, #f4e7d2 55%, #f1dfc4 100%);
+}
+.entry {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 64px 0 40px;
+}
+.entry-intro h2 { font-weight: 640; letter-spacing: -2.4px; }
+.page-badge { border-color: transparent; background: #ffffff8c; backdrop-filter: blur(10px); box-shadow: 0 10px 30px #7c4a1e12; }
+.workspace-card {
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 1.08fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  overflow: visible;
+  border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.form-pane {
+  padding: clamp(28px, 3vw, 44px);
+  border-radius: 30px;
+  background: linear-gradient(160deg, #fffdf9d9, #fdf3e3b8);
+  box-shadow: 0 30px 80px #7c4a1e14, inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(14px);
+}
+.vehicle-preview {
+  padding: clamp(28px, 3vw, 44px);
+  border: 0; border-radius: 30px;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 36%, #f59a3c59, transparent 72%),
+    radial-gradient(ellipse 55% 40% at 82% 18%, #f2a0a84d, transparent 70%),
+    linear-gradient(165deg, #fdf3e2, #f7e3c6);
+  box-shadow: 0 30px 80px #7c4a1e17, inset 0 1px 0 #ffffff;
+}
+.form-heading h2, .preview-heading h2 { font-weight: 640; letter-spacing: -1px; }
+.field input, .field select {
+  height: 54px; padding: 0 18px;
+  border: 1px solid #ffffff; border-radius: 16px;
+  background: #ffffffb3; font-size: 14.5px; font-weight: 540;
+  box-shadow: 0 8px 24px #7c4a1e0d, inset 0 1px 0 #fff;
+  backdrop-filter: blur(8px);
+}
+.field input:focus, .field select:focus {
+  border-color: #f6a24b; background: #fff;
+  box-shadow: 0 0 0 4px #f6a24b26, 0 12px 28px #7c4a1e14;
+}
+.field label { font-size: 12px; font-weight: 620; letter-spacing: .02em; }
+.section-rule { background: linear-gradient(90deg, transparent, #e5cda6, transparent); }
+.cover-option, .addon-option {
+  border: 1px solid #ffffff; border-radius: 18px; background: #ffffffa6;
+  box-shadow: 0 10px 26px #7c4a1e0d; backdrop-filter: blur(8px);
+}
+.cover-option:hover, .addon-option:hover { border-color: #f3cf9f; transform: translateY(-1px); }
+.cover-option.selected, .addon-option.selected {
+  border-color: #f6a24b;
+  background: linear-gradient(150deg, #fdf0dc, #fbe3c2);
+  box-shadow: 0 14px 32px #e05f2a1f;
+}
+.optional-pill { border-color: transparent; background: #ffffffa6; }
+.submit-button {
+  min-width: 210px; padding: 16px 22px; font-size: 14px; font-weight: 640;
+  box-shadow: 0 18px 38px #3a241326;
+}
+.car-stage-3d { min-height: clamp(340px, 44vh, 470px); }
+.vehicle-3d-viewer { height: clamp(340px, 44vh, 470px); border-radius: 24px; }
+.viewer-reset, .viewer-instructions {
+  border-color: transparent; background: #ffffffb8; backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px #7c4a1e14;
+}
+.viewer-zoom {
+  position: absolute; z-index: 3; right: 14px; bottom: 52px;
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  border-radius: 999px; background: #ffffffb8; backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px #7c4a1e14;
+}
+.viewer-zoom button {
+  width: 26px; height: 26px; border: 0; border-radius: 50%;
+  color: #fff7ec; background: var(--dark); font-size: 16px; line-height: 1; cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.viewer-zoom button:hover { transform: scale(1.1); background: #2c2016; }
+.viewer-zoom input[type="range"] { width: 92px; accent-color: var(--orange); cursor: pointer; }
+.vehicle-name { border-top: 0; border-bottom: 0; padding-bottom: 6px; }
+.preview-specs { gap: 10px; padding: 14px 0 18px; }
+.preview-spec {
+  padding: 13px 16px; border-radius: 16px;
+  background: #ffffff8c; backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.preview-note { border: 0; border-radius: 16px; background: #ffffff73; backdrop-filter: blur(8px); }
+.ready-panel { border: 0; border-radius: 22px; background: #eef6ecb8; backdrop-filter: blur(10px); }
+@media (max-width: 1080px) {
+  .workspace-card { grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr); }
+}
+@media (max-width: 860px) {
+  .workspace-card { grid-template-columns: 1fr; }
+  .entry { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .viewer-zoom { right: 10px; bottom: 50px; }
+  .viewer-zoom input[type="range"] { width: 64px; }
+  .car-stage-3d { min-height: 300px; }
+  .vehicle-3d-viewer { height: 300px; }
+}

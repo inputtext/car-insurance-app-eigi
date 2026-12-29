@@ -313,6 +313,7 @@ function CarScene(props: CarSceneProps) {
 export function Vehicle3DViewer() {
   const [swiftScene, setSwiftScene] = useState<THREE.Object3D | null>(null);
   const [assetStatus, setAssetStatus] = useState<"loading" | "loaded" | "missing">("loading");
+  const [zoomLevel, setZoomLevel] = useState(53);
   const yaw = useRef(-0.55);
   const pitch = useRef(0.04);
   const distance = useRef(7.1);
@@ -369,7 +370,7 @@ export function Vehicle3DViewer() {
 
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
     event.preventDefault();
-    distance.current = THREE.MathUtils.clamp(distance.current + event.deltaY * 0.006, 5.4, 9.2);
+    applyZoom(zoomLevel - event.deltaY * 0.08);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -381,10 +382,16 @@ export function Vehicle3DViewer() {
     event.preventDefault();
   }
 
+  function applyZoom(level: number) {
+    const clamped = THREE.MathUtils.clamp(level, 0, 100);
+    setZoomLevel(clamped);
+    distance.current = 9.2 - (clamped / 100) * 3.8;
+  }
+
   function resetView() {
     yaw.current = -0.55;
     pitch.current = 0.04;
-    distance.current = 7.1;
+    applyZoom(53);
   }
 
   return (
@@ -425,6 +432,15 @@ export function Vehicle3DViewer() {
       <button className="viewer-reset" type="button" onClick={resetView} aria-label="Reset 3D car view">
         <span aria-hidden="true">↺</span> Reset view
       </button>
+      <div className="viewer-zoom" aria-label="Zoom controls">
+        <button type="button" onClick={() => applyZoom(zoomLevel - 14)} aria-label="Zoom out">−</button>
+        <input
+          type="range" min={0} max={100} value={Math.round(zoomLevel)}
+          onChange={(event) => applyZoom(Number(event.target.value))}
+          aria-label="Zoom level"
+        />
+        <button type="button" onClick={() => applyZoom(zoomLevel + 14)} aria-label="Zoom in">+</button>
+      </div>
       <div className="viewer-instructions">
         <span className="viewer-drag-icon" aria-hidden="true">↔</span>
         Drag to rotate <span className="instruction-divider">·</span> Scroll to zoom
