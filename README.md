@@ -29,7 +29,14 @@ The viewer loads this local file:
 public/models/suzuki_swift.glb
 ```
 
-Create the `public/models` folder if it does not exist, then copy the optimized `suzuki_swift.glb` asset into it. The viewer checks for the file at startup. If it is not present, the procedural hatchback remains as a fallback so the Day 1 form continues to work.
+Download the optimized `suzuki_swift_optimized.glb` file from this chat, then run this from the project root in Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force public\\models | Out-Null
+Copy-Item "$HOME\\Downloads\\suzuki_swift_optimized.glb" "public\\models\\suzuki_swift.glb"
+```
+
+The viewer checks for the file at startup. If it is not present, the procedural hatchback remains as a fallback so the Day 1 form continues to work.
 
 The optimized model is reduced from the original Sketchfab download for a compact preview while preserving the original part/material structure and embedded texture. The viewer fits the model to the panel automatically.
 
