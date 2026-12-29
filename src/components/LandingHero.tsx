@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { VehicleDetails } from "../types/quote";
 
 /**
@@ -11,6 +12,35 @@ export function coverageScore(vehicle: VehicleDetails): number {
   const base = vehicle.coverType === "comprehensive" ? 74 : 38;
   const perAddOn = vehicle.coverType === "comprehensive" ? 4 : 2;
   return Math.min(98, base + vehicle.addOns.length * perAddOn);
+}
+
+
+/** Count-up like the reference loading sequence; re-animates when the score changes. */
+function useAnimatedScore(target: number): number {
+  const [display, setDisplay] = useState(0);
+  const fromRef = useRef(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      fromRef.current = target;
+      setDisplay(target);
+      return;
+    }
+    const from = fromRef.current;
+    const start = performance.now();
+    const duration = from === 0 ? 1400 : 700;
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const value = from + (target - from) * eased;
+      setDisplay(value);
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else fromRef.current = target;
+    };
+    const delay = window.setTimeout(() => { frame = requestAnimationFrame(tick); }, from === 0 ? 350 : 0);
+    return () => { window.clearTimeout(delay); cancelAnimationFrame(frame); fromRef.current = target; };
+  }, [target]);
+  return display;
 }
 
 function scoreLabel(score: number): string {
@@ -106,6 +136,7 @@ interface LandingHeroProps {
 
 export function LandingHero({ vehicle }: LandingHeroProps) {
   const score = coverageScore(vehicle);
+  const animatedScore = useAnimatedScore(score);
   const gaps = 4 - vehicle.addOns.length;
   const coverLabel = vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party";
   const fuelLabel = vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1);
@@ -150,10 +181,10 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             {vehicle.vehicleModel || "Your car"} · {coverLabel.toLowerCase()} cover · updated live
           </p>
           <div className="gauge-wrap">
-            <Gauge score={score} />
+            <Gauge score={animatedScore} />
             <div className="gauge-score">
               <span className="gauge-score-label">{scoreLabel(score)}</span>
-              <strong>{score}</strong>
+              <strong>{Math.round(animatedScore)}</strong>
               <span className="gauge-score-gain">
                 {gaps > 0 ? `+${100 - score} pts to gain · ${gaps} gap${gaps === 1 ? "" : "s"}` : "Fully loaded cover"}
               </span>

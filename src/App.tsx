@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LandingHero } from "./components/LandingHero";
 import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
@@ -7,6 +7,24 @@ import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
 function App() {
   const [vehicle, setVehicle] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
   const [readyDetails, setReadyDetails] = useState<VehicleDetails | null>(null);
+  const entryRef = useRef<HTMLElement>(null);
+  const [entryInView, setEntryInView] = useState(false);
+
+  useEffect(() => {
+    const node = entryRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setEntryInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   function handleValuesChange(values: VehicleDetails) {
     setVehicle(values);
@@ -42,7 +60,7 @@ function App() {
         <LandingHero vehicle={vehicle} />
       </div>
 
-      <section className="entry" id="entry" aria-label="Vehicle entry">
+      <section className={`entry${entryInView ? " in-view" : ""}`} id="entry" aria-label="Vehicle entry" ref={entryRef}>
         <div className="entry-intro">
           <div>
             <span className="page-eyebrow">STEP 01 / VEHICLE ENTRY</span>

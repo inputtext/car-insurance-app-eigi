@@ -435,3 +435,56 @@ button, input, select { accent-color: var(--orange); }
   }
   .vehicle-3d-viewer, .vehicle-3d-viewer.model-loaded canvas { animation: none; }
 }
+
+/* ---------- Loading transitions (Nixtio-style sequence) ---------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(34px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes draw-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.topbar { animation: fade-down .7s cubic-bezier(.2,.8,.2,1) both; }
+.landing { animation: panel-in .9s cubic-bezier(.2,.8,.2,1) both; }
+.landing-center h1, .landing-sub { animation: rise-in .8s cubic-bezier(.2,.8,.2,1) .15s both; }
+.gauge-wrap { animation: rise-in .9s cubic-bezier(.2,.8,.2,1) .3s both; }
+.landing-stats { animation: rise-in .8s cubic-bezier(.2,.8,.2,1) .85s both; }
+.landing-cta { animation: rise-in .8s cubic-bezier(.2,.8,.2,1) 1s both; }
+.landing-col:first-child .hero-card:nth-child(1) { animation: rise-in .85s cubic-bezier(.2,.8,.2,1) .55s both; }
+.landing-col:first-child .hero-card:nth-child(2) { animation: rise-in .85s cubic-bezier(.2,.8,.2,1) .7s both; }
+.landing-col:last-child .hero-card:nth-child(1) { animation: rise-in .85s cubic-bezier(.2,.8,.2,1) .62s both; }
+.landing-col:last-child .hero-card:nth-child(2) { animation: rise-in .85s cubic-bezier(.2,.8,.2,1) .78s both; }
+.journey-head { animation: rise-in .8s cubic-bezier(.2,.8,.2,1) .8s both; }
+.journey-line { animation: draw-reveal 1.6s cubic-bezier(.4,0,.2,1) .95s both; }
+.journey-labels { animation: rise-in .8s cubic-bezier(.2,.8,.2,1) 1.5s both; }
+.spark { animation: draw-reveal 1.1s cubic-bezier(.4,0,.2,1) 1.05s both; }
+.entry .entry-intro, .entry .workspace-card {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);
+}
+.entry .workspace-card { transition-delay: .14s; }
+.entry.in-view .entry-intro, .entry.in-view .workspace-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar, .landing, .landing-center h1, .landing-sub, .gauge-wrap, .landing-stats,
+  .landing-cta, .hero-card, .journey-head, .journey-line, .journey-labels, .spark {
+    animation: none;
+  }
+  .entry .entry-intro, .entry .workspace-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
