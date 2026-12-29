@@ -233,7 +233,6 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
       </section>
 
       <div className="form-actions">
-        <div className="form-helper"><span className="helper-dot" />Your details stay in this local demo.</div>
         <button className="submit-button" type="submit">
           <span>Save details</span>
           <span className="button-arrow" aria-hidden="true">↗</span>

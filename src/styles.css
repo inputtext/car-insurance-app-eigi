@@ -251,11 +251,9 @@ button, input, select { accent-color: var(--orange); }
 .addon-indicator { margin-left: auto; color: #bda88e; font-size: 18px; line-height: 1; }
 .addon-option.selected .addon-indicator { color: var(--orange); }
 .form-actions {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 16px;
   margin-top: 30px; padding-top: 22px; border-top: 1px solid #efe3d0;
 }
-.form-helper { display: flex; align-items: center; gap: 8px; color: #a8927a; font-size: 11px; }
-.helper-dot { width: 6px; height: 6px; border-radius: 50%; background: #58a773; }
 .submit-button {
   display: inline-flex; min-width: 176px; align-items: center; justify-content: space-between; gap: 22px;
   padding: 14px 18px; border: 0; border-radius: 999px; color: #fff7ec; background: var(--dark);
@@ -418,8 +416,7 @@ button, input, select { accent-color: var(--orange); }
   .cover-options, .addon-grid { grid-template-columns: 1fr; }
   .form-actions { align-items: stretch; flex-direction: column; }
   .submit-button { width: 100%; }
-  .form-helper { order: 2; }
-  .vehicle-name { align-items: flex-start; flex-direction: column; }
+    .vehicle-name { align-items: flex-start; flex-direction: column; }
   .car-stage-3d { min-height: 290px; }
   .vehicle-3d-viewer { height: 290px; min-height: 260px; }
   .page-footer { flex-direction: column; }
