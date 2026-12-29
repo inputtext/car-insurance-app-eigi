@@ -228,10 +228,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
 
   return (
     <section ref={rootRef} className="landing" aria-label="Coverage overview">
-      <svg className="aceternity-spotlight" viewBox="0 0 3787 2842" fill="none" aria-hidden="true">
-        <g filter="url(#spot-blur)"><ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501" transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)" fill="#f6a24b" fillOpacity="0.32" /></g>
-        <defs><filter id="spot-blur" x="0.860352" y="0.838989" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="151" /></filter></defs>
-      </svg>
+      <div className="aceternity-spotlight" aria-hidden="true" />
       <div className="landing-grid">
         <div className="landing-col">
           <article className="hero-card hero-card-gradient" role="button" tabIndex={0} aria-label="Open auto details" onClick={() => setDetail("auto")} onKeyDown={(e) => e.key === "Enter" && setDetail("auto")}>

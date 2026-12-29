@@ -926,3 +926,8 @@ html[data-theme="dark"] .aceternity-spotlight { opacity: 1; }
   box-shadow: 0 0 12px #f6a24b99;
 }
 @media (max-width: 860px) { .tracing-beam { display: none; } }
+.viewer-loading { color: #fff7ec; background: #211912; box-shadow: 0 12px 32px #7c4a1e33; }
+.aceternity-spotlight {
+  background: radial-gradient(ellipse 55% 38% at 50% 40%, #f6a24b59, transparent 70%);
+  filter: none;
+}
