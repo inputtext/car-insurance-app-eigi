@@ -148,8 +148,9 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
         setAssetStatus("loaded");
       },
       undefined,
-      () => {
+      (error) => {
         if (cancelled) return;
+        console.error("3D model failed to load:", modelUrl, error);
         setAssetStatus("missing");
       },
     );

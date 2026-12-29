@@ -11,13 +11,16 @@ interface VehiclePreviewProps {
 
 export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: VehiclePreviewProps) {
   useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
-    const handle = idle(() => {
+    // Selected car loads first; preload others sequentially after 6s so
+    // they never compete with the visible model.
+    const timer = window.setTimeout(async () => {
       for (const model of CAR_MODELS) {
-        if (model.id !== selectedModel.id) void fetch(model.file).catch(() => undefined);
+        if (model.id !== selectedModel.id) {
+          await fetch(model.file).catch(() => undefined);
+        }
       }
-    });
-    return () => window.cancelIdleCallback?.(handle as number);
+    }, 6000);
+    return () => window.clearTimeout(timer);
     // Preload once after first paint so switching cars never blocks.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
