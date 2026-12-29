@@ -141,6 +141,12 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const introStartedRef = useRef(false);
   const [detail, setDetail] = useState<null | "auto" | "city" | "cover" | "quotes">(null);
+  useEffect(() => {
+    if (!detail) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDetail(null);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [detail]);
   const gaps = 4 - vehicle.addOns.length;
   const coverLabel = vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party";
   const fuelLabel = vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1);
