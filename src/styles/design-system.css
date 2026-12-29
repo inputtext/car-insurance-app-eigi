@@ -351,3 +351,92 @@ html[data-theme="dark"] .theme-toggle.ui-button--ghost { color: var(--eigi-ink);
   .ui-select,
   .ui-tooltip__bubble { transition: none; }
 }
+
+
+/* Typography tokens are shared by page headings, data labels and controls. */
+:root {
+  --eigi-font-sans: "Manrope Variable", Manrope, "Segoe UI", system-ui, sans-serif;
+  --eigi-text-xs: 0.6875rem;
+  --eigi-text-sm: 0.75rem;
+  --eigi-text-md: 0.875rem;
+  --eigi-text-lg: 1rem;
+  --eigi-text-xl: 1.25rem;
+  --eigi-text-2xl: 1.75rem;
+  --eigi-text-3xl: clamp(2rem, 3.5vw, 2.75rem);
+  --eigi-leading-tight: 1.12;
+  --eigi-leading-normal: 1.5;
+  --eigi-leading-relaxed: 1.7;
+  --eigi-weight-medium: 560;
+  --eigi-weight-semibold: 650;
+  --eigi-weight-bold: 720;
+}
+
+html {
+  background: var(--eigi-canvas);
+}
+
+body {
+  color: var(--eigi-ink);
+  font-family: var(--eigi-font-sans);
+}
+
+/* Navigation follows the same semantic palette as the new primitives. */
+.pill-nav {
+  border: 1px solid var(--eigi-border);
+  background: var(--eigi-surface);
+  box-shadow: var(--eigi-shadow-sm);
+}
+.pill-nav-item { color: var(--eigi-ink-soft); }
+.pill-nav-item:hover { color: var(--eigi-ink); background: var(--eigi-surface-muted); }
+.pill-nav-item.active {
+  color: var(--eigi-action-fg);
+  background: var(--eigi-action-bg);
+}
+.topbar.scrolled {
+  background: var(--eigi-surface);
+  border-bottom: 1px solid var(--eigi-border);
+  box-shadow: var(--eigi-shadow-sm);
+}
+.profile-avatar {
+  color: var(--eigi-action-fg);
+  background: linear-gradient(145deg, var(--eigi-accent), var(--eigi-accent-hover));
+  box-shadow: 0 0 0 3px var(--eigi-surface);
+}
+
+html[data-theme="dark"] .pill-nav {
+  border-color: var(--eigi-border);
+  background: var(--eigi-surface);
+}
+html[data-theme="dark"] .pill-nav-item { color: var(--eigi-ink-soft); }
+html[data-theme="dark"] .pill-nav-item:hover { color: var(--eigi-ink); background: var(--eigi-surface-muted); }
+html[data-theme="dark"] .pill-nav-item.active {
+  color: var(--eigi-action-fg);
+  background: var(--eigi-action-bg);
+}
+html[data-theme="dark"] .topbar.scrolled {
+  background: var(--eigi-surface);
+  border-bottom-color: var(--eigi-border);
+  box-shadow: var(--eigi-shadow-md);
+}
+
+@media (max-width: 860px) {
+  .pill-nav {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pill-nav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 560px) {
+  .pill-nav {
+    width: min(100%, 390px);
+    justify-content: space-between;
+  }
+  .pill-nav-item {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding-inline: clamp(10px, 3vw, 16px);
+    text-align: center;
+    white-space: nowrap;
+  }
+}

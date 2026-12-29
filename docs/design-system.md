@@ -16,7 +16,7 @@ Phase 1 establishes the shared design language for Eigi without changing the pro
 Tokens live in `src/styles/design-system.css`. Components should use semantic values instead of introducing one-off colours.
 
 - Surface: `--eigi-canvas`, `--eigi-surface`, `--eigi-surface-raised`, `--eigi-surface-muted`
-- Text: `--eigi-ink`, `--eigi-ink-soft`, `--eigi-muted`
+- Text: `--eigi-ink`, `--eigi-ink-soft`, `--eigi-muted`, plus the `--eigi-font-*`, `--eigi-text-*`, `--eigi-leading-*` and `--eigi-weight-*` type tokens
 - Border and action: `--eigi-border`, `--eigi-accent`, `--eigi-action-bg`
 - Status: `--eigi-success`, `--eigi-warning`, `--eigi-danger`, `--eigi-info`
 - Geometry: `--eigi-radius-*`, `--eigi-space-*`
