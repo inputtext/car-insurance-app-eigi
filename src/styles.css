@@ -297,3 +297,31 @@ button, input, select { accent-color: var(--blue-strong); }
 @media (prefers-reduced-motion: reduce) {
   .vehicle-3d-viewer * { scroll-behavior: auto !important; }
 }
+
+
+/* Keep the original fade-and-rise entrance for the real GLB model and its fallback. */
+.vehicle-3d-viewer {
+  animation: car-arrive .7s cubic-bezier(.2, .8, .2, 1) both;
+  transform-origin: center center;
+}
+.viewer-model-hint {
+  position: absolute;
+  z-index: 2;
+  top: 49px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 7px 9px;
+  border: 1px solid #e7edf3;
+  border-radius: 5px;
+  color: #73869a;
+  background: #ffffffeb;
+  font-size: 8px;
+  line-height: 1.4;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vehicle-3d-viewer {
+    animation: none;
+  }
+}
