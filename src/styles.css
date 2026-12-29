@@ -895,3 +895,34 @@ html[data-theme="dark"] .card-detail { color: #fff7ec; background: linear-gradie
 html[data-theme="dark"] .card-detail-rows div { background: #ffffff0f; }
 html[data-theme="dark"], html[data-theme="dark"] :root { background: #000; }
 .landing { border: 0; box-shadow: none; }
+
+/* ---------- Aceternity Phase 1 (adapted, GSAP/CSS) ---------- */
+.aceternity-spotlight {
+  position: absolute; top: -18%; left: 22%; width: 72%; height: 70%;
+  pointer-events: none; opacity: 0; z-index: 0;
+  animation: spotlight-in 2s ease .75s 1 forwards;
+}
+html[data-theme="dark"] .aceternity-spotlight { opacity: 1; }
+@keyframes spotlight-in {
+  0% { opacity: 0; transform: translate(-72%, -62%) scale(.5); }
+  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
+}
+.hero-card { transform-style: preserve-3d; }
+.hero-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #ffffff38, transparent 65%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.hero-card:hover::after { opacity: 1; }
+.hero-card { position: relative; overflow: hidden; }
+.hero-card-big, .hero-card-top, .hero-card-foot { transform: translateZ(28px); }
+.tracing-beam {
+  position: fixed; left: 14px; top: 12vh; bottom: 12vh; width: 2px; z-index: 40;
+  background: #e05f2a26; border-radius: 2px; pointer-events: none;
+}
+.tracing-beam span {
+  display: block; width: 100%; height: 0; border-radius: 2px;
+  background: linear-gradient(180deg, #f6a24b, #d94f2a);
+  box-shadow: 0 0 12px #f6a24b99;
+}
+@media (max-width: 860px) { .tracing-beam { display: none; } }

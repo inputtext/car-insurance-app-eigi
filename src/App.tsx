@@ -29,6 +29,11 @@ function App() {
       const entry = document.getElementById("entry");
       if (entry) setActiveSection(entry.getBoundingClientRect().top < innerHeight * 0.45 ? "entry" : "coverage");
       document.querySelector(".topbar")?.classList.toggle("scrolled", scrollY > 40);
+      const beam = document.querySelector<HTMLElement>(".tracing-beam span");
+      if (beam) {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        beam.style.height = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+      }
     };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -108,6 +113,7 @@ function App() {
   return (
     <main className="app-shell" data-barba="wrapper">
       {dark && <PixelMatrix />}
+      <div className="tracing-beam" aria-hidden="true"><span /></div>
       <header className="topbar">
         <a className="brand" href="/" aria-label="Eigi Motor home">
           <span className="brand-symbol" aria-hidden="true">◉</span>
