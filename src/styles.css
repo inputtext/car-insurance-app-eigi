@@ -894,3 +894,4 @@ html[data-theme="dark"] .page-footer { color: #c9b8a3; background: #000; }
 html[data-theme="dark"] .card-detail { color: #fff7ec; background: linear-gradient(160deg, #1a1512, #0b0908); }
 html[data-theme="dark"] .card-detail-rows div { background: #ffffff0f; }
 html[data-theme="dark"], html[data-theme="dark"] :root { background: #000; }
+.landing { border: 0; box-shadow: none; }
