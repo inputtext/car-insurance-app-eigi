@@ -142,6 +142,27 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
   const introStartedRef = useRef(false);
   const [detail, setDetail] = useState<null | "auto" | "city" | "cover" | "quotes">(null);
   useEffect(() => {
+    const cards = rootRef.current?.querySelectorAll<HTMLElement>(".hero-card");
+    if (!cards || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cleanups: (() => void)[] = [];
+    cards.forEach((card) => {
+      const move = (e: MouseEvent) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
+        card.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
+        card.style.setProperty("--my", `${(y + 0.5) * 100}%`);
+      };
+      const leave = () => { card.style.transform = ""; };
+      card.addEventListener("mousemove", move);
+      card.addEventListener("mouseleave", leave);
+      cleanups.push(() => { card.removeEventListener("mousemove", move); card.removeEventListener("mouseleave", leave); });
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+
+  useEffect(() => {
     if (!detail) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDetail(null);
     addEventListener("keydown", onKey);
@@ -207,6 +228,10 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
 
   return (
     <section ref={rootRef} className="landing" aria-label="Coverage overview">
+      <svg className="aceternity-spotlight" viewBox="0 0 3787 2842" fill="none" aria-hidden="true">
+        <g filter="url(#spot-blur)"><ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501" transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)" fill="#f6a24b" fillOpacity="0.32" /></g>
+        <defs><filter id="spot-blur" x="0.860352" y="0.838989" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="151" /></filter></defs>
+      </svg>
       <div className="landing-grid">
         <div className="landing-col">
           <article className="hero-card hero-card-gradient" role="button" tabIndex={0} aria-label="Open auto details" onClick={() => setDetail("auto")} onKeyDown={(e) => e.key === "Enter" && setDetail("auto")}>
