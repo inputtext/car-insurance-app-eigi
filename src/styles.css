@@ -804,3 +804,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-card, .card-detail, .card-detail-backdrop { animation: none; transition: none; }
 }
+
+/* ---------- Barba + GSAP page transition ---------- */
+.page-transition {
+  position: fixed; inset: 0; z-index: 90; display: none;
+  pointer-events: none;
+}
+.page-transition-panel { flex: 1; transform: scaleY(0); }
+.page-transition-panel:nth-child(1) { background: #d94f2a; }
+.page-transition-panel:nth-child(2) { background: #211912; }
+.page-transition-panel:nth-child(3) { background: #f08a3c; }
+.page-transition-label {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff7ec; font-size: clamp(26px, 4vw, 44px); font-weight: 640; letter-spacing: -1.5px;
+}
+.pill-nav-item { transition: background .25s ease, color .25s ease, transform .25s ease; }
+.pill-nav-item:hover { transform: translateY(-1px); }
+.hero-card, .workspace-card, .premium-strip { will-change: transform, opacity; }
