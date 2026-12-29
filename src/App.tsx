@@ -17,6 +17,11 @@ function App() {
   const [selectedModel, setSelectedModel] = useState<CarModelOption>(CAR_MODELS[0]);
   const entryRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState("coverage");
+  const [dark, setDark] = useState(() => localStorage.getItem("eigi-theme") === "dark");
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    localStorage.setItem("eigi-theme", dark ? "dark" : "light");
+  }, [dark]);
   const transitioningRef = useRef(false);
 
   useEffect(() => {
@@ -102,6 +107,7 @@ function App() {
 
   return (
     <main className="app-shell" data-barba="wrapper">
+      {dark && <PixelMatrix />}
       <header className="topbar">
         <a className="brand" href="/" aria-label="Eigi Motor home">
           <span className="brand-symbol" aria-hidden="true">◉</span>
@@ -124,6 +130,9 @@ function App() {
 
         <div className="topbar-right">
           <span className="demo-label"><span /> Simulated</span>
+          <button type="button" className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark AMOLED mode"} aria-pressed={dark} onClick={() => setDark(!dark)}>
+            {dark ? "☀" : "☾"}
+          </button>
           <span className="profile-avatar" aria-label="Demo profile">E</span>
         </div>
       </header>
@@ -194,3 +203,34 @@ function App() {
 }
 
 export default App;
+
+function PixelMatrix() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let raf = 0;
+    const cell = 26;
+    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    resize();
+    addEventListener("resize", resize);
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let x = cell / 2; x < canvas.width; x += cell) {
+        for (let y = cell / 2; y < canvas.height; y += cell) {
+          const wave = Math.sin(x * 0.012 + y * 0.009 + t * 0.00045);
+          const a = 0.05 + Math.max(0, wave) * 0.22;
+          ctx.fillStyle = wave > 0.72 ? `rgba(246,162,75,${a + 0.25})` : `rgba(220,214,255,${a})`;
+          const size = wave > 0.72 ? 3 : 2;
+          ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); };
+  }, []);
+  return <canvas ref={ref} className="pixel-matrix" aria-hidden="true" />;
+}
