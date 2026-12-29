@@ -13,6 +13,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import * as THREE from "three";
+import { Button, Icon } from "./ui";
 
 interface CarSceneProps {
   yaw: MutableRefObject<number>;
@@ -259,17 +260,25 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
           This 3D model could not be loaded; the form still works.
         </div>
       )}
-      <button className="viewer-reset" type="button" onClick={resetView} aria-label="Reset 3D car view">
-        <span aria-hidden="true">↺</span> Reset view
-      </button>
+      <Button
+        className="viewer-reset"
+        variant="secondary"
+        size="sm"
+        type="button"
+        onClick={resetView}
+        aria-label="Reset 3D car view"
+        leftIcon={<Icon name="refresh-ccw" size={14} />}
+      >
+        Reset view
+      </Button>
       <div className="viewer-zoom" aria-label="Zoom controls">
-        <button type="button" onClick={() => applyZoom(zoomLevel - 14)} aria-label="Zoom out">−</button>
+        <Button type="button" variant="ghost" size="sm" className="viewer-zoom-button" onClick={() => applyZoom(zoomLevel - 14)} aria-label="Zoom out">−</Button>
         <input
           type="range" min={0} max={100} value={Math.round(zoomLevel)}
           onChange={(event) => applyZoom(Number(event.target.value))}
           aria-label="Zoom level"
         />
-        <button type="button" onClick={() => applyZoom(zoomLevel + 14)} aria-label="Zoom in">+</button>
+        <Button type="button" variant="ghost" size="sm" className="viewer-zoom-button" onClick={() => applyZoom(zoomLevel + 14)} aria-label="Zoom in">+</Button>
       </div>
       <div className="viewer-instructions">
         <span className="viewer-drag-icon" aria-hidden="true">↔</span>

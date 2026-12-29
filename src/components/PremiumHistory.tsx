@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
+import { Tabs } from "./ui";
 
 type Range = "3m" | "6m" | "1y";
+
 const RANGES: { id: Range; label: string; points: number; unit: string }[] = [
   { id: "3m", label: "3 month", points: 36, unit: "week" },
   { id: "6m", label: "6 month", points: 52, unit: "week" },
   { id: "1y", label: "1 year", points: 72, unit: "week" },
 ];
 
-/** Deterministic simulated premium series shaped like the reference. */
+/** Deterministic simulated premium series shaped like the original demo chart. */
 function series(points: number): number[] {
   return Array.from({ length: points }, (_, i) => {
     const t = i / (points - 1);
@@ -25,102 +27,126 @@ function series(points: number): number[] {
 export function PremiumHistory() {
   const [range, setRange] = useState<Range>("1y");
   const [hover, setHover] = useState<number | null>(null);
-  const config = RANGES.find((r) => r.id === range)!;
+  const config = RANGES.find((item) => item.id === range)!;
   const data = useMemo(() => series(config.points), [config.points]);
   const min = Math.min(...data) - 18;
   const max = Math.max(...data) + 18;
   const peakIndex = data.indexOf(Math.max(...data));
   const bundledIndex = Math.round((data.length - 1) * 0.42);
-  const W = 1200;
-  const H = 150;
-  const x = (i: number) => (i / (data.length - 1)) * (W - 24) + 12;
-  const y = (v: number) => H - 26 - ((v - min) / (max - min)) * (H - 58);
+  const width = 1200;
+  const height = 150;
+  const x = (index: number) => (index / (data.length - 1)) * (width - 24) + 12;
+  const y = (value: number) => height - 26 - ((value - min) / (max - min)) * (height - 58);
   const active = hover ?? data.length - 1;
 
-  function labelFor(i: number) {
-    if (i === data.length - 1) return `$${data[i]} now`;
-    if (i === peakIndex) return `$${data[i]} peak`;
-    if (i === bundledIndex) return `$${data[i]} bundled`;
+  function labelFor(index: number) {
+    if (index === data.length - 1) return `$${data[index]} now`;
+    if (index === peakIndex) return `$${data[index]} peak`;
+    if (index === bundledIndex) return `$${data[index]} bundled`;
     return null;
   }
 
+  function selectPoint(index: number) {
+    setHover(index);
+  }
+
   return (
-    <div className="premium-strip" aria-label="Simulated premium history">
+    <section className="premium-strip" aria-label="Simulated premium history">
       <div className="premium-head">
-        <h2>Premium History</h2>
+        <div className="premium-title-group">
+          <h2>Premium History</h2>
+          <span>Illustrative trend · simulated data</span>
+        </div>
         <div className="premium-legend" aria-hidden="true">
           <span><i className="legend-ring" /> Before bundle</span>
           <span><i className="legend-dot filled" /> Bundled</span>
-          <span className="premium-legend-note">One line · 3 days</span>
+          <span className="premium-legend-note">Select a point to inspect</span>
         </div>
-        <div className="premium-ranges" role="tablist" aria-label="History range">
-          {RANGES.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              role="tab"
-              aria-selected={range === r.id}
-              className={range === r.id ? "active" : ""}
-              onClick={() => { setRange(r.id); setHover(null); }}
+      </div>
+
+      <Tabs
+        value={range}
+        options={RANGES.map((item) => ({ value: item.id, label: item.label }))}
+        onValueChange={(next) => {
+          setRange(next as Range);
+          setHover(null);
+        }}
+        ariaLabel="Premium history range"
+        tabListClassName="premium-ranges"
+      >
+        <div className="premium-chart" onMouseLeave={() => setHover(null)}>
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            preserveAspectRatio="none"
+            role="img"
+            aria-label={`Simulated premiums. Peak $${data[peakIndex]}, current $${data[data.length - 1]}.`}
+          >
+            {data.map((value, index) => (
+              <g key={index}>
+                <line
+                  x1={x(index)}
+                  y1={y(value) + 5}
+                  x2={x(index)}
+                  y2={height - 8}
+                  className={`premium-tick premium-reveal${index === active ? " active" : ""}${index === bundledIndex ? " bundled" : ""}`}
+                  style={{ animationDelay: `${index * 16}ms` }}
+                />
+                <rect
+                  x={x(index) - width / data.length / 2}
+                  y={0}
+                  width={width / data.length}
+                  height={height}
+                  className="premium-hit"
+                  onMouseEnter={() => selectPoint(index)}
+                  onClick={() => selectPoint(index)}
+                />
+                <circle
+                  cx={x(index)}
+                  cy={y(value)}
+                  r={index === active ? 5 : 3}
+                  className={`premium-point premium-reveal-dot${index === active ? " active" : ""}${index === bundledIndex ? " bundled" : ""}`}
+                  style={{ animationDelay: `${index * 16}ms` }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${config.unit} ${index + 1}: $${value} simulated premium`}
+                  aria-pressed={hover === index}
+                  onMouseEnter={() => selectPoint(index)}
+                  onFocus={() => selectPoint(index)}
+                  onClick={() => selectPoint(index)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      selectPoint(index);
+                    }
+                  }}
+                />
+              </g>
+            ))}
+          </svg>
+
+          {[peakIndex, bundledIndex, data.length - 1].map((index) => (
+            <span
+              key={index}
+              className={`premium-tag${index === bundledIndex ? " bundled" : ""}${index === data.length - 1 ? " now" : ""}`}
+              style={{ left: `${(x(index) / width) * 100}%`, top: `${(y(data[index]) / height) * 100}%` }}
             >
-              {r.label}
-            </button>
+              {labelFor(index)}
+            </span>
           ))}
+
+          {hover !== null && (
+            <span
+              className="premium-tooltip"
+              style={{ left: `${(x(hover) / width) * 100}%`, top: `${(y(data[hover]) / height) * 100}%` }}
+              role="status"
+              aria-live="polite"
+            >
+              <strong>${data[hover]}</strong> simulated · {config.unit} {hover + 1}
+              {hover === peakIndex ? " · peak" : hover === bundledIndex ? " · bundled" : hover === data.length - 1 ? " · now" : ""}
+            </span>
+          )}
         </div>
-      </div>
-
-      <div className="premium-chart" onMouseLeave={() => setHover(null)}>
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img"
-          aria-label={`Simulated premium, peak $${data[peakIndex]}, now $${data[data.length - 1]}`}>
-          {data.map((v, i) => (
-            <g key={i}>
-              <line
-                x1={x(i)} y1={y(v) + 5} x2={x(i)} y2={H - 8}
-                className={`premium-tick premium-reveal${i === active ? " active" : ""}${i === bundledIndex ? " bundled" : ""}`}
-                style={{ animationDelay: `${i * 16}ms` }}
-              />
-              <rect
-                x={x(i) - W / data.length / 2} y={0} width={W / data.length} height={H}
-                className="premium-hit"
-                onMouseEnter={() => setHover(i)}
-                onClick={() => setHover(i)}
-              />
-              <circle
-                cx={x(i)} cy={y(v)} r={i === active ? 5 : 3}
-                className={`premium-point premium-reveal-dot${i === active ? " active" : ""}${i === bundledIndex ? " bundled" : ""}`}
-                style={{ animationDelay: `${i * 16}ms` }}
-                tabIndex={0}
-                role="button"
-                aria-label={`${config.unit} ${i + 1}: $${v} simulated premium`}
-                onMouseEnter={() => setHover(i)}
-                onFocus={() => setHover(i)}
-                onClick={() => setHover(i)}
-              />
-            </g>
-          ))}
-        </svg>
-
-        {[peakIndex, bundledIndex, data.length - 1].map((i) => (
-          <span
-            key={i}
-            className={`premium-tag${i === bundledIndex ? " bundled" : ""}${i === data.length - 1 ? " now" : ""}`}
-            style={{ left: `${(x(i) / W) * 100}%`, top: `${(y(data[i]) / H) * 100}%` }}
-          >
-            {labelFor(i)}
-          </span>
-        ))}
-
-        {hover !== null && (
-          <span
-            className="premium-tooltip"
-            style={{ left: `${(x(hover) / W) * 100}%`, top: `${(y(data[hover]) / H) * 100}%` }}
-            role="status"
-          >
-            <strong>${data[hover]}</strong> simulated · {config.unit} {hover + 1}
-            {hover === peakIndex ? " · peak" : hover === bundledIndex ? " · bundled" : hover === data.length - 1 ? " · now" : ""}
-          </span>
-        )}
-      </div>
-    </div>
+      </Tabs>
+    </section>
   );
 }

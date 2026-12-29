@@ -1,12 +1,18 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
 import "@fontsource-variable/manrope";
 import "./styles.css";
 import "./styles/design-system.css";
 
+const App = lazy(() => import("./App"));
+const DesignSystemShowcase = lazy(() => import("./components/DesignSystemShowcase"));
+const route = window.location.pathname.replace(/\/+$/, "");
+const isDesignSystemRoute = route === "/design-system";
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    <Suspense fallback={<div className="ds-loading">Loading Eigi…</div>}>
+      {isDesignSystemRoute ? <DesignSystemShowcase /> : <App />}
+    </Suspense>
   </React.StrictMode>,
 );

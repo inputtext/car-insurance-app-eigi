@@ -2,7 +2,7 @@ import type { VehicleDetails } from "../types/quote";
 import { Vehicle3DViewer } from "./Vehicle3DViewer";
 import { useEffect } from "react";
 import { CAR_MODELS, type CarModelOption } from "../data/carModels";
-import { Badge } from "./ui";
+import { Badge, Button } from "./ui";
 
 interface VehiclePreviewProps {
   vehicle: VehicleDetails;
@@ -45,17 +45,34 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
 
       <div className="model-selector" role="radiogroup" aria-label="Choose a car model">
         {CAR_MODELS.map((model) => (
-          <button
+          <Button
             key={model.id}
             type="button"
+            variant="outline"
+            size="sm"
             role="radio"
             aria-checked={model.id === selectedModel.id}
+            tabIndex={model.id === selectedModel.id ? 0 : -1}
             className={`model-chip${model.id === selectedModel.id ? " active" : ""}`}
             onClick={() => onSelectModel(model)}
+            onKeyDown={(event) => {
+              const currentIndex = CAR_MODELS.findIndex((item) => item.id === model.id);
+              let nextIndex = currentIndex;
+              if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % CAR_MODELS.length;
+              else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex - 1 + CAR_MODELS.length) % CAR_MODELS.length;
+              else if (event.key === "Home") nextIndex = 0;
+              else if (event.key === "End") nextIndex = CAR_MODELS.length - 1;
+              else return;
+              event.preventDefault();
+              const nextModel = CAR_MODELS[nextIndex];
+              onSelectModel(nextModel);
+              const nextButton = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[nextIndex];
+              nextButton?.focus();
+            }}
           >
             <strong>{model.name}</strong>
             <small>{model.fuelType === "electric" ? "Electric" : "Petrol"}{model.year ? ` · ${model.year}` : ""}</small>
-          </button>
+          </Button>
         ))}
       </div>
 

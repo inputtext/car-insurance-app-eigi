@@ -10,7 +10,7 @@ import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
 import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
 import { CAR_MODELS, type CarModelOption } from "./data/carModels";
-import { Badge, Button, Card, Tooltip } from "./components/ui";
+import { Badge, Button, Card, Icon, Tooltip } from "./components/ui";
 
 function App() {
   const [vehicle, setVehicle] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
@@ -134,7 +134,7 @@ function App() {
             <Badge tone="success" dot className="demo-label">Simulated</Badge>
           </Tooltip>
           <Button type="button" variant="ghost" size="icon" className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark AMOLED mode"} aria-pressed={dark} onClick={() => setDark(!dark)}>
-            {dark ? "☀" : "☾"}
+            <Icon name={dark ? "sun" : "moon"} size={18} />
           </Button>
           <span className="profile-avatar" aria-label="Demo profile">E</span>
         </div>
@@ -194,6 +194,7 @@ function App() {
           · CC BY 4.0
         </span>
         <span>Local demo only · All quotes Simulated</span>
+        <a href="/design-system">Design system</a>
       </footer>
       <div className="page-transition" aria-hidden="true">
         <span className="page-transition-panel" />
