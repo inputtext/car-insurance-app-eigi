@@ -633,3 +633,17 @@ body {
 /* Bigger, more present 3D stage */
 .car-stage-3d { min-height: clamp(300px, 40vh, 420px); }
 .vehicle-3d-viewer { height: clamp(300px, 40vh, 420px); }
+
+.viewer-loading {
+  position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+  border-radius: 999px; color: #7a5a38; background: #ffffffa6; backdrop-filter: blur(10px);
+  font-size: 12px; font-weight: 620; box-shadow: 0 12px 30px #7c4a1e14;
+}
+.viewer-spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2.5px solid #f3cf9f; border-top-color: var(--orange);
+  animation: viewer-spin .8s linear infinite;
+}
+@keyframes viewer-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .viewer-spinner { animation: none; } }
