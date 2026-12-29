@@ -29,7 +29,11 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
     const nextValues = { ...values, [key]: value };
     setValues(nextValues);
     onValuesChange(nextValues);
-    setErrors((current) => ({ ...current, [key]: undefined }));
+    setErrors((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
     setSubmitted(false);
   }
 
