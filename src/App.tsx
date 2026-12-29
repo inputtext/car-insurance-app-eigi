@@ -125,9 +125,9 @@ function App() {
             <a
               key={id}
               className={`pill-nav-item${activeSection === id ? " active" : ""}`}
-              href={`#${id === "compare" ? "entry" : id}`}
+              href={`#${id}`}
               aria-current={activeSection === id ? "page" : undefined}
-              onClick={(e) => { e.preventDefault(); goToSection(id === "compare" ? "entry" : id); }}
+              onClick={(e) => { e.preventDefault(); goToSection(id); }}
             >
               {id[0].toUpperCase() + id.slice(1)}
             </a>
@@ -181,6 +181,36 @@ function App() {
             </div>
           </section>
         )}
+      </section>
+
+      <section className="bento" id="compare" aria-label="Recommendations preview">
+        <div className="bento-head">
+          <span className="page-eyebrow">COMPARE · DAY 2–3 PREVIEW</span>
+          <h2>Recommendations</h2>
+          <p>Simulated preview — real provider comparison arrives Day 2–3.</p>
+        </div>
+        <div className="bento-grid">
+          <article className="bento-card bento-wide">
+            <span>Best value</span>
+            <strong>Cheaper ≠ better</strong>
+            <p>We flag when a lower premium drops IDV, raises deductible, or removes add-ons.</p>
+          </article>
+          <article className="bento-card">
+            <span>Providers</span>
+            <strong>3 simulated</strong>
+            <p>Quoted in parallel from the same car details.</p>
+          </article>
+          <article className="bento-card">
+            <span>Your gaps</span>
+            <strong>{4 - vehicle.addOns.length} to review</strong>
+            <p>Add-ons missing from your current selection.</p>
+          </article>
+          <article className="bento-card bento-wide">
+            <span>Golden rule</span>
+            <strong>Compare cover, not just premium</strong>
+            <p>Premium, IDV, deductible and add-ons side by side — differences highlighted.</p>
+          </article>
+        </div>
       </section>
 
       <footer className="page-footer">
