@@ -304,12 +304,6 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
       <div className="journey-strip" aria-label="Quote journey">
         <div className="journey-head">
           <h2>Quote Journey</h2>
-          <div className="journey-legend">
-            <span><i className="legend-dot current" /> Day 1 · Entry</span>
-            <span><i className="legend-dot" /> Day 2 · Providers</span>
-            <span><i className="legend-dot" /> Day 3 · Compare</span>
-            <span><i className="legend-dot" /> Day 4 · Verify</span>
-          </div>
           <span className="journey-pill">4 days</span>
         </div>
         <svg className="journey-line" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true">
