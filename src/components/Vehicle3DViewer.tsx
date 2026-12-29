@@ -385,7 +385,7 @@ export function Vehicle3DViewer() {
 
   return (
     <div
-      className="vehicle-3d-viewer"
+      className={`vehicle-3d-viewer ${assetStatus === "loaded" ? "model-loaded" : ""}`}
       role="group"
       aria-label="Interactive 3D car preview. Drag to rotate, scroll to zoom, or use arrow keys."
       tabIndex={0}
