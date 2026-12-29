@@ -821,3 +821,21 @@ body {
 .pill-nav-item { transition: background .25s ease, color .25s ease, transform .25s ease; }
 .pill-nav-item:hover { transform: translateY(-1px); }
 .hero-card, .workspace-card, .premium-strip { will-change: transform, opacity; }
+
+/* ---------- UX audit fixes ---------- */
+.topbar { position: fixed; transition: background .3s ease, box-shadow .3s ease, padding .3s ease; }
+.topbar.scrolled {
+  padding-top: 10px; padding-bottom: 10px;
+  background: #fdf3e3cc; backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px #7c4a1e14;
+}
+button, .pill-nav-item, .model-chip, .premium-ranges button { min-height: 40px; }
+.viewer-zoom button { min-height: 26px; }
+:focus-visible { outline: 3px solid #f6a24b; outline-offset: 2px; border-radius: 8px; }
+::selection { background: #f6a24b; color: #211912; }
+.hero-card-foot, .landing-sub, .field label { color: #6f5136; }
+@media (max-width: 860px) {
+  .landing-center { order: -1; }
+  .landing-grid { gap: 14px; }
+  .hero-card { min-height: 168px; }
+}

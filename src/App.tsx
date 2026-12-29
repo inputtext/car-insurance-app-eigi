@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Lenis from "lenis";
 import barba from "@barba/core";
@@ -18,6 +18,17 @@ function App() {
   const entryRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState("coverage");
   const transitioningRef = useRef(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const entry = document.getElementById("entry");
+      if (entry) setActiveSection(entry.getBoundingClientRect().top < innerHeight * 0.45 ? "entry" : "coverage");
+      document.querySelector(".topbar")?.classList.toggle("scrolled", scrollY > 40);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   function goToSection(id: string) {
     if (transitioningRef.current) return;
