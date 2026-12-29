@@ -29,7 +29,7 @@ export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
 
       <div className="vehicle-name">
         <div>
-          <span className="vehicle-make">ILLUSTRATIVE COMPACT HATCHBACK</span>
+          <span className="vehicle-make">SUZUKI SWIFT · 3D REFERENCE</span>
           <h3>{vehicle.vehicleModel || "Your vehicle"}</h3>
         </div>
         <span className="vehicle-status"><span /> Selected</span>
@@ -56,7 +56,17 @@ export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
 
       <div className="preview-note">
         <span className="note-icon" aria-hidden="true">i</span>
-        <p>3D concept preview for the selected vehicle type. It is not an exact manufacturer model.</p>
+        <p>
+          Suzuki Swift 3D model by{" "}
+          <a
+            href="https://sketchfab.com/3d-models/suzuki-swift-218c3c0c6afd4d0eb343bd50d8868fd0"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Casacade Models
+          </a>
+          {" "}· CC BY 4.0. The model is a 2022 reference and may differ from the exact VXi trim.
+        </p>
       </div>
     </aside>
   );
