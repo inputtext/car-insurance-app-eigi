@@ -140,6 +140,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
   const [animatedScore, scoreObj, setAnimatedFromGsap] = useAnimatedScore(score);
   const rootRef = useRef<HTMLElement>(null);
   const introStartedRef = useRef(false);
+  const [detail, setDetail] = useState<null | "auto" | "city" | "cover" | "quotes">(null);
   const gaps = 4 - vehicle.addOns.length;
   const coverLabel = vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party";
   const fuelLabel = vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1);
@@ -202,7 +203,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
     <section ref={rootRef} className="landing" aria-label="Coverage overview">
       <div className="landing-grid">
         <div className="landing-col">
-          <article className="hero-card hero-card-gradient">
+          <article className="hero-card hero-card-gradient" role="button" tabIndex={0} aria-label="Open auto details" onClick={() => setDetail("auto")} onKeyDown={(e) => e.key === "Enter" && setDetail("auto")}>
             <div className="hero-card-top">
               <span>Auto</span>
               <span className="hero-card-arrow" aria-hidden="true">↗</span>
@@ -218,7 +219,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             </div>
           </article>
 
-          <article className="hero-card">
+          <article className="hero-card" role="button" tabIndex={0} aria-label="Open city details" onClick={() => setDetail("city")} onKeyDown={(e) => e.key === "Enter" && setDetail("city")}>
             <div className="hero-card-top">
               <span>City</span>
               <span className="hero-card-arrow dark" aria-hidden="true">↗</span>
@@ -267,7 +268,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
         </div>
 
         <div className="landing-col">
-          <article className="hero-card">
+          <article className="hero-card" role="button" tabIndex={0} aria-label="Open cover details" onClick={() => setDetail("cover")} onKeyDown={(e) => e.key === "Enter" && setDetail("cover")}>
             <div className="hero-card-top">
               <span>Cover</span>
               <span className="hero-card-arrow dark" aria-hidden="true">↗</span>
@@ -283,7 +284,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             </div>
           </article>
 
-          <article className="hero-card">
+          <article className="hero-card" role="button" tabIndex={0} aria-label="Open quotes details" onClick={() => setDetail("quotes")} onKeyDown={(e) => e.key === "Enter" && setDetail("quotes")}>
             <div className="hero-card-top">
               <span>Quotes</span>
               <span className="hero-card-arrow dark" aria-hidden="true">↗</span>
@@ -301,6 +302,57 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
         </div>
       </div>
 
+      {detail && (
+        <div className="card-detail-backdrop" onClick={() => setDetail(null)}>
+          <article
+            className={`card-detail${detail === "auto" ? " gradient" : ""}`}
+            role="dialog" aria-modal="true" aria-label={`${detail} details`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="hero-card-top">
+              <span>{detail === "auto" ? "Auto" : detail === "city" ? "City" : detail === "cover" ? "Cover" : "Quotes"}</span>
+              <button type="button" className="card-detail-close" aria-label="Close details" onClick={() => setDetail(null)}>×</button>
+            </div>
+            {detail === "auto" && (<>
+              <div className="hero-card-big">{vehicle.year}<small>{fuelLabel}</small></div>
+              <dl className="card-detail-rows">
+                <div><dt>Model</dt><dd>{vehicle.vehicleModel || "Your car"}</dd></div>
+                <div><dt>Add-ons selected</dt><dd>{vehicle.addOns.length} of 4</dd></div>
+                <div><dt>Coverage score</dt><dd>{score} · {scoreLabel(score)}</dd></div>
+                <div><dt>Why it matters</dt><dd>Newer cars carry higher IDV, so comprehensive cover protects more value.</dd></div>
+              </dl>
+            </>)}
+            {detail === "city" && (<>
+              <div className="hero-card-big">{vehicle.city || "—"}</div>
+              <dl className="card-detail-rows">
+                <div><dt>Registration city</dt><dd>{vehicle.city || "Not set"}</dd></div>
+                <div><dt>Premium factor</dt><dd>City zone affects simulated premium</dd></div>
+                <div><dt>Garage network</dt><dd>Cashless garages simulated for this city</dd></div>
+                <div><dt>Why it matters</dt><dd>Same car, different city can change the quote — providers price local risk.</dd></div>
+              </dl>
+            </>)}
+            {detail === "cover" && (<>
+              <div className="hero-card-big">{vehicle.coverType === "comprehensive" ? "Full" : "Basic"}</div>
+              <dl className="card-detail-rows">
+                <div><dt>Cover type</dt><dd>{coverLabel}</dd></div>
+                <div><dt>Own damage</dt><dd>{vehicle.coverType === "comprehensive" ? "Covered" : "Not covered"}</dd></div>
+                <div><dt>Protection gaps</dt><dd>{gaps} add-on{gaps === 1 ? "" : "s"} missing</dd></div>
+                <div><dt>Watch out</dt><dd>A cheaper third-party quote can mean your own car repairs are on you.</dd></div>
+              </dl>
+            </>)}
+            {detail === "quotes" && (<>
+              <div className="hero-card-big">3<small> providers</small></div>
+              <dl className="card-detail-rows">
+                <div><dt>Providers</dt><dd>3 simulated, quoted in parallel (Day 2)</dd></div>
+                <div><dt>Comparison</dt><dd>Premium vs IDV, deductible and add-ons (Day 3)</dd></div>
+                <div><dt>Current gaps</dt><dd>{gaps} protection gap{gaps === 1 ? "" : "s"} to compare</dd></div>
+                <div><dt>Golden rule</dt><dd>Never pick on premium alone — check what cover the cheaper quote drops.</dd></div>
+              </dl>
+            </>)}
+            <a className="card-detail-cta" href="#entry" onClick={() => setDetail(null)}>Edit these details ↓</a>
+          </article>
+        </div>
+      )}
       <PremiumHistory />
     </section>
   );
