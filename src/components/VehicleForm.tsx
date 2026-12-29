@@ -15,8 +15,8 @@ interface VehicleFormProps {
 
 const ADD_ON_OPTIONS: { value: AddOn; label: string; description: string }[] = [
   { value: "zero-depreciation", label: "Zero depreciation", description: "Reduce depreciation deductions on eligible parts." },
-  { value: "roadside-assistance", label: "Roadside assistance", description: "Get help with breakdowns and roadside emergencies." },
-  { value: "engine-protection", label: "Engine protection", description: "Extra protection for specified engine damage." },
+  { value: "roadside-assistance", label: "Roadside assistance", description: "Help with breakdowns and roadside emergencies." },
+  { value: "engine-protection", label: "Engine protection", description: "Cover for specified engine-related damage." },
   { value: "return-to-invoice", label: "Return to invoice", description: "Bridge the gap between IDV and invoice value." },
 ];
 
@@ -77,9 +77,9 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
     <form className="vehicle-form" onSubmit={handleSubmit} noValidate>
       <div className="form-heading">
         <div>
-          <span className="section-kicker">01 / VEHICLE INFORMATION</span>
-          <h2>Existing vehicle details</h2>
-          <p>Enter the details once. They’ll stay consistent throughout the demo.</p>
+          <span className="section-kicker">01 <span className="section-slash">/</span> VEHICLE INFORMATION</span>
+          <h2>Tell us what you drive.</h2>
+          <p>A few details help build an accurate vehicle profile.</p>
         </div>
         <span className="required-note"><span>*</span> Required</span>
       </div>
@@ -155,10 +155,10 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
       <section className="form-block" aria-labelledby="cover-heading">
         <div className="block-heading">
           <div>
-            <span className="section-kicker">02 / COVER PREFERENCE</span>
-            <h3 id="cover-heading">What cover do you need?</h3>
+            <span className="section-kicker">02 <span className="section-slash">/</span> COVER PREFERENCE</span>
+            <h3 id="cover-heading">Choose your level of cover.</h3>
           </div>
-          <span className="block-note">Choose one</span>
+          <span className="block-note">Select one</span>
         </div>
 
         <div className="cover-options" role="radiogroup" aria-label="Cover type">
@@ -175,7 +175,7 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
               <strong>Comprehensive</strong>
               <small>Own damage + third-party liability</small>
             </span>
-            <span className="cover-mark">Popular</span>
+            <span className="cover-arrow" aria-hidden="true">↗</span>
           </label>
 
           <label className={"cover-option " + (values.coverType === "third-party" ? "selected" : "")}>
@@ -191,6 +191,7 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
               <strong>Third-party only</strong>
               <small>Third-party liability protection</small>
             </span>
+            <span className="cover-arrow" aria-hidden="true">↗</span>
           </label>
         </div>
         {errors.coverType && <span className="field-error">{errors.coverType}</span>}
@@ -201,11 +202,11 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
       <section className="form-block" aria-labelledby="addons-heading">
         <div className="block-heading">
           <div>
-            <span className="section-kicker">03 / EXTRA PROTECTION</span>
-            <h3 id="addons-heading">Optional add-ons</h3>
-            <p>Keep the default selection simple, or add extra protection.</p>
+            <span className="section-kicker">03 <span className="section-slash">/</span> EXTRA PROTECTION</span>
+            <h3 id="addons-heading">Add another layer.</h3>
+            <p>Optional extras can extend your policy protection.</p>
           </div>
-          <span className="optional-pill">OPTIONAL</span>
+          <span className="block-note">Optional</span>
         </div>
 
         <div className="addon-grid">
@@ -218,6 +219,7 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
                 type="checkbox"
                 checked={values.addOns.includes(option.value)}
                 onChange={() => toggleAddOn(option.value)}
+                aria-label={option.label}
               />
               <span className="checkbox-visual" aria-hidden="true" />
               <span className="addon-copy">
@@ -233,9 +235,9 @@ export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
       </section>
 
       <div className="form-actions">
-        <div className="form-helper"><span className="helper-dot" />Your details stay in this local demo.</div>
+        <div className="form-helper"><span className="helper-dot" />Your details stay in this local session.</div>
         <button className="submit-button" type="submit">
-          <span>Save details</span>
+          <span>Validate vehicle details</span>
           <span className="button-arrow" aria-hidden="true">↗</span>
         </button>
       </div>
