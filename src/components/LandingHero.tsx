@@ -137,13 +137,15 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
   const score = coverageScore(vehicle);
   const [animatedScore, scoreObj, setAnimatedFromGsap] = useAnimatedScore(score);
   const rootRef = useRef<HTMLElement>(null);
+  const introStartedRef = useRef(false);
   const gaps = 4 - vehicle.addOns.length;
   const coverLabel = vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party";
   const fuelLabel = vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || introStartedRef.current) return;
+    introStartedRef.current = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       scoreObj.current.v = score;
       return;
@@ -186,7 +188,10 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
           { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut", delay: 1.95 });
       }
     }, root);
-    return () => ctx.revert();
+    // No revert: React StrictMode re-runs effects in dev, and reverting
+    // replayed the whole intro (gauge swept twice). The finite timeline
+    // is left to finish exactly once.
+    void ctx;
     // Intro timeline runs once on mount; score changes animate separately.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
