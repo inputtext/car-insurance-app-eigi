@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import * as THREE from "three";
 
 interface CarSceneProps {
@@ -247,6 +248,8 @@ function SuzukiSwiftModel({
       if (object instanceof THREE.Mesh) {
         object.castShadow = true;
         object.receiveShadow = true;
+        // Source model carries a Philippine plate; hide it for this demo.
+        if (object.name.includes("Philippine_License_Plate")) object.visible = false;
       }
     });
 
@@ -280,18 +283,18 @@ function CameraRig({
 function CarScene(props: CarSceneProps) {
   return (
     <>
-      <ambientLight intensity={1.15} />
-      <hemisphereLight args={["#f5fbff", "#8ca5b9", 1.15]} />
-      <directionalLight position={[4, 7, 5]} intensity={2.2} castShadow />
-      <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#a9d9ff" />
-      <pointLight position={[0, 4, 2]} intensity={0.45} color="#ffffff" />
+      <ambientLight intensity={1.7} />
+      <hemisphereLight args={["#fff6e8", "#c99a68", 1.6]} />
+      <directionalLight position={[4, 7, 5]} intensity={3.0} castShadow />
+      <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#ffd9a8" />
+      <pointLight position={[0, 4, 2]} intensity={0.9} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <shadowMaterial opacity={0.13} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
         <circleGeometry args={[2.5, 64]} />
-        <meshBasicMaterial color="#b8d9ef" transparent opacity={0.15} />
+        <meshBasicMaterial color="#f0b878" transparent opacity={0.15} />
       </mesh>
       {props.swiftScene ? (
         <SuzukiSwiftModel
@@ -307,21 +310,25 @@ function CarScene(props: CarSceneProps) {
   );
 }
 
-export function Vehicle3DViewer() {
+export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { modelUrl?: string }) {
   const [swiftScene, setSwiftScene] = useState<THREE.Object3D | null>(null);
   const [assetStatus, setAssetStatus] = useState<"loading" | "loaded" | "missing">("loading");
+  const [zoomLevel, setZoomLevel] = useState(65);
   const yaw = useRef(-0.55);
   const pitch = useRef(0.04);
-  const distance = useRef(7.1);
+  const distance = useRef(5.6);
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     let cancelled = false;
+    setSwiftScene(null);
+    setAssetStatus("loading");
     const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
 
     loader.load(
-      "/models/suzuki_swift.glb",
+      modelUrl,
       (gltf) => {
         if (cancelled) return;
         setSwiftScene(gltf.scene);
@@ -337,7 +344,7 @@ export function Vehicle3DViewer() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [modelUrl]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
@@ -365,7 +372,7 @@ export function Vehicle3DViewer() {
 
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
     event.preventDefault();
-    distance.current = THREE.MathUtils.clamp(distance.current + event.deltaY * 0.006, 5.4, 9.2);
+    applyZoom(zoomLevel - event.deltaY * 0.08);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -377,10 +384,16 @@ export function Vehicle3DViewer() {
     event.preventDefault();
   }
 
+  function applyZoom(level: number) {
+    const clamped = THREE.MathUtils.clamp(level, 0, 100);
+    setZoomLevel(clamped);
+    distance.current = 8.6 - (clamped / 100) * 4.6;
+  }
+
   function resetView() {
     yaw.current = -0.55;
     pitch.current = 0.04;
-    distance.current = 7.1;
+    applyZoom(65);
   }
 
   return (
@@ -399,9 +412,10 @@ export function Vehicle3DViewer() {
     >
       <Canvas
         shadows
-        dpr={[1, 1.5]}
+        dpr={[1, 2]}
         camera={{ position: [5.15, 2.65, 5.85], fov: 34, near: 0.1, far: 60 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => { gl.toneMappingExposure = 1.28; }}
         fallback={<div className="vehicle-3d-fallback">3D preview is not available in this browser.</div>}
       >
         <CarScene
@@ -413,18 +427,23 @@ export function Vehicle3DViewer() {
         />
       </Canvas>
 
-      <div className="viewer-topline">
-        <span className="viewer-live-dot" />
-        {assetStatus === "loaded" ? "SUZUKI SWIFT · 3D MODEL" : "3D VEHICLE PREVIEW"}
-      </div>
       {assetStatus === "missing" && (
         <div className="viewer-model-hint" role="status">
-          Add the Suzuki Swift GLB to public/models to load the real car.
+          This 3D model could not be loaded; the form still works.
         </div>
       )}
       <button className="viewer-reset" type="button" onClick={resetView} aria-label="Reset 3D car view">
         <span aria-hidden="true">↺</span> Reset view
       </button>
+      <div className="viewer-zoom" aria-label="Zoom controls">
+        <button type="button" onClick={() => applyZoom(zoomLevel - 14)} aria-label="Zoom out">−</button>
+        <input
+          type="range" min={0} max={100} value={Math.round(zoomLevel)}
+          onChange={(event) => applyZoom(Number(event.target.value))}
+          aria-label="Zoom level"
+        />
+        <button type="button" onClick={() => applyZoom(zoomLevel + 14)} aria-label="Zoom in">+</button>
+      </div>
       <div className="viewer-instructions">
         <span className="viewer-drag-icon" aria-hidden="true">↔</span>
         Drag to rotate <span className="instruction-divider">·</span> Scroll to zoom

@@ -69,3 +69,29 @@ The model represents a 2022 Suzuki Swift reference vehicle and may differ from t
 ## Quote contract
 
 The common `Quote` type is the canonical shape that mock provider adapters can map into on Day 2. All provider quotes in this training demo must be labelled **Simulated**.
+
+## Branch: `feature/3d-swift-hero` — coverage landing redesign
+
+Warm cream/peach landing in the "coverage score" style: side cards, a live
+gauge that reacts to the form (comprehensive cover and add-ons raise the
+score), and a dark quote-journey strip. Beneath it, the actual entry section
+with the vehicle form and the interactive 3D Swift.
+
+The optimized model is committed at `public/models/suzuki_swift.glb`
+(~1.7 MB, simplified + meshopt-compressed from the 15.6 MB source), so no
+manual copy step is needed. Model credit: Suzuki Swift by Casacade Models,
+CC BY 4.0 (see `public/models/README.md`).
+
+### Selectable 3D cars
+
+The entry preview offers six cars; selecting one updates the vehicle model,
+year, and fuel type in the same form the quotes will use. Files in
+`public/models/` are optimized (high-quality WebP textures up to 2048px +
+meshopt geometry) from the supplied Sketchfab models:
+
+- Maruti Suzuki Swift VXi — Casacade Models, CC BY 4.0
+- 2025 BMW M4 GT3 EVO G82 — Ddiaz Design, CC BY-NC-SA 4.0
+- 2021 BMW i4 M50 xDrive G26 — Ddiaz Design, CC BY-NC-SA 4.0
+- 2016 BMW X5 M — Ddiaz Design, CC BY-NC-SA 4.0
+- 2016 BMW X6 M — Ddiaz Design, CC BY-NC-SA 4.0
+- BMW X7 M60i — KOElkast1007, Sketchfab Standard

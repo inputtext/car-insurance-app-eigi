@@ -1,51 +1,66 @@
 import type { VehicleDetails } from "../types/quote";
 import { Vehicle3DViewer } from "./Vehicle3DViewer";
+import { CAR_MODELS, type CarModelOption } from "../data/carModels";
 
 interface VehiclePreviewProps {
   vehicle: VehicleDetails;
+  selectedModel: CarModelOption;
+  onSelectModel: (model: CarModelOption) => void;
 }
 
-export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
+export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: VehiclePreviewProps) {
   const coverLabel =
     vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party only";
   const fuelLabel = vehicle.fuelType
     ? vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1)
     : "—";
-  const addOnLabel = vehicle.addOns.length
-    ? `${vehicle.addOns.length} selected`
-    : "None selected";
 
   return (
     <aside className="vehicle-preview">
       <div className="preview-heading">
         <div>
-          <span className="section-kicker">THE VEHICLE</span>
-          <h2>In focus</h2>
+          <span className="section-kicker">YOUR VEHICLE</span>
+          <h2>Car details</h2>
         </div>
-        <span className="preview-index">01 / 01</span>
+        <span className="preview-step">01</span>
       </div>
 
       <div className="car-stage car-stage-3d">
         <span className="stage-glow" />
-        <Vehicle3DViewer />
-        <span className="stage-caption">REFERENCE MODEL · 2022</span>
+        <Vehicle3DViewer key={selectedModel.id} modelUrl={selectedModel.file} />
+      </div>
+
+      <div className="model-selector" role="radiogroup" aria-label="Choose a car model">
+        {CAR_MODELS.map((model) => (
+          <button
+            key={model.id}
+            type="button"
+            role="radio"
+            aria-checked={model.id === selectedModel.id}
+            className={`model-chip${model.id === selectedModel.id ? " active" : ""}`}
+            onClick={() => onSelectModel(model)}
+          >
+            <strong>{model.name}</strong>
+            <small>{model.fuelType === "electric" ? "Electric" : "Petrol"}{model.year ? ` · ${model.year}` : ""}</small>
+          </button>
+        ))}
       </div>
 
       <div className="vehicle-name">
         <div>
-          <span className="vehicle-make">VEHICLE PROFILE</span>
+          <span className="vehicle-make">{selectedModel.name.toUpperCase()} · 3D REFERENCE</span>
           <h3>{vehicle.vehicleModel || "Your vehicle"}</h3>
         </div>
-        <span className="vehicle-status"><span /> Profile live</span>
+        <span className="vehicle-status"><span /> Selected</span>
       </div>
 
       <div className="preview-specs">
         <div className="preview-spec">
-          <span>Model year</span>
+          <span>Manufacturing year</span>
           <strong>{vehicle.year || "—"}</strong>
         </div>
         <div className="preview-spec">
-          <span>Fuel</span>
+          <span>Fuel type</span>
           <strong>{fuelLabel}</strong>
         </div>
         <div className="preview-spec">
@@ -53,27 +68,19 @@ export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
           <strong>{vehicle.city || "—"}</strong>
         </div>
         <div className="preview-spec">
-          <span>Selected cover</span>
+          <span>Cover selected</span>
           <strong>{coverLabel}</strong>
-        </div>
-        <div className="preview-spec">
-          <span>Optional add-ons</span>
-          <strong>{addOnLabel}</strong>
         </div>
       </div>
 
       <div className="preview-note">
-        <span className="note-index">i</span>
+        <span className="note-icon" aria-hidden="true">i</span>
         <p>
-          3D reference by{" "}
-          <a
-            href="https://sketchfab.com/3d-models/suzuki-swift-218c3c0c6afd4d0eb343bd50d8868fd0"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Casacade Models
+          {selectedModel.name} 3D model by{" "}
+          <a href={selectedModel.credit.source} target="_blank" rel="noreferrer">
+            {selectedModel.credit.author}
           </a>
-          {" "}· CC BY 4.0. This 2022 model may differ from the exact VXi trim.
+          {" "}· {selectedModel.credit.license}. Reference model; exact trim may differ.
         </p>
       </div>
     </aside>
