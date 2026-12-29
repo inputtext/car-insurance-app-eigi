@@ -70,152 +70,6 @@ function Wheel({ x, z }: { x: number; z: number }) {
   );
 }
 
-function CarModel({
-  yaw,
-  dragging,
-}: {
-  yaw: MutableRefObject<number>;
-  dragging: MutableRefObject<boolean>;
-}) {
-  const carRef = useRef<THREE.Group>(null);
-
-  const bodyShape = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-2.02, 0.43);
-    shape.lineTo(-2.02, 0.68);
-    shape.quadraticCurveTo(-1.98, 0.94, -1.57, 1.08);
-    shape.lineTo(-1.15, 1.14);
-    shape.lineTo(-0.69, 1.58);
-    shape.quadraticCurveTo(-0.5, 1.76, -0.18, 1.77);
-    shape.lineTo(0.76, 1.75);
-    shape.quadraticCurveTo(1.1, 1.72, 1.34, 1.48);
-    shape.lineTo(1.7, 1.12);
-    shape.lineTo(1.96, 1.02);
-    shape.quadraticCurveTo(2.1, 0.94, 2.1, 0.75);
-    shape.lineTo(2.06, 0.49);
-    shape.quadraticCurveTo(2.03, 0.36, 1.83, 0.34);
-    shape.lineTo(-1.84, 0.34);
-    shape.quadraticCurveTo(-2.03, 0.34, -2.02, 0.43);
-    return shape;
-  }, []);
-
-  const rearWindow = useMemo(
-    () => makeSideWindow([[-1.05, 1.2], [-0.62, 1.59], [-0.16, 1.59], [-0.16, 1.2]]),
-    [],
-  );
-  const frontWindow = useMemo(
-    () => makeSideWindow([[-0.06, 1.2], [-0.06, 1.59], [0.73, 1.58], [1.16, 1.2]]),
-    [],
-  );
-
-  useFrame((_, delta) => {
-    if (!dragging.current) yaw.current += delta * 0.13;
-    if (carRef.current) carRef.current.rotation.y = yaw.current;
-  });
-
-  return (
-    <group ref={carRef} rotation={[0, -0.55, 0]} position={[0, 0, 0]}>
-      <mesh position={[0, 0, -0.75]} castShadow receiveShadow>
-        <extrudeGeometry
-          args={[
-            bodyShape,
-            {
-              depth: 1.5,
-              bevelEnabled: true,
-              bevelSegments: 4,
-              steps: 1,
-              bevelSize: 0.045,
-              bevelThickness: 0.055,
-              curveSegments: 10,
-            },
-          ]}
-        />
-        <meshPhysicalMaterial color="#087dd0" metalness={0.58} roughness={0.25} clearcoat={0.85} clearcoatRoughness={0.2} />
-      </mesh>
-
-      {[-1, 1].map((side) => (
-        <group key={side}>
-          <mesh position={[0, 0, side * 0.792]}>
-            <shapeGeometry args={[rearWindow]} />
-            <meshPhysicalMaterial color="#173c57" metalness={0.48} roughness={0.16} clearcoat={1} side={THREE.DoubleSide} />
-          </mesh>
-          <mesh position={[0, 0, side * 0.794]}>
-            <shapeGeometry args={[frontWindow]} />
-            <meshPhysicalMaterial color="#244b67" metalness={0.42} roughness={0.17} clearcoat={1} side={THREE.DoubleSide} />
-          </mesh>
-          <mesh position={[-0.12, 1.39, side * 0.805]} rotation={[0, 0, 0]}>
-            <boxGeometry args={[0.055, 0.46, 0.035]} />
-            <meshStandardMaterial color="#b5dff6" metalness={0.65} roughness={0.25} />
-          </mesh>
-          <mesh position={[0.03, 0.93, side * 0.79]}>
-            <boxGeometry args={[0.028, 0.44, 0.025]} />
-            <meshStandardMaterial color="#075da0" metalness={0.3} roughness={0.4} />
-          </mesh>
-          <mesh position={[0.58, 1.02, side * 0.805]}>
-            <boxGeometry args={[0.22, 0.035, 0.025]} />
-            <meshStandardMaterial color="#e5f2fb" metalness={0.55} roughness={0.3} />
-          </mesh>
-          <mesh position={[1.12, 1.23, side * 0.78]} rotation={[0, 0, -0.35]}>
-            <boxGeometry args={[0.34, 0.12, 0.12]} />
-            <meshStandardMaterial color="#0872bf" metalness={0.55} roughness={0.26} />
-          </mesh>
-          <mesh position={[1.1, 1.28, side * 0.84]}>
-            <boxGeometry args={[0.12, 0.055, 0.09]} />
-            <meshStandardMaterial color="#142b3d" roughness={0.35} />
-          </mesh>
-          <mesh position={[1.78, 0.93, side * 0.57]} rotation={[0, 0, -0.08]}>
-            <boxGeometry args={[0.25, 0.12, 0.035]} />
-            <meshStandardMaterial color="#eaf7ff" emissive="#b8e6ff" emissiveIntensity={0.12} roughness={0.2} />
-          </mesh>
-          <mesh position={[-1.91, 0.84, side * 0.57]}>
-            <boxGeometry args={[0.12, 0.12, 0.035]} />
-            <meshStandardMaterial color="#e64e4e" emissive="#a20e0e" emissiveIntensity={0.12} />
-          </mesh>
-          <mesh position={[0.93, 0.87, side * 0.79]}>
-            <boxGeometry args={[0.18, 0.025, 0.025]} />
-            <meshStandardMaterial color="#d8ebf8" metalness={0.6} roughness={0.3} />
-          </mesh>
-        </group>
-      ))}
-
-      <mesh position={[0.98, 1.42, 0]} rotation={[0, 0, -0.48]}>
-        <boxGeometry args={[0.09, 0.57, 1.38]} />
-        <meshPhysicalMaterial color="#183d59" metalness={0.48} roughness={0.14} clearcoat={1} />
-      </mesh>
-      <mesh position={[-0.87, 1.4, 0]} rotation={[0, 0, 0.72]}>
-        <boxGeometry args={[0.08, 0.47, 1.38]} />
-        <meshPhysicalMaterial color="#183d59" metalness={0.45} roughness={0.16} clearcoat={1} />
-      </mesh>
-
-      <mesh position={[2.035, 0.66, 0]}>
-        <boxGeometry args={[0.06, 0.22, 0.54]} />
-        <meshStandardMaterial color="#182a38" roughness={0.6} />
-      </mesh>
-      <mesh position={[2.07, 0.64, 0]}>
-        <boxGeometry args={[0.035, 0.045, 0.28]} />
-        <meshStandardMaterial color="#526675" metalness={0.55} roughness={0.35} />
-      </mesh>
-
-      <mesh position={[0, 0.34, 0]}>
-        <boxGeometry args={[3.25, 0.12, 1.22]} />
-        <meshStandardMaterial color="#103e67" roughness={0.5} />
-      </mesh>
-
-      {[-1.18, 1.18].map((x) => (
-        <group key={x}>
-          <Wheel x={x} z={0.86} />
-          <Wheel x={x} z={-0.86} />
-        </group>
-      ))}
-
-      <mesh position={[0, 1.777, 0]}>
-        <boxGeometry args={[0.82, 0.025, 1.18]} />
-        <meshStandardMaterial color="#0872bf" metalness={0.55} roughness={0.24} />
-      </mesh>
-    </group>
-  );
-}
-
 
 function SuzukiSwiftModel({
   source,
@@ -302,9 +156,7 @@ function CarScene(props: CarSceneProps) {
           yaw={props.yaw}
           dragging={props.dragging}
         />
-      ) : (
-        <CarModel yaw={props.yaw} dragging={props.dragging} />
-      )}
+      ) : null}
       <CameraRig pitch={props.pitch} distance={props.distance} />
     </>
   );
@@ -427,6 +279,12 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
         />
       </Canvas>
 
+      {assetStatus === "loading" && (
+        <div className="viewer-loading" role="status" aria-label="Loading 3D model">
+          <span className="viewer-spinner" aria-hidden="true" />
+          Loading car…
+        </div>
+      )}
       {assetStatus === "missing" && (
         <div className="viewer-model-hint" role="status">
           This 3D model could not be loaded; the form still works.
