@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { createElement, type HTMLAttributes, type ReactNode } from "react";
 
 type CardElement = "div" | "section" | "article";
 
@@ -10,9 +10,5 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 export function Card({ as: Element = "div", className = "", children, ...props }: CardProps) {
   const classes = ["ui-card", className].filter(Boolean).join(" ");
 
-  return (
-    <Element className={classes} {...props}>
-      {children}
-    </Element>
-  );
+  return createElement(Element, { ...props, className: classes } as never, children);
 }
