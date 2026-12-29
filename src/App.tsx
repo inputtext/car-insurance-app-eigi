@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LandingHero } from "./components/LandingHero";
 import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
 import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
@@ -20,70 +21,77 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <div className="brand-area">
-          <span className="menu-mark" aria-hidden="true"><i /><i /><i /></span>
-          <a className="brand" href="/" aria-label="Eigi home">
-            <span className="brand-symbol">e</span>
-            <span>eigi<span className="brand-period">.</span></span>
-          </a>
-        </div>
+        <a className="brand" href="/" aria-label="Eigi Motor home">
+          <span className="brand-symbol" aria-hidden="true">◉</span>
+          <span>eigi motor</span>
+        </a>
 
-        <nav className="progress-nav" aria-label="Application progress">
-          <div className="progress-track" />
-          <div className="progress-step active" aria-current="step">
-            <span className="step-circle">1</span>
-            <span className="step-label">Vehicle details</span>
-          </div>
-          <div className="progress-step">
-            <span className="step-circle">2</span>
-            <span className="step-label">Cover preferences</span>
-          </div>
-          <div className="progress-step">
-            <span className="step-circle">3</span>
-            <span className="step-label">Review details</span>
-          </div>
+        <nav className="pill-nav" aria-label="Sections">
+          <a className="pill-nav-item active" href="#coverage" aria-current="page">Coverage</a>
+          <a className="pill-nav-item" href="#entry">Entry</a>
+          <a className="pill-nav-item" href="#entry">Compare</a>
         </nav>
 
         <div className="topbar-right">
-          <span className="demo-label"><span /> LOCAL DEMO</span>
+          <span className="demo-label"><span /> Simulated</span>
           <span className="profile-avatar" aria-label="Demo profile">E</span>
         </div>
       </header>
 
-      <section className="page-intro">
-        <div>
-          <span className="page-eyebrow">MOTOR INSURANCE <span>/</span> NEW APPLICATION</span>
-          <h1>Let’s get your car covered.</h1>
-          <p>Add your vehicle details and choose the cover that suits your needs.</p>
-        </div>
-        <div className="page-badge"><span className="badge-check">✓</span> Simulated experience</div>
-      </section>
+      <div id="coverage">
+        <LandingHero vehicle={vehicle} />
+      </div>
 
-      <section className="workspace-card" aria-label="Vehicle details form">
-        <div className="form-pane">
-          <VehicleForm onSubmit={handleSubmit} onValuesChange={handleValuesChange} />
-        </div>
-        <VehiclePreview vehicle={vehicle} />
-      </section>
-
-      {readyDetails && (
-        <section className="ready-panel" aria-live="polite">
-          <span className="ready-icon" aria-hidden="true">✓</span>
+      <section className="entry" id="entry" aria-label="Vehicle entry">
+        <div className="entry-intro">
           <div>
-            <strong>Vehicle details saved</strong>
+            <span className="page-eyebrow">STEP 01 / VEHICLE ENTRY</span>
+            <h2>Your car, in 3D.</h2>
             <p>
-              {readyDetails.vehicleModel} · {readyDetails.year} · {readyDetails.fuelType} · {readyDetails.city}
-              <span className="ready-subline">
-                {readyDetails.coverType === "comprehensive" ? "Comprehensive" : "Third-party"} cover · {readyDetails.addOns.length} add-on(s)
-              </span>
+              Enter the details once. The same car is used for every simulated
+              quote, so a lower premium can never hide behind different inputs.
             </p>
           </div>
+          <div className="page-badge"><span className="badge-check">✓</span> Simulated experience</div>
+        </div>
+
+        <section className="workspace-card" aria-label="Vehicle details form">
+          <div className="form-pane">
+            <VehicleForm onSubmit={handleSubmit} onValuesChange={handleValuesChange} />
+          </div>
+          <VehiclePreview vehicle={vehicle} />
         </section>
-      )}
+
+        {readyDetails && (
+          <section className="ready-panel" aria-live="polite">
+            <span className="ready-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Vehicle details saved</strong>
+              <p>
+                {readyDetails.vehicleModel} · {readyDetails.year} · {readyDetails.fuelType} · {readyDetails.city}
+                <span className="ready-subline">
+                  {readyDetails.coverType === "comprehensive" ? "Comprehensive" : "Third-party"} cover · {readyDetails.addOns.length} add-on(s)
+                </span>
+              </p>
+            </div>
+          </section>
+        )}
+      </section>
 
       <footer className="page-footer">
         <span>© 2026 Eigi · Training project</span>
-        <span>Local demo only · No live insurance provider connection</span>
+        <span>
+          3D model:{" "}
+          <a
+            href="https://sketchfab.com/3d-models/suzuki-swift-218c3c0c6afd4d0eb343bd50d8868fd0"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Suzuki Swift by Casacade Models
+          </a>{" "}
+          · CC BY 4.0
+        </span>
+        <span>Local demo only · All quotes Simulated</span>
       </footer>
     </main>
   );

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import * as THREE from "three";
 
 interface CarSceneProps {
@@ -247,6 +248,8 @@ function SuzukiSwiftModel({
       if (object instanceof THREE.Mesh) {
         object.castShadow = true;
         object.receiveShadow = true;
+        // Source model carries a Philippine plate; hide it for this demo.
+        if (object.name.includes("Philippine_License_Plate")) object.visible = false;
       }
     });
 
@@ -281,9 +284,9 @@ function CarScene(props: CarSceneProps) {
   return (
     <>
       <ambientLight intensity={1.15} />
-      <hemisphereLight args={["#f5fbff", "#8ca5b9", 1.15]} />
+      <hemisphereLight args={["#fff4e0", "#b98d5f", 1.15]} />
       <directionalLight position={[4, 7, 5]} intensity={2.2} castShadow />
-      <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#a9d9ff" />
+      <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#ffd9a8" />
       <pointLight position={[0, 4, 2]} intensity={0.45} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
@@ -291,7 +294,7 @@ function CarScene(props: CarSceneProps) {
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
         <circleGeometry args={[2.5, 64]} />
-        <meshBasicMaterial color="#b8d9ef" transparent opacity={0.15} />
+        <meshBasicMaterial color="#f0b878" transparent opacity={0.15} />
       </mesh>
       {props.swiftScene ? (
         <SuzukiSwiftModel
@@ -319,6 +322,7 @@ export function Vehicle3DViewer() {
   useEffect(() => {
     let cancelled = false;
     const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
 
     loader.load(
       "/models/suzuki_swift.glb",

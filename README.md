@@ -69,3 +69,15 @@ The model represents a 2022 Suzuki Swift reference vehicle and may differ from t
 ## Quote contract
 
 The common `Quote` type is the canonical shape that mock provider adapters can map into on Day 2. All provider quotes in this training demo must be labelled **Simulated**.
+
+## Branch: `feature/3d-swift-hero` — coverage landing redesign
+
+Warm cream/peach landing in the "coverage score" style: side cards, a live
+gauge that reacts to the form (comprehensive cover and add-ons raise the
+score), and a dark quote-journey strip. Beneath it, the actual entry section
+with the vehicle form and the interactive 3D Swift.
+
+The optimized model is committed at `public/models/suzuki_swift.glb`
+(~1.7 MB, simplified + meshopt-compressed from the 15.6 MB source), so no
+manual copy step is needed. Model credit: Suzuki Swift by Casacade Models,
+CC BY 4.0 (see `public/models/README.md`).
