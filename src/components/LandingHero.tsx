@@ -1,3 +1,4 @@
+import { PremiumHistory } from "./PremiumHistory";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
@@ -171,9 +172,8 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
           v: score, duration: 0.45, ease: "power2.out",
           onUpdate: () => setAnimatedFromGsap(scoreObj.current.v),
         }, 1.87)
-        .fromTo(".journey-head", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.55)
-        .fromTo(".journey-line", { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power2.inOut" }, 0.75)
+        .fromTo(".premium-head", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.55)
+        .fromTo(".premium-chart", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.75)
         .fromTo(".hero-card",
           { autoAlpha: 0, y: 16 },
           { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.11 }, 1.55)
@@ -181,7 +181,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
         .fromTo(".spark-dot", { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: 0.012 }, 2.0)
         .fromTo(".landing-stats > div", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.07 }, 1.85)
         .fromTo(".landing-cta", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 2.05)
-        .fromTo(".journey-labels span", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, stagger: 0.09 }, 2.0);
+;
       const line = root.querySelector<SVGPolylineElement>(".spark-line");
       if (line) {
         const len = line.getTotalLength();
@@ -301,27 +301,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
         </div>
       </div>
 
-      <div className="journey-strip" aria-label="Quote journey">
-        <div className="journey-head">
-          <h2>Quote Journey</h2>
-          <span className="journey-pill">4 days</span>
-        </div>
-        <svg className="journey-line" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true">
-          <polyline
-            points="0,62 90,48 180,58 270,40 360,54 450,34 540,50 630,30 720,46 810,28 900,42 990,24 1080,38 1200,26"
-            className="journey-polyline"
-          />
-          <circle cx="270" cy="40" r="5" className="journey-node current" />
-          <circle cx="630" cy="30" r="4" className="journey-node" />
-          <circle cx="990" cy="24" r="4" className="journey-node" />
-        </svg>
-        <div className="journey-labels">
-          <span>Enter once</span>
-          <span>3 mock providers</span>
-          <span>Spot less cover</span>
-          <span>Tests + timeout</span>
-        </div>
-      </div>
+      <PremiumHistory />
     </section>
   );
 }
