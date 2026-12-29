@@ -1,13 +1,9 @@
 /**
- * Provider-neutral quote contract.
- * Day 2 mock providers should normalize their different response formats to this shape.
- * All provider quotes in this training demo must be labelled "Simulated".
+ * Shared, provider-neutral contracts for the insurance comparison demo.
+ * Day 2 mock providers will normalize their different response formats to Quote.
  */
-
 export type CoverType = "comprehensive" | "third-party";
-
 export type FuelType = "petrol" | "diesel" | "cng" | "electric";
-
 export type AddOn =
   | "zero-depreciation"
   | "roadside-assistance"
@@ -23,7 +19,16 @@ export interface VehicleDetails {
   addOns: AddOn[];
 }
 
-/** Canonical shape for a normalized provider quote (implemented from Day 2 onward). */
+export const DEFAULT_VEHICLE_DETAILS: VehicleDetails = {
+  vehicleModel: "Maruti Suzuki Swift VXi",
+  year: new Date().getFullYear(),
+  fuelType: "petrol",
+  city: "Pune",
+  coverType: "comprehensive",
+  addOns: [],
+};
+
+/** Canonical normalized quote shape, used from Day 2 onward. */
 export interface Quote {
   id: string;
   provider: string;
@@ -48,5 +53,4 @@ export interface Quote {
   failureReason?: string;
 }
 
-/** Day 1 form output; quote execution is deliberately out of scope. */
 export type VehicleFormValues = VehicleDetails;
