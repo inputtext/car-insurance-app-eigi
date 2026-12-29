@@ -1,0 +1,353 @@
+/* Eigi design system — semantic tokens and reusable UI primitives.
+   Keep component styles token-driven so light and dark mode stay in sync. */
+
+:root {
+  color-scheme: light;
+
+  --eigi-canvas: #f7f1e8;
+  --eigi-surface: #fffdf9;
+  --eigi-surface-raised: #ffffff;
+  --eigi-surface-muted: #f3ebdf;
+  --eigi-ink: #211a15;
+  --eigi-ink-soft: #57493b;
+  --eigi-muted: #86796d;
+  --eigi-border: #e7dccb;
+  --eigi-border-strong: #d9c8b2;
+  --eigi-accent: #df622f;
+  --eigi-accent-hover: #c95025;
+  --eigi-accent-soft: #fbe8d7;
+  --eigi-action-bg: #211912;
+  --eigi-action-fg: #fff7ec;
+  --eigi-action-hover: #34251a;
+  --eigi-success: #347b55;
+  --eigi-success-bg: #eaf4ec;
+  --eigi-warning: #98611e;
+  --eigi-warning-bg: #fbf0d9;
+  --eigi-danger: #b84c3e;
+  --eigi-danger-bg: #fbecea;
+  --eigi-info: #466b82;
+  --eigi-info-bg: #eaf1f6;
+
+  --eigi-radius-sm: 8px;
+  --eigi-radius-md: 12px;
+  --eigi-radius-lg: 18px;
+  --eigi-radius-xl: 24px;
+  --eigi-radius-pill: 999px;
+
+  --eigi-space-1: 4px;
+  --eigi-space-2: 8px;
+  --eigi-space-3: 12px;
+  --eigi-space-4: 16px;
+  --eigi-space-5: 20px;
+  --eigi-space-6: 24px;
+  --eigi-space-8: 32px;
+
+  --eigi-shadow-sm: 0 2px 8px rgb(48 32 18 / 6%);
+  --eigi-shadow-md: 0 12px 32px rgb(48 32 18 / 9%);
+  --eigi-shadow-lg: 0 24px 64px rgb(48 32 18 / 13%);
+  --eigi-focus-ring: 0 0 0 3px rgb(223 98 47 / 22%);
+
+  --eigi-motion-fast: 140ms;
+  --eigi-motion-base: 220ms;
+  --eigi-motion-slow: 360ms;
+  --eigi-ease-standard: cubic-bezier(.2, .75, .25, 1);
+
+  /* Existing application styles consume these shared aliases. */
+  --ink: var(--eigi-ink);
+  --muted: var(--eigi-muted);
+  --line: var(--eigi-border);
+  --orange: var(--eigi-accent);
+  --orange-soft: #f6a24b;
+  --card: var(--eigi-surface);
+  --dark: var(--eigi-action-bg);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --eigi-canvas: #050505;
+  --eigi-surface: #11100f;
+  --eigi-surface-raised: #191715;
+  --eigi-surface-muted: #201c18;
+  --eigi-ink: #f7efe5;
+  --eigi-ink-soft: #e0d1bf;
+  --eigi-muted: #b6a795;
+  --eigi-border: rgb(255 247 236 / 12%);
+  --eigi-border-strong: rgb(255 247 236 / 22%);
+  --eigi-accent: #f6a24b;
+  --eigi-accent-hover: #ffb866;
+  --eigi-accent-soft: rgb(246 162 75 / 14%);
+  --eigi-action-bg: #f6a24b;
+  --eigi-action-fg: #211912;
+  --eigi-action-hover: #ffb866;
+  --eigi-success: #8bd4a2;
+  --eigi-success-bg: rgb(71 151 99 / 15%);
+  --eigi-warning: #f2c477;
+  --eigi-warning-bg: rgb(180 128 46 / 16%);
+  --eigi-danger: #ff9c8d;
+  --eigi-danger-bg: rgb(191 75 60 / 16%);
+  --eigi-info: #a6cce2;
+  --eigi-info-bg: rgb(74 125 158 / 17%);
+
+  --eigi-shadow-sm: 0 2px 10px rgb(0 0 0 / 22%);
+  --eigi-shadow-md: 0 14px 36px rgb(0 0 0 / 32%);
+  --eigi-shadow-lg: 0 28px 72px rgb(0 0 0 / 44%);
+  --eigi-focus-ring: 0 0 0 3px rgb(246 162 75 / 28%);
+
+  --ink: var(--eigi-ink);
+  --muted: var(--eigi-muted);
+  --line: var(--eigi-border);
+  --orange: var(--eigi-accent);
+  --orange-soft: #f6a24b;
+  --card: var(--eigi-surface);
+  --dark: #080706;
+}
+
+:where(button, input, select, textarea, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, input, select, textarea):focus-visible,
+:where(a):focus-visible {
+  outline: 2px solid var(--eigi-accent);
+  outline-offset: 3px;
+  box-shadow: var(--eigi-focus-ring);
+}
+
+::selection {
+  color: var(--eigi-action-fg);
+  background: var(--eigi-accent);
+}
+
+/* Shared button primitive */
+.ui-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--eigi-radius-pill);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 680;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--eigi-motion-base) var(--eigi-ease-standard),
+    background var(--eigi-motion-base) var(--eigi-ease-standard),
+    border-color var(--eigi-motion-base) var(--eigi-ease-standard),
+    box-shadow var(--eigi-motion-base) var(--eigi-ease-standard),
+    transform var(--eigi-motion-base) var(--eigi-ease-standard);
+}
+
+.ui-button:disabled {
+  opacity: .52;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ui-button:not(:disabled):active { transform: translateY(1px) scale(.99); }
+.ui-button--sm { min-height: 34px; padding: 8px 12px; font-size: 11px; }
+.ui-button--md { min-height: 40px; }
+.ui-button--lg { min-height: 48px; padding: 14px 19px; font-size: 13px; }
+.ui-button--icon { width: 42px; min-width: 42px; height: 42px; padding: 0; border-radius: 50%; }
+.ui-button__label { display: inline-flex; align-items: center; }
+.ui-button__icon { display: inline-flex; align-items: center; justify-content: center; }
+
+.ui-button--primary {
+  color: var(--eigi-action-fg);
+  background: var(--eigi-action-bg);
+  box-shadow: var(--eigi-shadow-sm);
+}
+.ui-button--primary:not(:disabled):hover {
+  background: var(--eigi-action-hover);
+  box-shadow: var(--eigi-shadow-md);
+  transform: translateY(-1px);
+}
+.ui-button--secondary {
+  color: var(--eigi-ink);
+  border-color: var(--eigi-border);
+  background: var(--eigi-surface);
+}
+.ui-button--secondary:not(:disabled):hover {
+  border-color: var(--eigi-border-strong);
+  background: var(--eigi-surface-muted);
+}
+.ui-button--outline {
+  color: var(--eigi-ink-soft);
+  border-color: var(--eigi-border-strong);
+  background: transparent;
+}
+.ui-button--outline:not(:disabled):hover { background: var(--eigi-surface-muted); }
+.ui-button--ghost { color: var(--eigi-ink-soft); background: transparent; }
+.ui-button--ghost:not(:disabled):hover { color: var(--eigi-ink); background: var(--eigi-surface-muted); }
+.ui-button--danger { color: #fff; background: var(--eigi-danger); }
+.ui-button--danger:not(:disabled):hover { filter: brightness(.94); }
+
+/* Shared badge primitive */
+.ui-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--eigi-radius-pill);
+  color: var(--eigi-ink-soft);
+  background: var(--eigi-surface-muted);
+  font-size: 10.5px;
+  font-weight: 680;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ui-badge__dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ui-badge--neutral { color: var(--eigi-ink-soft); background: var(--eigi-surface-muted); border-color: var(--eigi-border); }
+.ui-badge--success { color: var(--eigi-success); background: var(--eigi-success-bg); }
+.ui-badge--warning { color: var(--eigi-warning); background: var(--eigi-warning-bg); }
+.ui-badge--danger { color: var(--eigi-danger); background: var(--eigi-danger-bg); }
+.ui-badge--info { color: var(--eigi-info); background: var(--eigi-info-bg); }
+
+/* Shared card primitive */
+.ui-card {
+  min-width: 0;
+  border: 1px solid var(--eigi-border);
+  border-radius: var(--eigi-radius-xl);
+  background: var(--eigi-surface);
+  box-shadow: var(--eigi-shadow-md);
+}
+
+/* Shared form controls */
+.ui-input,
+.ui-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--eigi-border);
+  border-radius: var(--eigi-radius-md);
+  color: var(--eigi-ink);
+  background: var(--eigi-surface-raised);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color var(--eigi-motion-base) var(--eigi-ease-standard),
+    background var(--eigi-motion-base) var(--eigi-ease-standard),
+    box-shadow var(--eigi-motion-base) var(--eigi-ease-standard);
+}
+.ui-select { cursor: pointer; }
+.ui-input::placeholder { color: var(--eigi-muted); opacity: .72; }
+.ui-input:hover:not(:disabled),
+.ui-select:hover:not(:disabled) { border-color: var(--eigi-border-strong); }
+.ui-input:focus,
+.ui-select:focus {
+  border-color: var(--eigi-accent);
+  outline: 0;
+  box-shadow: var(--eigi-focus-ring);
+}
+.ui-input:disabled,
+.ui-select:disabled { opacity: .58; cursor: not-allowed; }
+.ui-input[aria-invalid="true"],
+.ui-select[aria-invalid="true"] {
+  border-color: var(--eigi-danger);
+  background: var(--eigi-danger-bg);
+}
+
+/* Short, non-interactive hints. Use Dialog/Popover for interactive content. */
+.ui-tooltip { position: relative; display: inline-flex; align-items: center; }
+.ui-tooltip__bubble {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: min(260px, 80vw);
+  padding: 8px 10px;
+  border: 1px solid var(--eigi-border);
+  border-radius: var(--eigi-radius-sm);
+  color: var(--eigi-ink);
+  background: var(--eigi-surface-raised);
+  box-shadow: var(--eigi-shadow-md);
+  font-size: 10.5px;
+  font-weight: 560;
+  line-height: 1.45;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--eigi-motion-fast) ease, transform var(--eigi-motion-fast) ease, visibility var(--eigi-motion-fast);
+}
+.ui-tooltip:hover .ui-tooltip__bubble,
+.ui-tooltip:focus-within .ui-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Existing app-specific components now consume the shared tokens. */
+.field .ui-input,
+.field .ui-select {
+  height: 47px;
+  border-color: var(--eigi-border);
+  border-radius: var(--eigi-radius-md);
+  color: var(--eigi-ink);
+  background: var(--eigi-surface-raised);
+}
+.field .ui-input:focus,
+.field .ui-select:focus {
+  border-color: var(--eigi-accent);
+  box-shadow: var(--eigi-focus-ring);
+}
+.submit-button.ui-button--primary {
+  min-width: 176px;
+  justify-content: space-between;
+  color: var(--eigi-action-fg);
+  background: var(--eigi-action-bg);
+}
+.submit-button.ui-button--primary:hover { background: var(--eigi-action-hover); }
+.theme-toggle.ui-button--ghost {
+  border: 1px solid var(--eigi-border);
+  color: var(--eigi-ink);
+  background: var(--eigi-surface);
+}
+.theme-toggle.ui-button--ghost:hover { background: var(--eigi-surface-muted); }
+.demo-label.ui-badge { min-height: 30px; padding: 8px 13px; font-size: 11px; }
+.page-badge.ui-badge { min-height: 38px; padding: 10px 14px; }
+.vehicle-status.ui-badge { min-height: 28px; padding: 7px 10px; }
+
+html[data-theme="dark"] .page-badge.ui-badge,
+html[data-theme="dark"] .demo-label.ui-badge { border-color: var(--eigi-border); }
+html[data-theme="dark"] .field .ui-input,
+html[data-theme="dark"] .field .ui-select {
+  color: var(--eigi-ink);
+  background: var(--eigi-surface-raised);
+  border-color: var(--eigi-border);
+}
+html[data-theme="dark"] .ui-card { border-color: var(--eigi-border); }
+html[data-theme="dark"] .theme-toggle.ui-button--ghost { color: var(--eigi-ink); background: var(--eigi-surface-raised); }
+
+@media (max-width: 560px) {
+  .ui-button--lg { min-height: 46px; }
+  .ui-tooltip__bubble { left: 0; transform: translate(0, 4px); }
+  .ui-tooltip:hover .ui-tooltip__bubble,
+  .ui-tooltip:focus-within .ui-tooltip__bubble { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button,
+  .ui-input,
+  .ui-select,
+  .ui-tooltip__bubble { transition: none; }
+}

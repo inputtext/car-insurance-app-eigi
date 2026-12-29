@@ -10,6 +10,7 @@ import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
 import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
 import { CAR_MODELS, type CarModelOption } from "./data/carModels";
+import { Badge, Button, Card, Tooltip } from "./components/ui";
 
 function App() {
   const [vehicle, setVehicle] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
@@ -129,10 +130,12 @@ function App() {
         </nav>
 
         <div className="topbar-right">
-          <span className="demo-label"><span /> Simulated</span>
-          <button type="button" className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark AMOLED mode"} aria-pressed={dark} onClick={() => setDark(!dark)}>
+          <Tooltip content="Training environment — all quote and provider data is simulated.">
+            <Badge tone="success" dot className="demo-label">Simulated</Badge>
+          </Tooltip>
+          <Button type="button" variant="ghost" size="icon" className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark AMOLED mode"} aria-pressed={dark} onClick={() => setDark(!dark)}>
             {dark ? "☀" : "☾"}
-          </button>
+          </Button>
           <span className="profile-avatar" aria-label="Demo profile">E</span>
         </div>
       </header>
@@ -151,15 +154,15 @@ function App() {
               quote, so a lower premium can never hide behind different inputs.
             </p>
           </div>
-          <div className="page-badge"><span className="badge-check">✓</span> Simulated experience</div>
+          <Badge tone="neutral" className="page-badge"><span className="badge-check">✓</span> Simulated experience</Badge>
         </div>
 
-        <section className="workspace-card" aria-label="Vehicle details form">
+        <Card as="section" className="workspace-card" aria-label="Vehicle details form">
           <div className="form-pane">
             <VehicleForm key={selectedModel.id} initialValues={vehicle} onSubmit={handleSubmit} onValuesChange={handleValuesChange} />
           </div>
           <VehiclePreview vehicle={vehicle} selectedModel={selectedModel} onSelectModel={handleSelectModel} />
-        </section>
+        </Card>
 
         {readyDetails && (
           <section className="ready-panel" aria-live="polite">

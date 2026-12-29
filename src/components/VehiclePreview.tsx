@@ -2,6 +2,7 @@ import type { VehicleDetails } from "../types/quote";
 import { Vehicle3DViewer } from "./Vehicle3DViewer";
 import { useEffect } from "react";
 import { CAR_MODELS, type CarModelOption } from "../data/carModels";
+import { Badge } from "./ui";
 
 interface VehiclePreviewProps {
   vehicle: VehicleDetails;
@@ -63,7 +64,7 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
           <span className="vehicle-make">{selectedModel.name.toUpperCase()} · 3D REFERENCE</span>
           <h3>{vehicle.vehicleModel || "Your vehicle"}</h3>
         </div>
-        <span className="vehicle-status"><span /> Selected</span>
+        <Badge tone="success" dot className="vehicle-status">Selected</Badge>
       </div>
 
       <div className="preview-specs">

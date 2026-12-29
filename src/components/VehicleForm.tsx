@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Button, SelectInput, TextInput } from "./ui";
 import {
   DEFAULT_VEHICLE_DETAILS,
   type AddOn,
@@ -88,7 +89,7 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
       <div className="field-grid">
         <div className="field field-wide">
           <label htmlFor="vehicleModel">Vehicle model <span className="required">*</span></label>
-          <input
+          <TextInput
             id="vehicleModel"
             name="vehicleModel"
             value={values.vehicleModel}
@@ -103,7 +104,7 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
 
         <div className="field">
           <label htmlFor="year">Manufacturing year <span className="required">*</span></label>
-          <input
+          <TextInput
             id="year"
             name="year"
             type="number"
@@ -119,7 +120,7 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
 
         <div className="field">
           <label htmlFor="fuelType">Fuel type <span className="required">*</span></label>
-          <select
+          <SelectInput
             id="fuelType"
             name="fuelType"
             value={values.fuelType}
@@ -131,13 +132,13 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
             <option value="diesel">Diesel</option>
             <option value="cng">CNG</option>
             <option value="electric">Electric</option>
-          </select>
+          </SelectInput>
           {errors.fuelType && <span className="field-error" id="fuelType-error">{errors.fuelType}</span>}
         </div>
 
         <div className="field field-wide">
           <label htmlFor="city">Registration city <span className="required">*</span></label>
-          <input
+          <TextInput
             id="city"
             name="city"
             value={values.city}
@@ -234,10 +235,9 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
       </section>
 
       <div className="form-actions">
-        <button className="submit-button" type="submit">
-          <span>Save details</span>
-          <span className="button-arrow" aria-hidden="true">↗</span>
-        </button>
+        <Button className="submit-button" variant="primary" size="lg" type="submit" rightIcon={<span className="button-arrow" aria-hidden="true">↗</span>}>
+          Save details
+        </Button>
       </div>
 
       {submitted && (
