@@ -190,19 +190,19 @@ function App() {
           <p>Simulated preview — real provider comparison arrives Day 2–3.</p>
         </div>
         <div className="bento-grid">
-          <article className="bento-card bento-wide">
-            <span>Best value</span>
+          <article className="bento-card bento-wide border-glow">
+            <span>Best value · Recommended</span>
             <strong>Cheaper ≠ better</strong>
             <p>We flag when a lower premium drops IDV, raises deductible, or removes add-ons.</p>
           </article>
           <article className="bento-card">
             <span>Providers</span>
-            <strong>3 simulated</strong>
+            <strong><CountUp value={3} /> simulated</strong>
             <p>Quoted in parallel from the same car details.</p>
           </article>
           <article className="bento-card">
             <span>Your gaps</span>
-            <strong>{4 - vehicle.addOns.length} to review</strong>
+            <strong><CountUp value={4 - vehicle.addOns.length} /> to review</strong>
             <p>Add-ons missing from your current selection.</p>
           </article>
           <article className="bento-card bento-wide">
@@ -211,6 +211,11 @@ function App() {
             <p>Premium, IDV, deductible and add-ons side by side — differences highlighted.</p>
           </article>
         </div>
+        <ol className="stepper" aria-label="Project journey">
+          {["Day 1 · Entry", "Day 2 · Providers", "Day 3 · Compare", "Day 4 · Verify"].map((step, i) => (
+            <li key={step} className={i === 0 ? "done" : ""}><span>{i + 1}</span>{step}</li>
+          ))}
+        </ol>
       </section>
 
       <footer className="page-footer">
@@ -269,4 +274,20 @@ function PixelMatrix() {
     return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); };
   }, []);
   return <canvas ref={ref} className="pixel-matrix" aria-hidden="true" />;
+}
+
+function CountUp({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obj = { n: 0 };
+    const tween = gsap.to(obj, {
+      n: value, duration: 1.4, ease: "power2.out",
+      scrollTrigger: { trigger: el, start: "top 90%" },
+      onUpdate: () => { el.textContent = String(Math.round(obj.n)); },
+    });
+    return () => { tween.kill(); };
+  }, [value]);
+  return <span ref={ref}>0</span>;
 }

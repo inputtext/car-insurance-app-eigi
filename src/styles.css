@@ -974,3 +974,49 @@ html[data-theme="dark"] .bento-card {
   .bento-grid { grid-template-columns: 1fr; }
   .bento-wide { grid-column: span 1; }
 }
+
+/* ---------- React Bits phase (adapted) ---------- */
+.split-text span {
+  display: inline-block; opacity: 0;
+  animation: split-in .7s cubic-bezier(.2,.9,.25,1.1) forwards;
+}
+@keyframes split-in {
+  from { opacity: 0; transform: translateY(26px) rotateX(70deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.magnet { transition: transform .25s cubic-bezier(.2,.9,.3,1.4); }
+.border-glow { position: relative; }
+.border-glow::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--glow-angle, 0deg), #f6a24b, transparent 30%, #d94f2a 55%, transparent 80%, #f6a24b);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: glow-spin 4s linear infinite; pointer-events: none;
+}
+@property --glow-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes glow-spin { to { --glow-angle: 360deg; } }
+html[data-theme="dark"] .hero-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background-image: radial-gradient(circle, #f6a24b 1.5px, transparent 1.6px);
+  background-size: 18px 18px; transition: opacity .35s ease;
+}
+html[data-theme="dark"] .hero-card:hover::before { opacity: .35; }
+.stepper {
+  display: flex; gap: 10px; flex-wrap: wrap; margin: 34px 0 0; padding: 0; list-style: none;
+}
+.stepper li {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px;
+  border-radius: 999px; background: #fffdf9; border: 1px solid #ecdcc2;
+  font-size: 13px; font-weight: 650; color: #6f5136;
+}
+.stepper li span {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: #f3e7d3; color: #a07a55; font-size: 12px;
+}
+.stepper li.done { color: #211912; }
+.stepper li.done span { background: #f6a24b; color: #211912; }
+html[data-theme="dark"] .stepper li { background: #14100d; border-color: #ffffff1a; color: #c9b8a3; }
+html[data-theme="dark"] .stepper li.done { color: #fff7ec; }
+@media (prefers-reduced-motion: reduce) {
+  .split-text span, .border-glow::before { animation: none; opacity: 1; }
+}
