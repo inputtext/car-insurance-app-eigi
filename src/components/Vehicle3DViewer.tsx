@@ -1,12 +1,15 @@
 import {
+  useEffect,
   useMemo,
   useRef,
+  useState,
   type KeyboardEvent,
   type MutableRefObject,
   type PointerEvent,
   type WheelEvent,
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as THREE from "three";
 
 interface CarSceneProps {
@@ -14,6 +17,7 @@ interface CarSceneProps {
   pitch: MutableRefObject<number>;
   distance: MutableRefObject<number>;
   dragging: MutableRefObject<boolean>;
+  swiftScene: THREE.Object3D | null;
 }
 
 function makeSideWindow(points: [number, number][]) {
@@ -211,6 +215,56 @@ function CarModel({
   );
 }
 
+
+function SuzukiSwiftModel({
+  source,
+  yaw,
+  dragging,
+}: {
+  source: THREE.Object3D;
+  yaw: MutableRefObject<number>;
+  dragging: MutableRefObject<boolean>;
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+
+  const preparedModel = useMemo(() => {
+    const clone = source.clone(true);
+    clone.updateMatrixWorld(true);
+
+    const bounds = new THREE.Box3().setFromObject(clone);
+    const size = bounds.getSize(new THREE.Vector3());
+    const center = bounds.getCenter(new THREE.Vector3());
+    const scale = 4.35 / Math.max(size.z, size.x);
+
+    clone.scale.setScalar(scale);
+    clone.position.set(
+      -center.x * scale,
+      -bounds.min.y * scale + 0.025,
+      -center.z * scale,
+    );
+
+    clone.traverse((object) => {
+      if (object instanceof THREE.Mesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+
+    return clone;
+  }, [source]);
+
+  useFrame((_, delta) => {
+    if (!dragging.current) yaw.current += delta * 0.13;
+    if (groupRef.current) groupRef.current.rotation.y = yaw.current;
+  });
+
+  return (
+    <group ref={groupRef}>
+      <primitive object={preparedModel} dispose={null} />
+    </group>
+  );
+}
+
 function CameraRig({
   pitch,
   distance,
@@ -239,21 +293,55 @@ function CarScene(props: CarSceneProps) {
         <circleGeometry args={[2.5, 64]} />
         <meshBasicMaterial color="#b8d9ef" transparent opacity={0.15} />
       </mesh>
-      <CarModel yaw={props.yaw} dragging={props.dragging} />
+      {props.swiftScene ? (
+        <SuzukiSwiftModel
+          source={props.swiftScene}
+          yaw={props.yaw}
+          dragging={props.dragging}
+        />
+      ) : (
+        <CarModel yaw={props.yaw} dragging={props.dragging} />
+      )}
       <CameraRig pitch={props.pitch} distance={props.distance} />
     </>
   );
 }
 
 export function Vehicle3DViewer() {
+  const [swiftScene, setSwiftScene] = useState<THREE.Object3D | null>(null);
+  const [assetStatus, setAssetStatus] = useState<"loading" | "loaded" | "missing">("loading");
   const yaw = useRef(-0.55);
   const pitch = useRef(0.04);
   const distance = useRef(7.1);
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
 
+  useEffect(() => {
+    let cancelled = false;
+    const loader = new GLTFLoader();
+
+    loader.load(
+      "/models/suzuki_swift.glb",
+      (gltf) => {
+        if (cancelled) return;
+        setSwiftScene(gltf.scene);
+        setAssetStatus("loaded");
+      },
+      undefined,
+      () => {
+        if (cancelled) return;
+        setAssetStatus("missing");
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest("button")) return;
     dragging.current = true;
     lastPointer.current = { x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -316,12 +404,24 @@ export function Vehicle3DViewer() {
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         fallback={<div className="vehicle-3d-fallback">3D preview is not available in this browser.</div>}
       >
-        <CarScene yaw={yaw} pitch={pitch} distance={distance} dragging={dragging} />
+        <CarScene
+          yaw={yaw}
+          pitch={pitch}
+          distance={distance}
+          dragging={dragging}
+          swiftScene={swiftScene}
+        />
       </Canvas>
 
       <div className="viewer-topline">
-        <span className="viewer-live-dot" /> LIVE 3D PREVIEW
+        <span className="viewer-live-dot" />
+        {assetStatus === "loaded" ? "SUZUKI SWIFT · 3D MODEL" : "3D VEHICLE PREVIEW"}
       </div>
+      {assetStatus === "missing" && (
+        <div className="viewer-model-hint" role="status">
+          Add the Suzuki Swift GLB to public/models to load the real car.
+        </div>
+      )}
       <button className="viewer-reset" type="button" onClick={resetView} aria-label="Reset 3D car view">
         <span aria-hidden="true">↺</span> Reset view
       </button>
