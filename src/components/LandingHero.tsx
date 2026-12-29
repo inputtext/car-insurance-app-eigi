@@ -28,10 +28,15 @@ function useAnimatedScore(target: number): [number, React.MutableRefObject<{ v: 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       objRef.current.v = target; setDisplay(target); return;
     }
-    const tween = gsap.to(objRef.current, {
-      v: target, duration: 0.75, ease: "power3.out", overwrite: true,
-      onUpdate: () => setDisplay(objRef.current.v),
-    });
+    const tween = gsap.timeline({ overwrite: true })
+      .to(objRef.current, {
+        v: Math.min(100, target + 2), duration: 0.85, ease: "power2.in",
+        onUpdate: () => setDisplay(objRef.current.v),
+      })
+      .to(objRef.current, {
+        v: target, duration: 0.4, ease: "power2.out",
+        onUpdate: () => setDisplay(objRef.current.v),
+      });
     return () => { tween.kill(); };
   }, [target]);
   return [display, objRef, setDisplay];
@@ -156,9 +161,13 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
         .fromTo(".gauge-wrap", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.3)
         .fromTo(".gauge-label, .gauge-score", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: 0.06 }, 0.45)
         .to(scoreObj.current, {
-          v: score, duration: 1.35, ease: "power3.out",
+          v: Math.min(100, score + 2), duration: 1.45, ease: "power2.in",
           onUpdate: () => setAnimatedFromGsap(scoreObj.current.v),
         }, 0.42)
+        .to(scoreObj.current, {
+          v: score, duration: 0.45, ease: "power2.out",
+          onUpdate: () => setAnimatedFromGsap(scoreObj.current.v),
+        }, 1.87)
         .fromTo(".journey-head", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.55)
         .fromTo(".journey-line", { clipPath: "inset(0 100% 0 0)" },
           { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power2.inOut" }, 0.75)
