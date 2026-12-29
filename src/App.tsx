@@ -20,46 +20,46 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <div className="brand-area">
-          <span className="menu-mark" aria-hidden="true"><i /><i /><i /></span>
-          <a className="brand" href="/" aria-label="Eigi home">
-            <span className="brand-symbol">e</span>
-            <span>eigi<span className="brand-period">.</span></span>
-          </a>
-        </div>
+        <a className="brand-lockup" href="/" aria-label="Eigi home">
+          <span className="brand-symbol">e</span>
+          <span className="brand">eigi<span className="brand-period">.</span></span>
+        </a>
 
         <nav className="progress-nav" aria-label="Application progress">
           <div className="progress-track" />
           <div className="progress-step active" aria-current="step">
-            <span className="step-circle">1</span>
-            <span className="step-label">Vehicle details</span>
+            <span className="step-circle">01</span>
+            <span className="step-label">Vehicle</span>
           </div>
           <div className="progress-step">
-            <span className="step-circle">2</span>
-            <span className="step-label">Cover preferences</span>
+            <span className="step-circle">02</span>
+            <span className="step-label">Cover</span>
           </div>
           <div className="progress-step">
-            <span className="step-circle">3</span>
-            <span className="step-label">Review details</span>
+            <span className="step-circle">03</span>
+            <span className="step-label">Review</span>
           </div>
         </nav>
 
         <div className="topbar-right">
-          <span className="demo-label"><span /> LOCAL DEMO</span>
-          <span className="profile-avatar" aria-label="Demo profile">E</span>
+          <span className="demo-label"><span />DAY 01 <i /> LOCAL DEMO</span>
         </div>
       </header>
 
       <section className="page-intro">
-        <div>
-          <span className="page-eyebrow">MOTOR INSURANCE <span>/</span> NEW APPLICATION</span>
-          <h1>Let’s get your car covered.</h1>
-          <p>Add your vehicle details and choose the cover that suits your needs.</p>
+        <div className="intro-copy">
+          <span className="page-eyebrow"><span className="eyebrow-line" /> MOTOR INSURANCE <span className="eyebrow-slash">/</span> APPLICATION 01</span>
+          <h1>Your car.<br /><span>Your kind of cover.</span></h1>
+          <p>Start with the details that matter. Shape your vehicle profile and choose the protection you need.</p>
         </div>
-        <div className="page-badge"><span className="badge-check">✓</span> Simulated experience</div>
+        <aside className="intro-aside" aria-label="Application information">
+          <span className="intro-aside-index">01 <span>—</span> 03</span>
+          <span className="intro-aside-label">A CLEARER START</span>
+          <p>This local demo collects your vehicle and coverage preferences. No live insurer is connected.</p>
+        </aside>
       </section>
 
-      <section className="workspace-card" aria-label="Vehicle details form">
+      <section className="workspace-card" aria-label="Vehicle and coverage details">
         <div className="form-pane">
           <VehicleForm onSubmit={handleSubmit} onValuesChange={handleValuesChange} />
         </div>
@@ -69,12 +69,12 @@ function App() {
       {readyDetails && (
         <section className="ready-panel" aria-live="polite">
           <span className="ready-icon" aria-hidden="true">✓</span>
-          <div>
-            <strong>Vehicle details saved</strong>
+          <div className="ready-copy">
+            <strong>Vehicle details validated</strong>
             <p>
-              {readyDetails.vehicleModel} · {readyDetails.year} · {readyDetails.fuelType} · {readyDetails.city}
+              {readyDetails.vehicleModel} <span className="ready-separator">/</span> {readyDetails.year} <span className="ready-separator">/</span> {readyDetails.fuelType} <span className="ready-separator">/</span> {readyDetails.city}
               <span className="ready-subline">
-                {readyDetails.coverType === "comprehensive" ? "Comprehensive" : "Third-party"} cover · {readyDetails.addOns.length} add-on(s)
+                {readyDetails.coverType === "comprehensive" ? "Comprehensive" : "Third-party"} cover · {readyDetails.addOns.length} add-on(s) selected. This profile is stored in the current session only.
               </span>
             </p>
           </div>
@@ -82,8 +82,9 @@ function App() {
       )}
 
       <footer className="page-footer">
-        <span>© 2026 Eigi · Training project</span>
-        <span>Local demo only · No live insurance provider connection</span>
+        <span className="footer-brand">EIGI<span>.</span> MOTOR</span>
+        <span>Day 01 · Vehicle setup</span>
+        <span>Simulated environment · No live insurance provider connection</span>
       </footer>
     </main>
   );
