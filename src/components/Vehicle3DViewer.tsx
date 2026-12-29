@@ -21,55 +21,6 @@ interface CarSceneProps {
   swiftScene: THREE.Object3D | null;
 }
 
-function makeSideWindow(points: [number, number][]) {
-  const shape = new THREE.Shape();
-  shape.moveTo(points[0][0], points[0][1]);
-  for (const [x, y] of points.slice(1)) shape.lineTo(x, y);
-  shape.closePath();
-  return shape;
-}
-
-function Wheel({ x, z }: { x: number; z: number }) {
-  const side = Math.sign(z);
-  return (
-    <group position={[x, 0.43, z]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.405, 0.405, 0.245, 36]} />
-        <meshStandardMaterial color="#17212b" roughness={0.82} />
-      </mesh>
-      <mesh position={[0, 0, side * 0.126]}>
-        <torusGeometry args={[0.285, 0.035, 9, 36]} />
-        <meshStandardMaterial color="#a9bac8" metalness={0.78} roughness={0.25} />
-      </mesh>
-      <mesh position={[0, 0, side * 0.13]}>
-        <circleGeometry args={[0.255, 36]} />
-        <meshStandardMaterial color="#43596b" metalness={0.72} roughness={0.3} />
-      </mesh>
-      {Array.from({ length: 6 }, (_, index) => {
-        const angle = (index / 6) * Math.PI * 2;
-        return (
-          <mesh
-            key={index}
-            position={[Math.cos(angle) * 0.135, Math.sin(angle) * 0.135, side * 0.145]}
-            rotation={[0, 0, angle]}
-          >
-            <boxGeometry args={[0.035, 0.205, 0.025]} />
-            <meshStandardMaterial color="#e1edf5" metalness={0.82} roughness={0.22} />
-          </mesh>
-        );
-      })}
-      <mesh position={[0, 0, side * 0.16]}>
-        <circleGeometry args={[0.075, 24]} />
-        <meshStandardMaterial color="#c9d8e3" metalness={0.85} roughness={0.2} />
-      </mesh>
-      <mesh position={[0, 0, side * 0.17]}>
-        <circleGeometry args={[0.032, 20]} />
-        <meshStandardMaterial color="#466178" metalness={0.7} roughness={0.25} />
-      </mesh>
-    </group>
-  );
-}
-
 
 function SuzukiSwiftModel({
   source,
