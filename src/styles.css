@@ -839,3 +839,57 @@ button, .pill-nav-item, .model-chip, .premium-ranges button { min-height: 40px; 
   .landing-grid { gap: 14px; }
   .hero-card { min-height: 168px; }
 }
+
+/* ---------- Dark AMOLED mode + pixel matrix ---------- */
+.theme-toggle {
+  width: 42px; height: 42px; border: 1px solid #e8d5bd; border-radius: 50%;
+  color: #2b2118; background: #fffaf2cc; font-size: 18px; cursor: pointer;
+  transition: transform .25s ease, background .25s ease;
+}
+.theme-toggle:hover { transform: rotate(-18deg) scale(1.06); }
+.pixel-matrix { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+html[data-theme="dark"] body { background: #000; color: #f5efe6; }
+html[data-theme="dark"] .landing {
+  background:
+    radial-gradient(55% 45% at 50% 72%, #f08a3c33, transparent 70%),
+    radial-gradient(45% 40% at 88% 18%, #7c5cff2e, transparent 70%),
+    radial-gradient(40% 35% at 8% 12%, #d94f2a26, transparent 70%),
+    linear-gradient(180deg, #050505, #000 55%, #0a0605);
+}
+html[data-theme="dark"] .landing-grid, html[data-theme="dark"] .premium-strip,
+html[data-theme="dark"] .entry, html[data-theme="dark"] .topbar { position: relative; z-index: 2; }
+html[data-theme="dark"] .topbar { position: fixed; }
+html[data-theme="dark"] .topbar.scrolled { background: #000000b8; box-shadow: 0 12px 40px #00000080; }
+html[data-theme="dark"] .brand, html[data-theme="dark"] .landing-center h1,
+html[data-theme="dark"] .gauge-score strong, html[data-theme="dark"] .entry h2 { color: #fff7ec; }
+html[data-theme="dark"] .landing-sub, html[data-theme="dark"] .hero-card-foot,
+html[data-theme="dark"] .landing-stats span, html[data-theme="dark"] .entry-intro p { color: #c9b8a3; }
+html[data-theme="dark"] .pill-nav { background: #ffffff14; }
+html[data-theme="dark"] .pill-nav-item { color: #e8dcc9; }
+html[data-theme="dark"] .pill-nav-item.active { color: #211912; background: #f6a24b; }
+html[data-theme="dark"] .demo-label, html[data-theme="dark"] .theme-toggle {
+  color: #ffe3c2; background: #ffffff12; border-color: #ffffff24;
+}
+html[data-theme="dark"] .hero-card {
+  color: #fff7ec; background: linear-gradient(160deg, #171310, #0b0908);
+  border: 1px solid #ffffff14; box-shadow: 0 24px 60px #000000a6;
+}
+html[data-theme="dark"] .hero-card-gradient { background: linear-gradient(150deg, #d94f2a, #f08a3c 62%, #f6b25e); }
+html[data-theme="dark"] .landing-cta { color: #211912; background: #f6a24b; }
+html[data-theme="dark"] .entry { background: linear-gradient(180deg, #000, #070505); }
+html[data-theme="dark"] .workspace-card {
+  background: linear-gradient(135deg, #14100d, #0a0807 55%, #120d12);
+  border: 1px solid #ffffff14; box-shadow: 0 30px 80px #000;
+}
+html[data-theme="dark"] .field label, html[data-theme="dark"] .form-pane h3,
+html[data-theme="dark"] .preview-pane h3 { color: #f5efe6; }
+html[data-theme="dark"] .field input, html[data-theme="dark"] .field select {
+  color: #fff7ec; background: #ffffff0d; border-color: #ffffff1f;
+}
+html[data-theme="dark"] .cover-card, html[data-theme="dark"] .addon-card, html[data-theme="dark"] .model-chip {
+  color: #f5efe6; background: #ffffff0a; border-color: #ffffff1a;
+}
+html[data-theme="dark"] .spec-pill { color: #ffe3c2; background: #ffffff10; }
+html[data-theme="dark"] .page-footer { color: #c9b8a3; background: #000; }
+html[data-theme="dark"] .card-detail { color: #fff7ec; background: linear-gradient(160deg, #1a1512, #0b0908); }
+html[data-theme="dark"] .card-detail-rows div { background: #ffffff0f; }
