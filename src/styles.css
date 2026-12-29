@@ -1111,3 +1111,6 @@ html[data-theme="dark"] .cover-option.selected small,
 html[data-theme="dark"] .addon-option.selected small { color: #6f4520; }
 html[data-theme="dark"] .preview-specs strong { color: #fff7ec; }
 html[data-theme="dark"] .vehicle-status { color: #9fe8bb; background: #123524; }
+html[data-theme="dark"] .preview-spec { background: #14100d; border: 1px solid #ffffff1a; }
+html[data-theme="dark"] .preview-note { background: #14100d; border-color: #ffffff1a; }
+html[data-theme="dark"] .preview-note p { color: #c9b8a3; }
