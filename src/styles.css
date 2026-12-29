@@ -893,3 +893,4 @@ html[data-theme="dark"] .spec-pill { color: #ffe3c2; background: #ffffff10; }
 html[data-theme="dark"] .page-footer { color: #c9b8a3; background: #000; }
 html[data-theme="dark"] .card-detail { color: #fff7ec; background: linear-gradient(160deg, #1a1512, #0b0908); }
 html[data-theme="dark"] .card-detail-rows div { background: #ffffff0f; }
+html[data-theme="dark"], html[data-theme="dark"] :root { background: #000; }
