@@ -313,10 +313,10 @@ function CarScene(props: CarSceneProps) {
 export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { modelUrl?: string }) {
   const [swiftScene, setSwiftScene] = useState<THREE.Object3D | null>(null);
   const [assetStatus, setAssetStatus] = useState<"loading" | "loaded" | "missing">("loading");
-  const [zoomLevel, setZoomLevel] = useState(60);
+  const [zoomLevel, setZoomLevel] = useState(65);
   const yaw = useRef(-0.55);
   const pitch = useRef(0.04);
-  const distance = useRef(6.2);
+  const distance = useRef(5.6);
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
 
@@ -387,13 +387,13 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
   function applyZoom(level: number) {
     const clamped = THREE.MathUtils.clamp(level, 0, 100);
     setZoomLevel(clamped);
-    distance.current = 8.6 - (clamped / 100) * 4.0;
+    distance.current = 8.6 - (clamped / 100) * 4.6;
   }
 
   function resetView() {
     yaw.current = -0.55;
     pitch.current = 0.04;
-    applyZoom(60);
+    applyZoom(65);
   }
 
   return (

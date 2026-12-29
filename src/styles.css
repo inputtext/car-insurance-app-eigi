@@ -629,3 +629,7 @@ body {
   .vehicle-preview { border-left: 0; border-top: 1px solid #ffffff80; }
   .entry { min-height: 0; }
 }
+
+/* Bigger, more present 3D stage */
+.car-stage-3d { min-height: clamp(300px, 40vh, 420px); }
+.vehicle-3d-viewer { height: clamp(300px, 40vh, 420px); }
