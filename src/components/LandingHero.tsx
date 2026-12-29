@@ -5,6 +5,7 @@ import gsap from "gsap";
 gsap.ticker.lagSmoothing(0);
 import type { VehicleDetails } from "../types/quote";
 import { Button, Card, Dialog, Icon } from "./ui";
+import { AnimatedNumber } from "./motion/AnimatedNumber";
 
 /**
  * Landing hero in the warm "coverage score" style: side cards + a big gauge.
@@ -150,6 +151,62 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
       setDetail(next);
     }
   }
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".hero-card"));
+    const cleanups = cards.map((card) => {
+      gsap.set(card, { transformPerspective: 900, transformOrigin: "center center" });
+
+      const rotateX = gsap.quickTo(card, "rotationX", { duration: 0.42, ease: "power3.out" });
+      const rotateY = gsap.quickTo(card, "rotationY", { duration: 0.42, ease: "power3.out" });
+
+      const onPointerEnter = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        gsap.to(card, { y: -5, scale: 1.012, duration: 0.28, ease: "power3.out", overwrite: "auto" });
+      };
+      const onPointerMove = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        rotateY(x * 4);
+        rotateX(y * -3);
+      };
+      const reset = () => {
+        gsap.to(card, {
+          y: 0, scale: 1, rotationX: 0, rotationY: 0,
+          duration: 0.52, ease: "power3.out", overwrite: "auto",
+        });
+      };
+      const onFocus = () => {
+        gsap.to(card, { y: -3, scale: 1.006, duration: 0.24, ease: "power2.out", overwrite: "auto" });
+      };
+      const onBlur = (event: FocusEvent) => {
+        if (event.relatedTarget instanceof Node && card.contains(event.relatedTarget)) return;
+        reset();
+      };
+
+      card.addEventListener("pointerenter", onPointerEnter);
+      card.addEventListener("pointermove", onPointerMove);
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("focusin", onFocus);
+      card.addEventListener("focusout", onBlur);
+
+      return () => {
+        card.removeEventListener("pointerenter", onPointerEnter);
+        card.removeEventListener("pointermove", onPointerMove);
+        card.removeEventListener("pointerleave", reset);
+        card.removeEventListener("focusin", onFocus);
+        card.removeEventListener("focusout", onBlur);
+        gsap.killTweensOf(card);
+      };
+    });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, []);
+
   const gaps = 4 - vehicle.addOns.length;
   const coverLabel = vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party";
   const fuelLabel = vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1);
@@ -182,8 +239,6 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
           v: score, duration: 0.45, ease: "power2.out",
           onUpdate: () => setAnimatedFromGsap(scoreObj.current.v),
         }, 1.87)
-        .fromTo(".premium-head", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.55)
-        .fromTo(".premium-chart", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.75)
         .fromTo(".hero-card",
           { autoAlpha: 0, y: 16 },
           { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.11 }, 1.55)
@@ -224,7 +279,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             <Sparkline variant="wave" />
             <div className="hero-card-foot">
               <span>{vehicle.vehicleModel || "Your car"}</span>
-              <span>{vehicle.addOns.length}/4 add-ons</span>
+              <span><AnimatedNumber value={vehicle.addOns.length} />/4 add-ons</span>
             </div>
           </Card>
 
@@ -264,7 +319,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             </div>
             <div>
               <span>Providers</span>
-              <strong>3 simulated</strong>
+              <strong><AnimatedNumber value={3} /> simulated</strong>
             </div>
             <div>
               <span>Next step</span>
@@ -299,8 +354,8 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
               <span className="hero-card-arrow dark" aria-hidden="true">↗</span>
             </div>
             <div className="hero-card-big">
-              3<small> providers</small>
-              {gaps > 0 && <span className="gap-pill">{gaps} gaps</span>}
+              <AnimatedNumber value={3} /><small> providers</small>
+              {gaps > 0 && <span className="gap-pill"><AnimatedNumber value={gaps} /> gaps</span>}
             </div>
             <Sparkline variant="dots" />
             <div className="hero-card-foot">
@@ -360,7 +415,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
           </dl>
         </>)}
         {detail === "quotes" && (<>
-          <div className="hero-card-big">3<small> providers</small></div>
+          <div className="hero-card-big"><AnimatedNumber value={3} /><small> providers</small></div>
           <dl className="card-detail-rows">
             <div><dt>Providers</dt><dd>3 simulated, quoted in parallel (Day 2)</dd></div>
             <div><dt>Comparison</dt><dd>Premium vs IDV, deductible and add-ons (Day 3)</dd></div>

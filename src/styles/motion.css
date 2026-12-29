@@ -1,0 +1,190 @@
+/* Phase 6 — premium motion layer. GSAP owns complex choreography; CSS handles loading feedback. */
+.hero-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-card-top,
+.hero-card-big,
+.hero-card-foot {
+  transform: translateZ(10px);
+}
+.premium-tick {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.premium-point {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ready-panel {
+  transform-origin: top left;
+}
+
+/* Route-level lazy-load experience */
+.app-loading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+  color: var(--eigi-ink, #211a15);
+  background: var(--eigi-canvas, #f4eadc);
+}
+.app-loading__content {
+  display: grid;
+  width: min(320px, 100%);
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.app-loading__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+.app-loading__symbol {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--eigi-action-fg, #fff7ec);
+  background: var(--eigi-action-bg, #211912);
+  font-size: 16px;
+}
+.app-loading__orbit {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--eigi-border, #e7dccb);
+  border-top-color: var(--eigi-accent, #e05f2a);
+  border-radius: 50%;
+  animation: eigi-orbit 1s linear infinite;
+}
+.app-loading__orbit::after {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--eigi-accent, #e05f2a);
+  content: "";
+}
+.app-loading__copy {
+  display: grid;
+  gap: 5px;
+}
+.app-loading__copy strong {
+  font-size: 13px;
+  font-weight: 750;
+}
+.app-loading__copy span {
+  color: var(--eigi-muted, #8a7d70);
+  font-size: 11px;
+}
+.app-loading__bar {
+  display: block;
+  width: min(210px, 100%);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--eigi-border, #e7dccb);
+}
+.app-loading__bar i {
+  display: block;
+  width: 36%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--eigi-accent, #e05f2a);
+  animation: eigi-loading-sweep 1.4s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+html[data-theme="dark"] .app-loading {
+  color: var(--eigi-ink, #f5efe6);
+  background: var(--eigi-canvas, #050505);
+}
+
+/* The 3D stage keeps its loading overlay mounted so the hand-off can fade cleanly. */
+.viewer-loading {
+  inset: 0;
+  top: 0;
+  left: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 24px;
+  transform: none;
+  border: 1px solid var(--eigi-border, #e7dccb);
+  border-radius: inherit;
+  color: var(--eigi-ink-soft, #57493b);
+  background: color-mix(in srgb, var(--eigi-surface-raised, #fffdf9) 88%, transparent);
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.viewer-loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.viewer-spinner {
+  width: 26px;
+  height: 26px;
+  border-width: 2px;
+}
+.viewer-loader-copy {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.viewer-loader-copy strong {
+  color: var(--eigi-ink, #211a15);
+  font-size: 12px;
+  font-weight: 750;
+}
+.viewer-loader-copy small {
+  color: var(--eigi-muted, #8a7d70);
+  font-size: 10px;
+}
+.viewer-loading-track {
+  display: block;
+  width: min(180px, 58%);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--eigi-border, #e7dccb);
+}
+.viewer-loading-track i {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--eigi-accent, #e05f2a);
+  animation: eigi-loading-sweep 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.vehicle-3d-viewer.model-loaded canvas {
+  animation: none;
+}
+
+/* Motion-safe loading states */
+@keyframes eigi-orbit { to { transform: rotate(360deg); } }
+@keyframes eigi-loading-sweep {
+  0% { transform: translateX(-120%); }
+  55% { transform: translateX(180%); }
+  100% { transform: translateX(320%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card { will-change: auto; }
+  .app-loading__orbit,
+  .app-loading__bar i,
+  .viewer-spinner,
+  .viewer-loading-track i {
+    animation: none !important;
+  }
+  .viewer-loading { transition: none; }
+}

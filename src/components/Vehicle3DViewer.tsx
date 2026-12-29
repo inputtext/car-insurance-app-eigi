@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -14,6 +15,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import * as THREE from "three";
 import { Button, Icon } from "./ui";
+import gsap from "gsap";
 
 interface CarSceneProps {
   yaw: MutableRefObject<number>;
@@ -129,6 +131,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
   const [swiftScene, setSwiftScene] = useState<THREE.Object3D | null>(null);
   const [assetStatus, setAssetStatus] = useState<"loading" | "loaded" | "missing">("loading");
   const [zoomLevel, setZoomLevel] = useState(65);
+  const viewerRef = useRef<HTMLDivElement>(null);
   const yaw = useRef(-0.55);
   const pitch = useRef(0.04);
   const distance = useRef(5.0);
@@ -137,7 +140,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
 
   useEffect(() => {
     let cancelled = false;
-    setAssetStatus((prev) => (prev === "loaded" ? "loaded" : "loading"));
+    setAssetStatus("loading");
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -159,6 +162,35 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
       cancelled = true;
     };
   }, [modelUrl]);
+
+  useLayoutEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || assetStatus === "loading") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      if (assetStatus === "loaded") {
+        gsap.fromTo(
+          "canvas",
+          { autoAlpha: 0, y: 10, scale: 0.975 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.82, ease: "power3.out", clearProps: "transform" },
+        );
+        gsap.fromTo(
+          ".viewer-reset, .viewer-zoom, .viewer-instructions",
+          { autoAlpha: 0, y: 8 },
+          { autoAlpha: 1, y: 0, duration: 0.48, ease: "power2.out", stagger: 0.07, delay: 0.18 },
+        );
+      } else {
+        gsap.fromTo(
+          ".viewer-model-hint",
+          { autoAlpha: 0, y: -8 },
+          { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" },
+        );
+      }
+    }, viewer);
+
+    return () => { ctx.revert(); };
+  }, [assetStatus, modelUrl]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
@@ -212,6 +244,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
 
   return (
     <div
+      ref={viewerRef}
       className={`vehicle-3d-viewer ${assetStatus === "loaded" ? "model-loaded" : ""}`}
       role="group"
       aria-label="Interactive 3D car preview. Drag to rotate, scroll to zoom, or use arrow keys."
@@ -249,12 +282,19 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
         />
       </Canvas>
 
-      {assetStatus === "loading" && (
-        <div className="viewer-loading" role="status" aria-label="Loading 3D model">
-          <span className="viewer-spinner" aria-hidden="true" />
-          Loading car…
-        </div>
-      )}
+      <div
+        className={`viewer-loading${assetStatus === "loading" ? "" : " is-hidden"}`}
+        role={assetStatus === "loading" ? "status" : undefined}
+        aria-hidden={assetStatus !== "loading"}
+        aria-label={assetStatus === "loading" ? "Loading 3D car model" : undefined}
+      >
+        <span className="viewer-spinner" aria-hidden="true" />
+        <span className="viewer-loader-copy">
+          <strong>Preparing your vehicle</strong>
+          <small>Loading interactive 3D model</small>
+        </span>
+        <span className="viewer-loading-track" aria-hidden="true"><i /></span>
+      </div>
       {assetStatus === "missing" && (
         <div className="viewer-model-hint" role="status">
           This 3D model could not be loaded; the form still works.

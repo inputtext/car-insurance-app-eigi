@@ -1,4 +1,8 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 import { Tabs } from "./ui";
 
 type Range = "3m" | "6m" | "1y";
@@ -27,6 +31,7 @@ function series(points: number): number[] {
 export function PremiumHistory() {
   const [range, setRange] = useState<Range>("1y");
   const [hover, setHover] = useState<number | null>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const config = RANGES.find((item) => item.id === range)!;
   const data = useMemo(() => series(config.points), [config.points]);
   const min = Math.min(...data) - 18;
@@ -38,6 +43,34 @@ export function PremiumHistory() {
   const x = (index: number) => (index / (data.length - 1)) * (width - 24) + 12;
   const y = (value: number) => height - 26 - ((value - min) / (max - min)) * (height - 58);
   const active = hover ?? data.length - 1;
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline({
+        scrollTrigger: { trigger: root, start: "top 84%", once: true },
+      });
+      timeline
+        .fromTo(".premium-head", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.62, ease: "power3.out" })
+        .fromTo(".premium-chart", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.52, ease: "power3.out" }, "-=0.2")
+        .fromTo(
+          ".premium-tick",
+          { scaleY: 0, autoAlpha: 0.2, transformOrigin: "50% 100%" },
+          { scaleY: 1, autoAlpha: 1, duration: 0.58, stagger: 0.008, ease: "power2.out" },
+          "-=0.05",
+        )
+        .fromTo(
+          ".premium-point",
+          { autoAlpha: 0, scale: 0.65, transformOrigin: "center" },
+          { autoAlpha: 1, scale: 1, duration: 0.28, stagger: 0.006, ease: "power2.out" },
+          "-=0.28",
+        );
+    }, root);
+
+    return () => { ctx.revert(); };
+  }, [range]);
 
   function labelFor(index: number) {
     if (index === data.length - 1) return `$${data[index]} now`;
@@ -51,7 +84,7 @@ export function PremiumHistory() {
   }
 
   return (
-    <section className="premium-strip" aria-label="Simulated premium history">
+    <section ref={rootRef} className="premium-strip" aria-label="Simulated premium history">
       <div className="premium-head">
         <div className="premium-title-group">
           <h2>Premium History</h2>
@@ -88,8 +121,7 @@ export function PremiumHistory() {
                   y1={y(value) + 5}
                   x2={x(index)}
                   y2={height - 8}
-                  className={`premium-tick premium-reveal${index === active ? " active" : ""}${index === bundledIndex ? " bundled" : ""}`}
-                  style={{ animationDelay: `${index * 16}ms` }}
+                  className={`premium-tick${index === active ? " active" : ""}${index === bundledIndex ? " bundled" : ""}`}
                 />
                 <rect
                   x={x(index) - width / data.length / 2}
@@ -104,8 +136,7 @@ export function PremiumHistory() {
                   cx={x(index)}
                   cy={y(value)}
                   r={index === active ? 5 : 3}
-                  className={`premium-point premium-reveal-dot${index === active ? " active" : ""}${index === bundledIndex ? " bundled" : ""}`}
-                  style={{ animationDelay: `${index * 16}ms` }}
+                  className={`premium-point${index === active ? " active" : ""}${index === bundledIndex ? " bundled" : ""}`}
                   tabIndex={0}
                   role="button"
                   aria-label={`${config.unit} ${index + 1}: $${value} simulated premium`}
