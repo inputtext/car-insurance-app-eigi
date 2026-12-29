@@ -325,3 +325,16 @@ button, input, select { accent-color: var(--blue-strong); }
     animation: none;
   }
 }
+
+.vehicle-3d-viewer.model-loaded canvas {
+  animation: car-arrive .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.preview-note a {
+  color: #4b91c5;
+  font-weight: 700;
+  text-decoration: none;
+}
+.preview-note a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .vehicle-3d-viewer.model-loaded canvas { animation: none; }
+}
