@@ -81,9 +81,50 @@ function App() {
           scrollTrigger: { trigger: ".entry", start: "top 82%", once: true },
         },
       );
+
+      const previewParts = gsap.utils.toArray<HTMLElement>(
+        ".preview-heading, .model-selector, .vehicle-name, .preview-spec, .preview-note",
+      );
+      gsap.fromTo(
+        previewParts,
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.075,
+          scrollTrigger: { trigger: ".vehicle-preview", start: "top 78%", once: true },
+        },
+      );
     }, entryRef);
-    return () => { ctx.revert(); gsap.ticker.remove(raf); lenis.destroy(); };
+
+    const footerCtx = gsap.context(() => {
+      gsap.fromTo(
+        ".page-footer > *",
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.07,
+          scrollTrigger: { trigger: ".page-footer", start: "top 92%", once: true },
+        },
+      );
+    }, document.body);
+
+    return () => {
+      ctx.revert();
+      footerCtx.revert();
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
   }, []);
+
+  useLayoutEffect(() => {
+    if (!readyDetails) return;
+    const panel = document.querySelector<HTMLElement>(".ready-panel");
+    if (!panel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tween = gsap.fromTo(
+      panel,
+      { autoAlpha: 0, y: 16, scale: 0.985 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.62, ease: "back.out(1.45)", clearProps: "transform" },
+    );
+    return () => { tween.kill(); };
+  }, [readyDetails]);
 
   function handleValuesChange(values: VehicleDetails) {
     setVehicle(values);
