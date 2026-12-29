@@ -266,7 +266,12 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
           <p className="landing-sub">
             {vehicle.vehicleModel || "Your car"} · {coverLabel.toLowerCase()} cover · updated live
           </p>
-          <div className="gauge-wrap">
+          <div className="gauge-wrap" tabIndex={0} aria-label={`Coverage score ${score}. ${gaps} protection gaps. Add add-ons to raise it.`}>
+            <div className="gauge-tooltip" role="tooltip">
+              <strong>{score} · {scoreLabel(score)}</strong>
+              <span>{gaps > 0 ? `${gaps} gap${gaps === 1 ? "" : "s"} — each add-on adds points` : "Fully loaded cover"}</span>
+              <span>{vehicle.coverType === "comprehensive" ? "Comprehensive base 74" : "Third-party base 38"}</span>
+            </div>
             <Gauge score={animatedScore} />
             <div className="gauge-score">
               <span className="gauge-score-label">{scoreLabel(score)}</span>

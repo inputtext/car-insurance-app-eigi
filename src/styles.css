@@ -931,3 +931,46 @@ html[data-theme="dark"] .aceternity-spotlight { opacity: 1; }
   background: radial-gradient(ellipse 55% 38% at 50% 40%, #f6a24b59, transparent 70%);
   filter: none;
 }
+
+/* ---------- Gauge animated tooltip + Bento recommendations ---------- */
+.gauge-wrap { position: relative; }
+.gauge-tooltip {
+  position: absolute; left: 50%; top: 6%; z-index: 5;
+  display: grid; gap: 2px; padding: 12px 16px; border-radius: 16px;
+  color: #fff7ec; background: #211912; box-shadow: 0 18px 44px #2a1a0d40;
+  font-size: 12px; text-align: center; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, 8px) scale(.94);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2,.9,.25,1.2);
+}
+.gauge-tooltip strong { font-size: 14px; }
+.gauge-wrap:hover .gauge-tooltip, .gauge-wrap:focus-visible .gauge-tooltip {
+  opacity: 1; transform: translate(-50%, 0) scale(1);
+}
+.bento { padding: 70px clamp(18px, 2.4vw, 40px); }
+.bento-head h2 { margin: 8px 0 6px; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.5px; }
+.bento-head p { color: #6f5136; }
+.bento-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px;
+}
+.bento-card {
+  padding: 26px; border-radius: 26px; min-height: 190px;
+  background: linear-gradient(160deg, #fffdf9, #fdf1de);
+  border: 1px solid #ecdcc2; box-shadow: 0 18px 44px #7c4a1e14;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+}
+.bento-card:hover { transform: translateY(-5px); box-shadow: 0 28px 60px #7c4a1e22; }
+.bento-wide { grid-column: span 2; }
+.bento-card span { color: #a07a55; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.bento-card strong { display: block; margin: 12px 0 8px; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.8px; }
+.bento-card p { color: #6f5136; line-height: 1.55; }
+html[data-theme="dark"] .bento { background: #000; }
+html[data-theme="dark"] .bento-head h2 { color: #fff7ec; }
+html[data-theme="dark"] .bento-head p, html[data-theme="dark"] .bento-card p { color: #c9b8a3; }
+html[data-theme="dark"] .bento-card {
+  color: #fff7ec; background: linear-gradient(160deg, #171310, #0b0908); border-color: #ffffff14;
+}
+@media (max-width: 860px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-wide { grid-column: span 1; }
+}
