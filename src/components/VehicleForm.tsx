@@ -9,6 +9,7 @@ import {
 type FormErrors = Partial<Record<keyof VehicleDetails, string>>;
 
 interface VehicleFormProps {
+  initialValues?: VehicleDetails;
   onSubmit: (values: VehicleDetails) => void;
   onValuesChange: (values: VehicleDetails) => void;
 }
@@ -20,8 +21,8 @@ const ADD_ON_OPTIONS: { value: AddOn; label: string; description: string }[] = [
   { value: "return-to-invoice", label: "Return to invoice", description: "Bridge the gap between IDV and invoice value." },
 ];
 
-export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
-  const [values, setValues] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
+export function VehicleForm({ initialValues, onSubmit, onValuesChange }: VehicleFormProps) {
+  const [values, setValues] = useState<VehicleDetails>(initialValues ?? DEFAULT_VEHICLE_DETAILS);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 

@@ -1,11 +1,14 @@
 import type { VehicleDetails } from "../types/quote";
 import { Vehicle3DViewer } from "./Vehicle3DViewer";
+import { CAR_MODELS, type CarModelOption } from "../data/carModels";
 
 interface VehiclePreviewProps {
   vehicle: VehicleDetails;
+  selectedModel: CarModelOption;
+  onSelectModel: (model: CarModelOption) => void;
 }
 
-export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
+export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: VehiclePreviewProps) {
   const coverLabel =
     vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party only";
   const fuelLabel = vehicle.fuelType
@@ -24,12 +27,28 @@ export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
 
       <div className="car-stage car-stage-3d">
         <span className="stage-glow" />
-        <Vehicle3DViewer />
+        <Vehicle3DViewer key={selectedModel.id} modelUrl={selectedModel.file} />
+      </div>
+
+      <div className="model-selector" role="radiogroup" aria-label="Choose a car model">
+        {CAR_MODELS.map((model) => (
+          <button
+            key={model.id}
+            type="button"
+            role="radio"
+            aria-checked={model.id === selectedModel.id}
+            className={`model-chip${model.id === selectedModel.id ? " active" : ""}`}
+            onClick={() => onSelectModel(model)}
+          >
+            <strong>{model.name}</strong>
+            <small>{model.fuelType === "electric" ? "Electric" : "Petrol"}{model.year ? ` · ${model.year}` : ""}</small>
+          </button>
+        ))}
       </div>
 
       <div className="vehicle-name">
         <div>
-          <span className="vehicle-make">SUZUKI SWIFT · 3D REFERENCE</span>
+          <span className="vehicle-make">{selectedModel.name.toUpperCase()} · 3D REFERENCE</span>
           <h3>{vehicle.vehicleModel || "Your vehicle"}</h3>
         </div>
         <span className="vehicle-status"><span /> Selected</span>
@@ -57,15 +76,11 @@ export function VehiclePreview({ vehicle }: VehiclePreviewProps) {
       <div className="preview-note">
         <span className="note-icon" aria-hidden="true">i</span>
         <p>
-          Suzuki Swift 3D model by{" "}
-          <a
-            href="https://sketchfab.com/3d-models/suzuki-swift-218c3c0c6afd4d0eb343bd50d8868fd0"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Casacade Models
+          {selectedModel.name} 3D model by{" "}
+          <a href={selectedModel.credit.source} target="_blank" rel="noreferrer">
+            {selectedModel.credit.author}
           </a>
-          {" "}· CC BY 4.0. The model is a 2022 reference and may differ from the exact VXi trim.
+          {" "}· {selectedModel.credit.license}. Reference model; exact trim may differ.
         </p>
       </div>
     </aside>

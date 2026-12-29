@@ -7,10 +7,12 @@ import { LandingHero } from "./components/LandingHero";
 import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
 import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
+import { CAR_MODELS, type CarModelOption } from "./data/carModels";
 
 function App() {
   const [vehicle, setVehicle] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
   const [readyDetails, setReadyDetails] = useState<VehicleDetails | null>(null);
+  const [selectedModel, setSelectedModel] = useState<CarModelOption>(CAR_MODELS[0]);
   const entryRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -32,6 +34,17 @@ function App() {
   function handleValuesChange(values: VehicleDetails) {
     setVehicle(values);
     setReadyDetails(null);
+  }
+
+  function handleSelectModel(model: CarModelOption) {
+    setSelectedModel(model);
+    setReadyDetails(null);
+    setVehicle((current) => ({
+      ...current,
+      vehicleModel: model.vehicleModel,
+      year: model.year ?? current.year,
+      fuelType: model.fuelType,
+    }));
   }
 
   function handleSubmit(values: VehicleDetails) {
@@ -78,9 +91,9 @@ function App() {
 
         <section className="workspace-card" aria-label="Vehicle details form">
           <div className="form-pane">
-            <VehicleForm onSubmit={handleSubmit} onValuesChange={handleValuesChange} />
+            <VehicleForm key={selectedModel.id} initialValues={vehicle} onSubmit={handleSubmit} onValuesChange={handleValuesChange} />
           </div>
-          <VehiclePreview vehicle={vehicle} />
+          <VehiclePreview vehicle={vehicle} selectedModel={selectedModel} onSelectModel={handleSelectModel} />
         </section>
 
         {readyDetails && (

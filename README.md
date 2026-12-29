@@ -81,3 +81,17 @@ The optimized model is committed at `public/models/suzuki_swift.glb`
 (~1.7 MB, simplified + meshopt-compressed from the 15.6 MB source), so no
 manual copy step is needed. Model credit: Suzuki Swift by Casacade Models,
 CC BY 4.0 (see `public/models/README.md`).
+
+### Selectable 3D cars
+
+The entry preview offers six cars; selecting one updates the vehicle model,
+year, and fuel type in the same form the quotes will use. Files in
+`public/models/` are optimized (high-quality WebP textures up to 2048px +
+meshopt geometry) from the supplied Sketchfab models:
+
+- Maruti Suzuki Swift VXi — Casacade Models, CC BY 4.0
+- 2025 BMW M4 GT3 EVO G82 — Ddiaz Design, CC BY-NC-SA 4.0
+- 2021 BMW i4 M50 xDrive G26 — Ddiaz Design, CC BY-NC-SA 4.0
+- 2016 BMW X5 M — Ddiaz Design, CC BY-NC-SA 4.0
+- 2016 BMW X6 M — Ddiaz Design, CC BY-NC-SA 4.0
+- BMW X7 M60i — KOElkast1007, Sketchfab Standard

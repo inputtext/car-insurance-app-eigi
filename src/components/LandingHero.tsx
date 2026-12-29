@@ -154,7 +154,6 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
           { autoAlpha: 0, y: 12 },
           { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.08 }, 0.12)
         .fromTo(".gauge-wrap", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.3)
-        .fromTo(".gauge-tick", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.008 }, 0.38)
         .fromTo(".gauge-label, .gauge-score", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: 0.06 }, 0.45)
         .to(scoreObj.current, {
           v: score, duration: 1.35, ease: "power3.out",

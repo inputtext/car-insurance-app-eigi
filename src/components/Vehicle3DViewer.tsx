@@ -283,11 +283,11 @@ function CameraRig({
 function CarScene(props: CarSceneProps) {
   return (
     <>
-      <ambientLight intensity={1.15} />
-      <hemisphereLight args={["#fff4e0", "#b98d5f", 1.15]} />
-      <directionalLight position={[4, 7, 5]} intensity={2.2} castShadow />
+      <ambientLight intensity={1.7} />
+      <hemisphereLight args={["#fff6e8", "#c99a68", 1.6]} />
+      <directionalLight position={[4, 7, 5]} intensity={3.0} castShadow />
       <directionalLight position={[-4, 3, -4]} intensity={1.1} color="#ffd9a8" />
-      <pointLight position={[0, 4, 2]} intensity={0.45} color="#ffffff" />
+      <pointLight position={[0, 4, 2]} intensity={0.9} color="#ffffff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <shadowMaterial opacity={0.13} />
@@ -310,7 +310,7 @@ function CarScene(props: CarSceneProps) {
   );
 }
 
-export function Vehicle3DViewer() {
+export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { modelUrl?: string }) {
   const [swiftScene, setSwiftScene] = useState<THREE.Object3D | null>(null);
   const [assetStatus, setAssetStatus] = useState<"loading" | "loaded" | "missing">("loading");
   const [zoomLevel, setZoomLevel] = useState(53);
@@ -322,11 +322,13 @@ export function Vehicle3DViewer() {
 
   useEffect(() => {
     let cancelled = false;
+    setSwiftScene(null);
+    setAssetStatus("loading");
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
 
     loader.load(
-      "/models/suzuki_swift.glb",
+      modelUrl,
       (gltf) => {
         if (cancelled) return;
         setSwiftScene(gltf.scene);
@@ -342,7 +344,7 @@ export function Vehicle3DViewer() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [modelUrl]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
@@ -410,9 +412,10 @@ export function Vehicle3DViewer() {
     >
       <Canvas
         shadows
-        dpr={[1, 1.5]}
+        dpr={[1, 2]}
         camera={{ position: [5.15, 2.65, 5.85], fov: 34, near: 0.1, far: 60 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => { gl.toneMappingExposure = 1.28; }}
         fallback={<div className="vehicle-3d-fallback">3D preview is not available in this browser.</div>}
       >
         <CarScene
@@ -426,7 +429,7 @@ export function Vehicle3DViewer() {
 
       {assetStatus === "missing" && (
         <div className="viewer-model-hint" role="status">
-          Add the Suzuki Swift GLB to public/models to load the real car.
+          This 3D model could not be loaded; the form still works.
         </div>
       )}
       <button className="viewer-reset" type="button" onClick={resetView} aria-label="Reset 3D car view">
