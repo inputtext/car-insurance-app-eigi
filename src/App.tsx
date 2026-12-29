@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Lenis from "lenis";
+import barba from "@barba/core";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,9 +16,39 @@ function App() {
   const [readyDetails, setReadyDetails] = useState<VehicleDetails | null>(null);
   const [selectedModel, setSelectedModel] = useState<CarModelOption>(CAR_MODELS[0]);
   const entryRef = useRef<HTMLElement>(null);
+  const [activeSection, setActiveSection] = useState("coverage");
+  const transitioningRef = useRef(false);
+
+  function goToSection(id: string) {
+    if (transitioningRef.current) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    setActiveSection(id);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView();
+      return;
+    }
+    transitioningRef.current = true;
+    const tl = gsap.timeline({
+      onComplete: () => { transitioningRef.current = false; },
+    });
+    tl.set(".page-transition", { display: "flex" })
+      .fromTo(".page-transition-panel",
+        { scaleY: 0 },
+        { scaleY: 1, duration: 0.45, ease: "power3.inOut", stagger: 0.06, transformOrigin: "bottom" })
+      .fromTo(".page-transition-label",
+        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, "-=0.15")
+      .add(() => target.scrollIntoView({ behavior: "instant" as ScrollBehavior }))
+      .to(".page-transition-label", { autoAlpha: 0, y: -12, duration: 0.25, ease: "power2.in" }, "+=0.12")
+      .to(".page-transition-panel",
+        { scaleY: 0, duration: 0.5, ease: "power3.inOut", stagger: 0.06, transformOrigin: "top" }, "-=0.05")
+      .set(".page-transition", { display: "none" });
+  }
 
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    barba.init({ preventRunning: true, transitions: [{ name: "section-wipe" }] });
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
@@ -59,7 +90,7 @@ function App() {
   }
 
   return (
-    <main className="app-shell">
+    <main className="app-shell" data-barba="wrapper">
       <header className="topbar">
         <a className="brand" href="/" aria-label="Eigi Motor home">
           <span className="brand-symbol" aria-hidden="true">◉</span>
@@ -67,9 +98,17 @@ function App() {
         </a>
 
         <nav className="pill-nav" aria-label="Sections">
-          <a className="pill-nav-item active" href="#coverage" aria-current="page">Coverage</a>
-          <a className="pill-nav-item" href="#entry">Entry</a>
-          <a className="pill-nav-item" href="#entry">Compare</a>
+          {(["coverage", "entry", "compare"] as const).map((id) => (
+            <a
+              key={id}
+              className={`pill-nav-item${activeSection === id ? " active" : ""}`}
+              href={`#${id === "compare" ? "entry" : id}`}
+              aria-current={activeSection === id ? "page" : undefined}
+              onClick={(e) => { e.preventDefault(); goToSection(id === "compare" ? "entry" : id); }}
+            >
+              {id[0].toUpperCase() + id.slice(1)}
+            </a>
+          ))}
         </nav>
 
         <div className="topbar-right">
@@ -78,7 +117,7 @@ function App() {
         </div>
       </header>
 
-      <div id="coverage">
+      <div id="coverage" data-barba="container" data-barba-namespace="coverage">
         <LandingHero vehicle={vehicle} />
       </div>
 
@@ -133,6 +172,12 @@ function App() {
         </span>
         <span>Local demo only · All quotes Simulated</span>
       </footer>
+      <div className="page-transition" aria-hidden="true">
+        <span className="page-transition-panel" />
+        <span className="page-transition-panel" />
+        <span className="page-transition-panel" />
+        <span className="page-transition-label">eigi motor</span>
+      </div>
     </main>
   );
 }
