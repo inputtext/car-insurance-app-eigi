@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,6 +18,11 @@ function App() {
 
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".entry-intro, .workspace-card",
@@ -28,7 +34,7 @@ function App() {
         },
       );
     }, entryRef);
-    return () => ctx.revert();
+    return () => { ctx.revert(); gsap.ticker.remove(raf); lenis.destroy(); };
   }, []);
 
   function handleValuesChange(values: VehicleDetails) {
