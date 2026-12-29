@@ -1,57 +1,58 @@
 import { useState, type FormEvent } from "react";
-import type { AddOn, FuelType, VehicleDetails, CoverType } from "../types/quote";
+import {
+  DEFAULT_VEHICLE_DETAILS,
+  type AddOn,
+  type FuelType,
+  type VehicleDetails,
+} from "../types/quote";
 
 type FormErrors = Partial<Record<keyof VehicleDetails, string>>;
 
 interface VehicleFormProps {
   onSubmit: (values: VehicleDetails) => void;
+  onValuesChange: (values: VehicleDetails) => void;
 }
 
 const ADD_ON_OPTIONS: { value: AddOn; label: string; description: string }[] = [
-  { value: "zero-depreciation", label: "Zero depreciation", description: "Reduces depreciation deductions on eligible parts." },
-  { value: "roadside-assistance", label: "Roadside assistance", description: "Help with breakdowns and roadside emergencies." },
-  { value: "engine-protection", label: "Engine protection", description: "Additional protection for specified engine damage." },
-  { value: "return-to-invoice", label: "Return to invoice", description: "Can bridge the gap between IDV and invoice value." },
+  { value: "zero-depreciation", label: "Zero depreciation", description: "Reduce depreciation deductions on eligible parts." },
+  { value: "roadside-assistance", label: "Roadside assistance", description: "Get help with breakdowns and roadside emergencies." },
+  { value: "engine-protection", label: "Engine protection", description: "Extra protection for specified engine damage." },
+  { value: "return-to-invoice", label: "Return to invoice", description: "Bridge the gap between IDV and invoice value." },
 ];
 
-const initialValues: VehicleDetails = {
-  vehicleModel: "Maruti Suzuki Swift VXi",
-  year: new Date().getFullYear(),
-  fuelType: "petrol",
-  city: "Pune",
-  coverType: "comprehensive",
-  addOns: [],
-};
-
-export function VehicleForm({ onSubmit }: VehicleFormProps) {
-  const [values, setValues] = useState<VehicleDetails>(initialValues);
+export function VehicleForm({ onSubmit, onValuesChange }: VehicleFormProps) {
+  const [values, setValues] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
   function update<K extends keyof VehicleDetails>(key: K, value: VehicleDetails[K]) {
-    setValues((current) => ({ ...current, [key]: value }));
+    const nextValues = { ...values, [key]: value };
+    setValues(nextValues);
+    onValuesChange(nextValues);
     setErrors((current) => ({ ...current, [key]: undefined }));
     setSubmitted(false);
   }
 
   function toggleAddOn(addOn: AddOn) {
-    setValues((current) => ({
-      ...current,
-      addOns: current.addOns.includes(addOn)
-        ? current.addOns.filter((item) => item !== addOn)
-        : [...current.addOns, addOn],
-    }));
+    const nextValues = {
+      ...values,
+      addOns: values.addOns.includes(addOn)
+        ? values.addOns.filter((item) => item !== addOn)
+        : [...values.addOns, addOn],
+    };
+    setValues(nextValues);
+    onValuesChange(nextValues);
     setSubmitted(false);
   }
 
   function validate(): FormErrors {
     const next: FormErrors = {};
-    if (!values.vehicleModel.trim()) next.vehicleModel = "Enter a vehicle model.";
+    if (!values.vehicleModel.trim()) next.vehicleModel = "Enter your vehicle model.";
     if (!Number.isInteger(values.year) || values.year < 2000 || values.year > new Date().getFullYear() + 1) {
       next.year = "Enter a valid model year.";
     }
     if (!values.fuelType) next.fuelType = "Select a fuel type.";
-    if (!values.city.trim()) next.city = "Enter the registration city.";
+    if (!values.city.trim()) next.city = "Enter your registration city.";
     if (!values.coverType) next.coverType = "Select a cover type.";
     return next;
   }
@@ -70,139 +71,145 @@ export function VehicleForm({ onSubmit }: VehicleFormProps) {
 
   return (
     <form className="vehicle-form" onSubmit={handleSubmit} noValidate>
-      <div className="form-section">
-        <div className="section-heading">
-          <span className="section-index">01</span>
-          <div>
-            <h2>Vehicle details</h2>
-            <p>Tell us what you drive. We’ll use the same details across providers.</p>
-          </div>
+      <div className="form-heading">
+        <div>
+          <span className="section-kicker">01 / VEHICLE INFORMATION</span>
+          <h2>Existing vehicle details</h2>
+          <p>Enter the details once. They’ll stay consistent throughout the demo.</p>
+        </div>
+        <span className="required-note"><span>*</span> Required</span>
+      </div>
+
+      <div className="field-grid">
+        <div className="field field-wide">
+          <label htmlFor="vehicleModel">Vehicle model <span className="required">*</span></label>
+          <input
+            id="vehicleModel"
+            name="vehicleModel"
+            value={values.vehicleModel}
+            onChange={(event) => update("vehicleModel", event.target.value)}
+            placeholder="e.g. Maruti Suzuki Swift VXi"
+            aria-invalid={Boolean(errors.vehicleModel)}
+            aria-describedby={errors.vehicleModel ? "vehicleModel-error" : undefined}
+            autoComplete="off"
+          />
+          {errors.vehicleModel && <span className="field-error" id="vehicleModel-error">{errors.vehicleModel}</span>}
         </div>
 
-        <div className="field-grid">
-          <div className="field field-wide">
-            <label htmlFor="vehicleModel">Vehicle model <span className="required">*</span></label>
-            <input
-              id="vehicleModel"
-              name="vehicleModel"
-              value={values.vehicleModel}
-              onChange={(event) => update("vehicleModel", event.target.value)}
-              placeholder="e.g. Maruti Suzuki Swift VXi"
-              aria-invalid={Boolean(errors.vehicleModel)}
-              aria-describedby={errors.vehicleModel ? "vehicleModel-error" : undefined}
-              autoComplete="off"
-            />
-            {errors.vehicleModel && <span className="field-error" id="vehicleModel-error">{errors.vehicleModel}</span>}
-          </div>
+        <div className="field">
+          <label htmlFor="year">Manufacturing year <span className="required">*</span></label>
+          <input
+            id="year"
+            name="year"
+            type="number"
+            min="2000"
+            max={new Date().getFullYear() + 1}
+            value={values.year}
+            onChange={(event) => update("year", Number(event.target.value))}
+            aria-invalid={Boolean(errors.year)}
+            aria-describedby={errors.year ? "year-error" : undefined}
+          />
+          {errors.year && <span className="field-error" id="year-error">{errors.year}</span>}
+        </div>
 
-          <div className="field">
-            <label htmlFor="year">Model year <span className="required">*</span></label>
-            <input
-              id="year"
-              name="year"
-              type="number"
-              min="2000"
-              max={new Date().getFullYear() + 1}
-              value={values.year}
-              onChange={(event) => update("year", Number(event.target.value))}
-              aria-invalid={Boolean(errors.year)}
-              aria-describedby={errors.year ? "year-error" : undefined}
-            />
-            {errors.year && <span className="field-error" id="year-error">{errors.year}</span>}
-          </div>
+        <div className="field">
+          <label htmlFor="fuelType">Fuel type <span className="required">*</span></label>
+          <select
+            id="fuelType"
+            name="fuelType"
+            value={values.fuelType}
+            onChange={(event) => update("fuelType", event.target.value as FuelType)}
+            aria-invalid={Boolean(errors.fuelType)}
+            aria-describedby={errors.fuelType ? "fuelType-error" : undefined}
+          >
+            <option value="petrol">Petrol</option>
+            <option value="diesel">Diesel</option>
+            <option value="cng">CNG</option>
+            <option value="electric">Electric</option>
+          </select>
+          {errors.fuelType && <span className="field-error" id="fuelType-error">{errors.fuelType}</span>}
+        </div>
 
-          <div className="field">
-            <label htmlFor="fuelType">Fuel type <span className="required">*</span></label>
-            <select
-              id="fuelType"
-              name="fuelType"
-              value={values.fuelType}
-              onChange={(event) => update("fuelType", event.target.value as FuelType)}
-              aria-invalid={Boolean(errors.fuelType)}
-            >
-              <option value="petrol">Petrol</option>
-              <option value="diesel">Diesel</option>
-              <option value="cng">CNG</option>
-              <option value="electric">Electric</option>
-            </select>
-            {errors.fuelType && <span className="field-error">{errors.fuelType}</span>}
-          </div>
-
-          <div className="field">
-            <label htmlFor="city">Registration city <span className="required">*</span></label>
-            <input
-              id="city"
-              name="city"
-              value={values.city}
-              onChange={(event) => update("city", event.target.value)}
-              placeholder="e.g. Pune"
-              aria-invalid={Boolean(errors.city)}
-              aria-describedby={errors.city ? "city-error" : undefined}
-              autoComplete="address-level2"
-            />
-            {errors.city && <span className="field-error" id="city-error">{errors.city}</span>}
-          </div>
+        <div className="field field-wide">
+          <label htmlFor="city">Registration city <span className="required">*</span></label>
+          <input
+            id="city"
+            name="city"
+            value={values.city}
+            onChange={(event) => update("city", event.target.value)}
+            placeholder="e.g. Pune"
+            aria-invalid={Boolean(errors.city)}
+            aria-describedby={errors.city ? "city-error" : undefined}
+            autoComplete="address-level2"
+          />
+          {errors.city && <span className="field-error" id="city-error">{errors.city}</span>}
         </div>
       </div>
 
-      <div className="form-divider" />
+      <div className="section-rule" />
 
-      <div className="form-section">
-        <div className="section-heading">
-          <span className="section-index">02</span>
+      <section className="form-block" aria-labelledby="cover-heading">
+        <div className="block-heading">
           <div>
-            <h2>Choose your cover</h2>
-            <p>Cover type affects what each simulated quote protects.</p>
+            <span className="section-kicker">02 / COVER PREFERENCE</span>
+            <h3 id="cover-heading">What cover do you need?</h3>
           </div>
+          <span className="block-note">Choose one</span>
         </div>
+
         <div className="cover-options" role="radiogroup" aria-label="Cover type">
-          <label className={`choice-card ${values.coverType === "comprehensive" ? "selected" : ""}`}>
+          <label className={"cover-option " + (values.coverType === "comprehensive" ? "selected" : "")}>
             <input
               type="radio"
               name="coverType"
               value="comprehensive"
               checked={values.coverType === "comprehensive"}
-              onChange={() => update("coverType", "comprehensive" as CoverType)}
+              onChange={() => update("coverType", "comprehensive")}
             />
-            <span className="choice-indicator" />
-            <span className="choice-copy">
+            <span className="radio-visual" aria-hidden="true" />
+            <span className="cover-copy">
               <strong>Comprehensive</strong>
               <small>Own damage + third-party liability</small>
             </span>
-            <span className="choice-tag">Recommended</span>
+            <span className="cover-mark">Popular</span>
           </label>
-          <label className={`choice-card ${values.coverType === "third-party" ? "selected" : ""}`}>
+
+          <label className={"cover-option " + (values.coverType === "third-party" ? "selected" : "")}>
             <input
               type="radio"
               name="coverType"
               value="third-party"
               checked={values.coverType === "third-party"}
-              onChange={() => update("coverType", "third-party" as CoverType)}
+              onChange={() => update("coverType", "third-party")}
             />
-            <span className="choice-indicator" />
-            <span className="choice-copy">
+            <span className="radio-visual" aria-hidden="true" />
+            <span className="cover-copy">
               <strong>Third-party only</strong>
               <small>Third-party liability protection</small>
             </span>
           </label>
         </div>
         {errors.coverType && <span className="field-error">{errors.coverType}</span>}
-      </div>
+      </section>
 
-      <div className="form-divider" />
+      <div className="section-rule" />
 
-      <div className="form-section">
-        <div className="section-heading">
-          <span className="section-index">03</span>
+      <section className="form-block" aria-labelledby="addons-heading">
+        <div className="block-heading">
           <div>
-            <h2>Optional add-ons</h2>
-            <p>Start with none selected. Add protection only when you need it.</p>
+            <span className="section-kicker">03 / EXTRA PROTECTION</span>
+            <h3 id="addons-heading">Optional add-ons</h3>
+            <p>Keep the default selection simple, or add extra protection.</p>
           </div>
-          <span className="optional-label">OPTIONAL</span>
+          <span className="optional-pill">OPTIONAL</span>
         </div>
+
         <div className="addon-grid">
           {ADD_ON_OPTIONS.map((option) => (
-            <label className={`addon-option ${values.addOns.includes(option.value) ? "selected" : ""}`} key={option.value}>
+            <label
+              className={"addon-option " + (values.addOns.includes(option.value) ? "selected" : "")}
+              key={option.value}
+            >
               <input
                 type="checkbox"
                 checked={values.addOns.includes(option.value)}
@@ -213,22 +220,25 @@ export function VehicleForm({ onSubmit }: VehicleFormProps) {
                 <strong>{option.label}</strong>
                 <small>{option.description}</small>
               </span>
-              <span className="addon-plus">{values.addOns.includes(option.value) ? "−" : "+"}</span>
+              <span className="addon-indicator" aria-hidden="true">
+                {values.addOns.includes(option.value) ? "−" : "+"}
+              </span>
             </label>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="form-footer">
-        <div className="form-note"><span className="required">*</span> Required fields</div>
+      <div className="form-actions">
+        <div className="form-helper"><span className="helper-dot" />Your details stay in this local demo.</div>
         <button className="submit-button" type="submit">
-          <span>Save vehicle details</span>
-          <span aria-hidden="true">↗</span>
+          <span>Save details</span>
+          <span className="button-arrow" aria-hidden="true">↗</span>
         </button>
       </div>
+
       {submitted && (
-        <p className="success-message" role="status">
-          <span aria-hidden="true">✓</span> Vehicle details are valid and ready for the Day 2 quote integration.
+        <p className="inline-success" role="status">
+          <span aria-hidden="true">✓</span> Vehicle details validated successfully.
         </p>
       )}
       {Object.keys(errors).length > 0 && (
