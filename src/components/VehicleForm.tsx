@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { useForm } from "react-hook-form";
+import { vehicleSchema } from "../lib/vehicleSchema";
 import {
   DEFAULT_VEHICLE_DETAILS,
   type AddOn,
@@ -25,6 +27,7 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
   const [values, setValues] = useState<VehicleDetails>(initialValues ?? DEFAULT_VEHICLE_DETAILS);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const rhf = useForm<VehicleDetails>({ defaultValues: initialValues ?? DEFAULT_VEHICLE_DETAILS });
 
   function update<K extends keyof VehicleDetails>(key: K, value: VehicleDetails[K]) {
     const nextValues = { ...values, [key]: value };
@@ -51,14 +54,13 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
   }
 
   function validate(): FormErrors {
+    const result = vehicleSchema.safeParse(values);
+    if (result.success) return {};
     const next: FormErrors = {};
-    if (!values.vehicleModel.trim()) next.vehicleModel = "Enter your vehicle model.";
-    if (!Number.isInteger(values.year) || values.year < 2000 || values.year > new Date().getFullYear() + 1) {
-      next.year = "Enter a valid model year.";
+    for (const issue of result.error.issues) {
+      const key = issue.path[0] as keyof VehicleDetails;
+      if (key && !next[key]) next[key] = issue.message;
     }
-    if (!values.fuelType) next.fuelType = "Select a fuel type.";
-    if (!values.city.trim()) next.city = "Enter your registration city.";
-    if (!values.coverType) next.coverType = "Select a cover type.";
     return next;
   }
 
@@ -70,6 +72,7 @@ export function VehicleForm({ initialValues, onSubmit, onValuesChange }: Vehicle
       setSubmitted(false);
       return;
     }
+    rhf.reset(values);
     onSubmit(values);
     setSubmitted(true);
   }
