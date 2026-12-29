@@ -11,6 +11,7 @@ import {
 import { Canvas, useFrame } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import * as THREE from "three";
 
 interface CarSceneProps {
@@ -50,6 +51,16 @@ function SuzukiSwiftModel({
     );
 
     clone.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      const materials = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+      for (const material of materials) {
+        for (const value of Object.values(material)) {
+          if (value instanceof THREE.Texture) {
+            value.anisotropy = 16;
+            value.needsUpdate = true;
+          }
+        }
+      }
       if (object instanceof THREE.Mesh) {
         object.castShadow = true;
         object.receiveShadow = true;
@@ -119,7 +130,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
   const [zoomLevel, setZoomLevel] = useState(65);
   const yaw = useRef(-0.55);
   const pitch = useRef(0.04);
-  const distance = useRef(5.6);
+  const distance = useRef(5.0);
   const dragging = useRef(false);
   const lastPointer = useRef({ x: 0, y: 0 });
 
@@ -190,7 +201,7 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
   function applyZoom(level: number) {
     const clamped = THREE.MathUtils.clamp(level, 0, 100);
     setZoomLevel(clamped);
-    distance.current = 8.6 - (clamped / 100) * 4.6;
+    distance.current = 8.6 - (clamped / 100) * 5.2;
   }
 
   function resetView() {
@@ -218,7 +229,12 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
         dpr={[1, 2]}
         camera={{ position: [5.15, 2.65, 5.85], fov: 34, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => { gl.toneMappingExposure = 1.28; }}
+        onCreated={({ gl, scene }) => {
+          gl.toneMappingExposure = 1.15;
+          const pmrem = new THREE.PMREMGenerator(gl);
+          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+          scene.environmentIntensity = 0.55;
+        }}
         fallback={<div className="vehicle-3d-fallback">3D preview is not available in this browser.</div>}
       >
         <CarScene

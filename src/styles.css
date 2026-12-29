@@ -647,3 +647,10 @@ body {
 }
 @keyframes viewer-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .viewer-spinner { animation: none; } }
+
+.car-stage-3d { min-height: clamp(360px, 46vh, 500px); }
+.vehicle-3d-viewer { height: clamp(360px, 46vh, 500px); }
+@media (max-width: 560px) {
+  .car-stage-3d { min-height: 320px; }
+  .vehicle-3d-viewer { height: 320px; }
+}
