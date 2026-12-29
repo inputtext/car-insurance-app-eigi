@@ -1081,3 +1081,33 @@ html[data-theme="dark"] .compare-tab-note { color: #c9b8a3; }
 }
 .model-scroll-btn:hover { background: #f6a24b; color: #211912; transform: scale(1.06); }
 html[data-theme="dark"] .model-scroll-btn { background: #171310; border-color: #ffffff1a; color: #ffe3c2; }
+
+/* Radix Dialog: content above overlay, centered */
+.card-detail {
+  position: fixed; left: 50%; top: 50%; z-index: 70;
+  transform: translate(-50%, -50%);
+  max-height: calc(100svh - 40px); overflow-y: auto;
+}
+@keyframes detail-in {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 26px)) scale(.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Dark form cards: proper AMOLED, readable selected state */
+html[data-theme="dark"] .cover-option,
+html[data-theme="dark"] .addon-option,
+html[data-theme="dark"] .preview-specs > div {
+  color: #f5efe6; background: #14100d; border: 1px solid #ffffff1a;
+}
+html[data-theme="dark"] .cover-option small,
+html[data-theme="dark"] .addon-option small,
+html[data-theme="dark"] .preview-specs span { color: #c9b8a3; }
+html[data-theme="dark"] .cover-option.selected,
+html[data-theme="dark"] .addon-option.selected {
+  color: #211912; background: linear-gradient(135deg, #ffe3bc, #f6a24b);
+  border-color: #f6a24b;
+}
+html[data-theme="dark"] .cover-option.selected small,
+html[data-theme="dark"] .addon-option.selected small { color: #6f4520; }
+html[data-theme="dark"] .preview-specs strong { color: #fff7ec; }
+html[data-theme="dark"] .vehicle-status { color: #9fe8bb; background: #123524; }
