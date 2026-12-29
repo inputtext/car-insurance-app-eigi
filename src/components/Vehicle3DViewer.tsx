@@ -9,6 +9,7 @@ import {
   type WheelEvent,
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import * as Slider from "@radix-ui/react-slider";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -265,11 +266,10 @@ export function Vehicle3DViewer({ modelUrl = "/models/suzuki_swift.glb" }: { mod
       </button>
       <div className="viewer-zoom" aria-label="Zoom controls">
         <button type="button" onClick={() => applyZoom(zoomLevel - 14)} aria-label="Zoom out">−</button>
-        <input
-          type="range" min={0} max={100} value={Math.round(zoomLevel)}
-          onChange={(event) => applyZoom(Number(event.target.value))}
-          aria-label="Zoom level"
-        />
+        <Slider.Root className="radix-slider" value={[Math.round(zoomLevel)]} min={0} max={100} step={1} onValueChange={([v]) => applyZoom(v)} aria-label="Zoom level">
+          <Slider.Track className="radix-slider-track"><Slider.Range className="radix-slider-range" /></Slider.Track>
+          <Slider.Thumb className="radix-slider-thumb" />
+        </Slider.Root>
         <button type="button" onClick={() => applyZoom(zoomLevel + 14)} aria-label="Zoom in">+</button>
       </div>
       <div className="viewer-instructions">

@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Lenis from "lenis";
 import barba from "@barba/core";
+import * as Tabs from "@radix-ui/react-tabs";
+import * as Switch from "@radix-ui/react-switch";
+import * as Tooltip from "@radix-ui/react-tooltip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -135,10 +138,14 @@ function App() {
         </nav>
 
         <div className="topbar-right">
-          <span className="demo-label"><span /> Simulated</span>
-          <button type="button" className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark AMOLED mode"} aria-pressed={dark} onClick={() => setDark(!dark)}>
+          <Tooltip.Provider><Tooltip.Root><Tooltip.Trigger asChild>
+            <span className="demo-label"><span /> Simulated</span>
+          </Tooltip.Trigger><Tooltip.Portal><Tooltip.Content className="radix-tooltip" sideOffset={8}>
+            All quotes are simulated — no real providers
+          </Tooltip.Content></Tooltip.Portal></Tooltip.Root></Tooltip.Provider>
+          <Switch.Root className="theme-toggle" checked={dark} onCheckedChange={setDark} aria-label="Dark AMOLED mode">
             {dark ? "☀" : "☾"}
-          </button>
+          </Switch.Root>
           <span className="profile-avatar" aria-label="Demo profile">E</span>
         </div>
       </header>
@@ -189,6 +196,16 @@ function App() {
           <h2>Recommendations</h2>
           <p>Simulated preview — real provider comparison arrives Day 2–3.</p>
         </div>
+        <Tabs.Root defaultValue="premium" className="compare-tabs">
+          <Tabs.List className="compare-tabs-list" aria-label="Compare views">
+            <Tabs.Trigger value="premium">Premium</Tabs.Trigger>
+            <Tabs.Trigger value="cover">Cover</Tabs.Trigger>
+            <Tabs.Trigger value="addons">Add-ons</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="premium"><p className="compare-tab-note">Premium view — carrier bars arrive Day 2–3, cheapest flagged with its cover trade-offs.</p></Tabs.Content>
+          <Tabs.Content value="cover"><p className="compare-tab-note">Cover view — IDV, deductible and own-damage rows with ✓ / ⚠ / ✗ per carrier.</p></Tabs.Content>
+          <Tabs.Content value="addons"><p className="compare-tab-note">Add-ons view — zero-dep, roadside, engine protect compared per carrier.</p></Tabs.Content>
+        </Tabs.Root>
         <div className="bento-grid">
           <article className="bento-card bento-wide border-glow">
             <span>Best value · Recommended</span>

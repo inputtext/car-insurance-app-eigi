@@ -1,6 +1,8 @@
 import { PremiumHistory } from "./PremiumHistory";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import * as Dialog from "@radix-ui/react-dialog";
+import * as Progress from "@radix-ui/react-progress";
 
 gsap.ticker.lagSmoothing(0);
 import type { VehicleDetails } from "../types/quote";
@@ -281,6 +283,9 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
               </span>
             </div>
           </div>
+          <Progress.Root className="score-progress" value={score} aria-label="Coverage score progress">
+            <Progress.Indicator className="score-progress-bar" style={{ width: `${score}%` }} />
+          </Progress.Root>
           <div className="landing-stats">
             <div>
               <span>Cover type</span>
@@ -338,7 +343,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
       </div>
 
       {detail && (
-        <div className="card-detail-backdrop" onClick={() => setDetail(null)}>
+        <Dialog.Root open onOpenChange={(open) => !open && setDetail(null)}><Dialog.Portal><Dialog.Overlay className="card-detail-backdrop" /><Dialog.Content asChild>
           <article
             className={`card-detail${detail === "auto" ? " gradient" : ""}`}
             role="dialog" aria-modal="true" aria-label={`${detail} details`}
@@ -385,8 +390,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
               </dl>
             </>)}
             <a className="card-detail-cta" href="#entry" onClick={() => setDetail(null)}>Edit these details ↓</a>
-          </article>
-        </div>
+          </article></Dialog.Content></Dialog.Portal></Dialog.Root>
       )}
       <PremiumHistory />
     </section>
