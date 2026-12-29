@@ -22,9 +22,10 @@ export function coverageScore(vehicle: VehicleDetails): number {
 function useAnimatedScore(target: number): [number, React.MutableRefObject<{ v: number }>, (v: number) => void] {
   const [display, setDisplay] = useState(0);
   const objRef = useRef({ v: 0 });
-  const firstRef = useRef(true);
+  const prevTargetRef = useRef(target);
   useEffect(() => {
-    if (firstRef.current) { firstRef.current = false; return; }
+    if (prevTargetRef.current === target) return;
+    prevTargetRef.current = target;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       objRef.current.v = target; setDisplay(target); return;
     }
