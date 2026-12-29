@@ -1,4 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 import { LandingHero } from "./components/LandingHero";
 import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
@@ -8,22 +12,21 @@ function App() {
   const [vehicle, setVehicle] = useState<VehicleDetails>(DEFAULT_VEHICLE_DETAILS);
   const [readyDetails, setReadyDetails] = useState<VehicleDetails | null>(null);
   const entryRef = useRef<HTMLElement>(null);
-  const [entryInView, setEntryInView] = useState(false);
 
-  useEffect(() => {
-    const node = entryRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setEntryInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".entry-intro, .workspace-card",
+        { autoAlpha: 0, y: 30 },
+        {
+          autoAlpha: 1, y: 0, duration: 0.95, force3D: true,
+          ease: "power3.out", stagger: 0.16,
+          scrollTrigger: { trigger: ".entry", start: "top 82%", once: true },
+        },
+      );
+    }, entryRef);
+    return () => ctx.revert();
   }, []);
 
   function handleValuesChange(values: VehicleDetails) {
@@ -60,7 +63,7 @@ function App() {
         <LandingHero vehicle={vehicle} />
       </div>
 
-      <section className={`entry${entryInView ? " in-view" : ""}`} id="entry" aria-label="Vehicle entry" ref={entryRef}>
+      <section className="entry" id="entry" aria-label="Vehicle entry" ref={entryRef}>
         <div className="entry-intro">
           <div>
             <span className="page-eyebrow">STEP 01 / VEHICLE ENTRY</span>

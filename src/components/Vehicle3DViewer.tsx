@@ -417,10 +417,6 @@ export function Vehicle3DViewer() {
         />
       </Canvas>
 
-      <div className="viewer-topline">
-        <span className="viewer-live-dot" />
-        {assetStatus === "loaded" ? "SUZUKI SWIFT · 3D MODEL" : "3D VEHICLE PREVIEW"}
-      </div>
       {assetStatus === "missing" && (
         <div className="viewer-model-hint" role="status">
           Add the Suzuki Swift GLB to public/models to load the real car.

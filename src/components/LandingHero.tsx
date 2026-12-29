@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+
+gsap.ticker.lagSmoothing(0);
 import type { VehicleDetails } from "../types/quote";
 
 /**
@@ -15,32 +18,23 @@ export function coverageScore(vehicle: VehicleDetails): number {
 }
 
 
-/** Count-up like the reference loading sequence; re-animates when the score changes. */
-function useAnimatedScore(target: number): number {
+/** GSAP count-up like the reference loading sequence; re-animates on change. */
+function useAnimatedScore(target: number): [number, React.MutableRefObject<{ v: number }>, (v: number) => void] {
   const [display, setDisplay] = useState(0);
-  const fromRef = useRef(0);
+  const objRef = useRef({ v: 0 });
+  const firstRef = useRef(true);
   useEffect(() => {
+    if (firstRef.current) { firstRef.current = false; return; }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      fromRef.current = target;
-      setDisplay(target);
-      return;
+      objRef.current.v = target; setDisplay(target); return;
     }
-    const from = fromRef.current;
-    const start = performance.now();
-    const duration = from === 0 ? 1400 : 700;
-    let frame = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const value = from + (target - from) * eased;
-      setDisplay(value);
-      if (t < 1) frame = requestAnimationFrame(tick);
-      else fromRef.current = target;
-    };
-    const delay = window.setTimeout(() => { frame = requestAnimationFrame(tick); }, from === 0 ? 350 : 0);
-    return () => { window.clearTimeout(delay); cancelAnimationFrame(frame); fromRef.current = target; };
+    const tween = gsap.to(objRef.current, {
+      v: target, duration: 0.75, ease: "power3.out", overwrite: true,
+      onUpdate: () => setDisplay(objRef.current.v),
+    });
+    return () => { tween.kill(); };
   }, [target]);
-  return display;
+  return [display, objRef, setDisplay];
 }
 
 function scoreLabel(score: number): string {
@@ -136,13 +130,62 @@ interface LandingHeroProps {
 
 export function LandingHero({ vehicle }: LandingHeroProps) {
   const score = coverageScore(vehicle);
-  const animatedScore = useAnimatedScore(score);
+  const [animatedScore, scoreObj, setAnimatedFromGsap] = useAnimatedScore(score);
+  const rootRef = useRef<HTMLElement>(null);
   const gaps = 4 - vehicle.addOns.length;
   const coverLabel = vehicle.coverType === "comprehensive" ? "Comprehensive" : "Third-party";
   const fuelLabel = vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1);
 
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      scoreObj.current.v = score;
+      return;
+    }
+    const ctx = gsap.context(() => {
+      // Sequence matched to the reference video: title + glow first, score
+      // counts up while ticks light and the journey line draws, THEN the
+      // side cards fade in. Mostly opacity — no blur, no big travel.
+      const tl = gsap.timeline({ defaults: { ease: "power2.out", force3D: true } });
+      tl.fromTo(root, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0)
+        .fromTo(".topbar", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.1)
+        .fromTo(".landing-center h1, .landing-sub",
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.08 }, 0.12)
+        .fromTo(".gauge-wrap", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.3)
+        .fromTo(".gauge-tick", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.008 }, 0.38)
+        .fromTo(".gauge-label, .gauge-score", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: 0.06 }, 0.45)
+        .to(scoreObj.current, {
+          v: score, duration: 1.35, ease: "power3.out",
+          onUpdate: () => setAnimatedFromGsap(scoreObj.current.v),
+        }, 0.42)
+        .fromTo(".journey-head", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 0.55)
+        .fromTo(".journey-line", { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power2.inOut" }, 0.75)
+        .fromTo(".hero-card",
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.11 }, 1.55)
+        .fromTo(".spark-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.5, stagger: 0.01 }, 1.95)
+        .fromTo(".spark-dot", { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: 0.012 }, 2.0)
+        .fromTo(".landing-stats > div", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.07 }, 1.85)
+        .fromTo(".landing-cta", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 2.05)
+        .fromTo(".journey-labels span", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, stagger: 0.09 }, 2.0);
+      const line = root.querySelector<SVGPolylineElement>(".spark-line");
+      if (line) {
+        const len = line.getTotalLength();
+        gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut", delay: 1.95 });
+      }
+    }, root);
+    return () => ctx.revert();
+    // Intro timeline runs once on mount; score changes animate separately.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+
   return (
-    <section className="landing" aria-label="Coverage overview">
+    <section ref={rootRef} className="landing" aria-label="Coverage overview">
       <div className="landing-grid">
         <div className="landing-col">
           <article className="hero-card hero-card-gradient">
