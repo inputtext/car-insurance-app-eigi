@@ -52,13 +52,13 @@ function Gauge({ score }: { score: number }) {
     y: cy - radius * Math.sin(angleFor(value)),
   });
   const needle = point(score, 116);
-  const needleBase = point(score, 80);
+  const needleBase = point(score, 62);
 
   return (
     <svg className="gauge" viewBox="0 0 360 232" role="img" aria-label={`Coverage score ${score} out of 100`}>
-      {Array.from({ length: 61 }, (_, i) => {
-        const value = (i / 60) * 100;
-        const major = i % 6 === 0;
+      {Array.from({ length: 91 }, (_, i) => {
+        const value = (i / 90) * 100;
+        const major = i % 9 === 0;
         const inner = point(value, major ? 126 : 134);
         const outer = point(value, 148);
         const active = value <= score;
@@ -69,7 +69,7 @@ function Gauge({ score }: { score: number }) {
             y1={inner.y}
             x2={outer.x}
             y2={outer.y}
-            className={`gauge-tick${major ? " major" : ""}${active ? " active" : ""}`}
+            className={`gauge-tick${major ? " major" : ""}${active ? " active" : ""}${value >= 82 ? " hot" : ""}`}
           />
         );
       })}
