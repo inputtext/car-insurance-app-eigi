@@ -715,7 +715,7 @@ a { color: inherit; }
 
 /* Vehicle form workspace, inputs and selection states */
 .entry { color: var(--eigi-ink); }
-.page-eyebrow, .section-kicker { color: var(--eigi-muted); }
+.page-eyebrow, .section-kicker, .ds-kicker { color: var(--eigi-muted); }
 .entry-intro h2, .form-heading h2, .preview-heading h2 { color: var(--eigi-ink); }
 .entry-intro p, .form-heading p, .block-heading p { color: var(--eigi-muted); }
 .page-badge {
@@ -1590,4 +1590,14 @@ html[data-theme="dark"] .ds-footer { border-color: var(--eigi-border); }
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Label hierarchy used across the component showcase */
+.ds-kicker {
+  display: inline-block;
+  font-size: 9px;
+  line-height: 1.4;
+  font-weight: 760;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }

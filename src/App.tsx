@@ -116,7 +116,7 @@ function App() {
         </a>
 
         <nav className="pill-nav" aria-label="Sections">
-          {(["coverage", "entry", "compare"] as const).map((id) => (
+          {(["coverage", "entry"] as const).map((id) => (
             <a
               key={id}
               className={`pill-nav-item${activeSection === id ? " active" : ""}`}
