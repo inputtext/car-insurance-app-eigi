@@ -45,7 +45,24 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
         <Vehicle3DViewer modelUrl={selectedModel.file} />
       </div>
 
-      <div className="model-selector" role="radiogroup" aria-label="Choose a car model">
+      <div className="model-selector-wrap">
+        <button type="button" className="model-scroll-btn" aria-label="Scroll cars left"
+          onClick={(e) => e.currentTarget.nextElementSibling?.scrollBy({ left: -260, behavior: "smooth" })}>‹</button>
+      <div className="model-selector" role="radiogroup" aria-label="Choose a car model"
+        onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.currentTarget.scrollLeft += e.deltaY; } }}
+        onPointerDown={(e) => {
+          const el = e.currentTarget;
+          el.dataset.dragX = String(e.clientX);
+          el.dataset.scrollX = String(el.scrollLeft);
+          el.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          const el = e.currentTarget;
+          if (el.dataset.dragX === undefined) return;
+          el.scrollLeft = Number(el.dataset.scrollX) - (e.clientX - Number(el.dataset.dragX));
+        }}
+        onPointerUp={(e) => { delete e.currentTarget.dataset.dragX; }}
+      >
         {CAR_MODELS.map((model) => (
           <button
             key={model.id}
@@ -59,6 +76,9 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
             <small>{model.fuelType === "electric" ? "Electric" : "Petrol"}{model.year ? ` · ${model.year}` : ""}</small>
           </button>
         ))}
+      </div>
+        <button type="button" className="model-scroll-btn" aria-label="Scroll cars right"
+          onClick={(e) => e.currentTarget.previousElementSibling?.scrollBy({ left: 260, behavior: "smooth" })}>›</button>
       </div>
 
       <div className="vehicle-name">
