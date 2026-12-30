@@ -1183,3 +1183,12 @@ html[data-theme="dark"] .compare-get { color: #211912; background: #f6a24b; }
 .landing-center h1, .landing-title { font-size: clamp(30px, 3.4vw, 44px); margin: 0; }
 .hero-card { padding: 16px 20px 12px; }
 @media (max-width: 720px) { .landing { padding-top: 84px; } .gauge-wrap { width: min(520px, 100%); } }
+
+/* Fit grid above premium strip, no clipping */
+.landing-grid { gap: 18px; overflow: hidden; }
+.hero-side { gap: 18px; min-height: 0; }
+.hero-card { min-height: 0; overflow: hidden; }
+.gauge-wrap { width: min(400px, 100%); }
+.landing-center { justify-content: center; min-height: 0; }
+.premium-chart { height: clamp(96px, 14vh, 140px); }
+.landing-grid { padding-bottom: 18px; }

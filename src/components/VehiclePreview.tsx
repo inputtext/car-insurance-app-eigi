@@ -107,7 +107,6 @@ export function VehiclePreview({ vehicle, selectedModel, onSelectModel }: Vehicl
           <span className="vehicle-make">{selectedModel.name.toUpperCase()} · 3D REFERENCE</span>
           <h3>{vehicle.vehicleModel || "Your vehicle"}</h3>
         </div>
-        <span className="vehicle-status"><span /> Selected</span>
       </div>
 
       <div className="preview-specs">
