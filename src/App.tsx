@@ -12,6 +12,9 @@ gsap.registerPlugin(ScrollTrigger);
 import { LandingHero } from "./components/LandingHero";
 import { VehicleForm } from "./components/VehicleForm";
 import { VehiclePreview } from "./components/VehiclePreview";
+import { CompareQuotes } from "./components/CompareQuotes";
+import { fetchAllQuotes, retryProvider, type QuoteResult } from "./lib/quoteService";
+import { PROVIDER_IDS, type ProviderId } from "./providers/mockProviders";
 import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
 import { CAR_MODELS, type CarModelOption } from "./data/carModels";
 
@@ -27,6 +30,19 @@ function App() {
     localStorage.setItem("eigi-theme", dark ? "dark" : "light");
   }, [dark]);
   const transitioningRef = useRef(false);
+  const [quoteResults, setQuoteResults] = useState<QuoteResult[]>(
+    PROVIDER_IDS.map((providerId) => ({ providerId, status: "loading" as const })),
+  );
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const [hasQuoted, setHasQuoted] = useState(false);
+
+  function applyResult(result: QuoteResult) {
+    setQuoteResults((current) => current.map((r) => (r.providerId === result.providerId ? result : r)));
+  }
+  function getQuotes(values: VehicleDetails = vehicle) {
+    setHasQuoted(true);
+    fetchAllQuotes(values, simulateFailure, applyResult);
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -112,6 +128,8 @@ function App() {
   function handleSubmit(values: VehicleDetails) {
     setVehicle(values);
     setReadyDetails(values);
+    getQuotes(values);
+    document.getElementById("compare")?.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
@@ -193,9 +211,9 @@ function App() {
 
       <section className="bento" id="compare" aria-label="Recommendations preview">
         <div className="bento-head">
-          <span className="page-eyebrow">COMPARE · DAY 2–3 PREVIEW</span>
+          <span className="page-eyebrow">COMPARE · SIMULATED PROVIDERS</span>
           <h2>Recommendations</h2>
-          <p>Simulated preview — real provider comparison arrives Day 2–3.</p>
+          <p>Three simulated providers, asked together. Cheaper can mean less cover — differences are highlighted.</p>
         </div>
         <Tabs.Root defaultValue="premium" className="compare-tabs">
           <Tabs.List className="compare-tabs-list" aria-label="Compare views">
@@ -207,6 +225,15 @@ function App() {
           <Tabs.Content value="cover"><p className="compare-tab-note">Cover view — IDV, deductible and own-damage rows with ✓ / ⚠ / ✗ per carrier.</p></Tabs.Content>
           <Tabs.Content value="addons"><p className="compare-tab-note">Add-ons view — zero-dep, roadside, engine protect compared per carrier.</p></Tabs.Content>
         </Tabs.Root>
+        <CompareQuotes
+          results={quoteResults}
+          vehicle={vehicle}
+          simulateFailure={simulateFailure}
+          onToggleFailure={setSimulateFailure}
+          onRetry={(id: ProviderId) => retryProvider(id, vehicle, applyResult)}
+          onGetQuotes={() => getQuotes()}
+          hasQuoted={hasQuoted}
+        />
         <div className="bento-grid">
           <article className="bento-card bento-wide border-glow">
             <span>Best value · Recommended</span>
