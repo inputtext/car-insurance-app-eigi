@@ -1239,3 +1239,20 @@ html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14
   .landing-center p { display: none; }
   .landing-center h1, .landing-title { font-size: 28px; }
 }
+
+.entry-score-meter {
+  min-width: min(380px, 100%); padding: 16px 20px; border-radius: 20px;
+  background: #fffdf9cc; border: 1px solid #ecdcc2; box-shadow: 0 14px 36px #7c4a1e14;
+}
+.entry-score-head { display: flex; justify-content: space-between; align-items: baseline; }
+.entry-score-head span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #a07a55; }
+.entry-score-head strong { font-size: 30px; letter-spacing: -1px; }
+.entry-score-track { height: 10px; margin: 10px 0 8px; border-radius: 99px; background: #f0e2cc; overflow: hidden; }
+.entry-score-track span {
+  display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #f6a24b, #d94f2a);
+  transition: width .7s cubic-bezier(.22,1,.36,1);
+}
+.entry-score-meter small { color: #a07a55; font-size: 12px; }
+html[data-theme="dark"] .entry-score-meter { background: #14100dcc; border-color: #ffffff14; color: #fff7ec; }
+html[data-theme="dark"] .entry-score-track { background: #ffffff14; }
