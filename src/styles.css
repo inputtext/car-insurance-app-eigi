@@ -1201,3 +1201,18 @@ html[data-theme="dark"] .quote-rows dt { color: #c9b8a3; }
 html[data-theme="dark"] .simulated-tag { background: #ffffff14; color: #c9b8a3; }
 html[data-theme="dark"] .cheapest-tag { background: #3a2410; color: #f6c98f; }
 html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14100d; color: #fff7ec; }
+
+/* Short viewport fit */
+@media (max-height: 920px) and (min-width: 721px) {
+  .landing { padding-top: 84px; }
+  .gauge-wrap { width: min(330px, 100%); }
+  .landing-center h1, .landing-title { font-size: 32px; }
+  .landing-stats { margin-top: 8px; }
+  .premium-chart svg { height: 92px; }
+  .hero-card { padding: 14px 18px 10px; }
+}
+@media (max-height: 780px) and (min-width: 721px) {
+  .gauge-wrap { width: min(280px, 100%); }
+  .landing-stats { display: none; }
+  .premium-chart svg { height: 76px; }
+}
