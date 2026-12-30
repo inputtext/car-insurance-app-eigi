@@ -222,9 +222,9 @@ function App() {
             <Tabs.Trigger value="cover">Cover</Tabs.Trigger>
             <Tabs.Trigger value="addons">Add-ons</Tabs.Trigger>
           </Tabs.List>
-          <Tabs.Content value="premium"><p className="compare-tab-note">Premium view — carrier bars arrive Day 2–3, cheapest flagged with its cover trade-offs.</p></Tabs.Content>
-          <Tabs.Content value="cover"><p className="compare-tab-note">Cover view — IDV, deductible and own-damage rows with ✓ / ⚠ / ✗ per carrier.</p></Tabs.Content>
-          <Tabs.Content value="addons"><p className="compare-tab-note">Add-ons view — zero-dep, roadside, engine protect compared per carrier.</p></Tabs.Content>
+          <Tabs.Content value="premium"><p className="compare-tab-note">Premium view — cheapest flagged with its cover trade-offs below.</p></Tabs.Content>
+          <Tabs.Content value="cover"><p className="compare-tab-note">Cover view — IDV and deductible differences are highlighted in orange.</p></Tabs.Content>
+          <Tabs.Content value="addons"><p className="compare-tab-note">Add-ons view — ✗ means that provider cannot sell you that add-on.</p></Tabs.Content>
         </Tabs.Root>
         <CompareQuotes
           results={quoteResults}
