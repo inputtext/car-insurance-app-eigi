@@ -1225,3 +1225,6 @@ html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14
 @media (max-height: 780px) and (min-width: 721px) {
   .gauge-wrap { width: min(540px, 100%, 54vh); }
 }
+
+/* Gauge size matched to reference */
+.gauge-wrap { width: min(560px, 100%) !important; }
