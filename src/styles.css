@@ -1165,3 +1165,8 @@ html[data-theme="dark"] .quote-rows .diff-warn { background: #3a2410; }
 html[data-theme="dark"] .quote-addons, html[data-theme="dark"] .failure-switch { color: #c9b8a3; }
 html[data-theme="dark"] .compare-get { color: #211912; background: #f6a24b; }
 @media (max-width: 960px) { .quote-grid { grid-template-columns: 1fr; } }
+
+/* First screen fits viewport exactly */
+.landing { height: 100svh; min-height: 100svh; box-sizing: border-box; padding-top: 78px; }
+.landing-grid { flex: 1; min-height: 0; }
+@media (max-width: 720px) { .landing { height: auto; min-height: 100svh; padding-top: 72px; } }
