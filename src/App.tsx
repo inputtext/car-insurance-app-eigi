@@ -43,6 +43,13 @@ function App() {
     fetchAllQuotes(values, simulateFailure, applyResult);
   }
 
+  // Quotes follow the chosen car automatically (load + model/form change).
+  useEffect(() => {
+    const timer = window.setTimeout(() => getQuotes(vehicle), 450);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vehicle]);
+
   useEffect(() => {
     const onScroll = () => {
       const entry = document.getElementById("entry");
