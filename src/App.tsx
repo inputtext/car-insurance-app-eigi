@@ -184,6 +184,16 @@ function App() {
               quote, so a lower premium can never hide behind different inputs.
             </p>
           </div>
+          <div className="entry-score-meter" aria-label="Coverage score based on the form">
+            <div className="entry-score-head">
+              <span>Coverage Score</span>
+              <strong>{(vehicle.coverType === "comprehensive" ? 74 : 38) + vehicle.addOns.length * (vehicle.coverType === "comprehensive" ? 4 : 2)}</strong>
+            </div>
+            <div className="entry-score-track">
+              <span style={{ width: `${Math.min(98, (vehicle.coverType === "comprehensive" ? 74 : 38) + vehicle.addOns.length * (vehicle.coverType === "comprehensive" ? 4 : 2))}%` }} />
+            </div>
+            <small>Fluctuates live on your form inputs</small>
+          </div>
           <div className="page-badge"><span className="badge-check">✓</span> Simulated experience</div>
         </div>
 
