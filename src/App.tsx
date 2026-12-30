@@ -5,7 +5,6 @@ import barba from "@barba/core";
 import { Car, Moon, Sun } from "lucide-react";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Switch from "@radix-ui/react-switch";
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -157,11 +156,6 @@ function App() {
         </nav>
 
         <div className="topbar-right">
-          <Tooltip.Provider><Tooltip.Root><Tooltip.Trigger asChild>
-            <span className="demo-label"><span /> Simulated</span>
-          </Tooltip.Trigger><Tooltip.Portal><Tooltip.Content className="radix-tooltip" sideOffset={8}>
-            All quotes are simulated — no real providers
-          </Tooltip.Content></Tooltip.Portal></Tooltip.Root></Tooltip.Provider>
           <Switch.Root className="theme-toggle" checked={dark} onCheckedChange={setDark} aria-label="Dark AMOLED mode">
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </Switch.Root>
