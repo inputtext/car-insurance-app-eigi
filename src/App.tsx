@@ -257,11 +257,6 @@ function App() {
             <p>Premium, IDV, deductible and add-ons side by side — differences highlighted.</p>
           </article>
         </div>
-        <ol className="stepper" aria-label="Project journey">
-          {["Day 1 · Entry", "Day 2 · Providers", "Day 3 · Compare", "Day 4 · Verify"].map((step, i) => (
-            <li key={step} className={i === 0 ? "done" : ""}><span>{i + 1}</span>{step}</li>
-          ))}
-        </ol>
       </section>
 
       <footer className="page-footer">
