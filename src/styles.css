@@ -1175,3 +1175,11 @@ html[data-theme="dark"] .compare-get { color: #211912; background: #f6a24b; }
 .bento, .quote-grid, .bento-grid { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .quote-card { box-shadow: 0 8px 24px #7c4a1e0f; transform: translateZ(0); }
 .quote-card.border-glow::before { animation-duration: 9s; }
+
+/* Header clearance + fit */
+.landing { padding-top: 92px; }
+.landing-grid { align-content: stretch; padding-top: 4px; padding-bottom: 14px; }
+.gauge-wrap { width: min(440px, 100%); }
+.landing-center h1, .landing-title { font-size: clamp(30px, 3.4vw, 44px); margin: 0; }
+.hero-card { padding: 16px 20px 12px; }
+@media (max-width: 720px) { .landing { padding-top: 84px; } .gauge-wrap { width: min(520px, 100%); } }
