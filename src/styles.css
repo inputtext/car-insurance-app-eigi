@@ -1228,3 +1228,4 @@ html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14
 
 /* Gauge size matched to reference */
 .gauge-wrap { width: min(560px, 100%) !important; }
+.landing-center { padding-top: 34px; }
