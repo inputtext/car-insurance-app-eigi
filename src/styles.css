@@ -1192,3 +1192,12 @@ html[data-theme="dark"] .compare-get { color: #211912; background: #f6a24b; }
 .landing-center { justify-content: center; min-height: 0; }
 .premium-chart { height: clamp(96px, 14vh, 140px); }
 .landing-grid { padding-bottom: 18px; }
+
+/* Dark audit fixes */
+html[data-theme="dark"] .gauge-needle { stroke: #fff7ec; }
+html[data-theme="dark"] .gauge-needle-dot { fill: #f6a24b; stroke: #fff7ec; }
+html[data-theme="dark"] .hero-card .hero-foot, html[data-theme="dark"] .hero-card small { color: #c9b8a3; }
+html[data-theme="dark"] .quote-rows dt { color: #c9b8a3; }
+html[data-theme="dark"] .simulated-tag { background: #ffffff14; color: #c9b8a3; }
+html[data-theme="dark"] .cheapest-tag { background: #3a2410; color: #f6c98f; }
+html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14100d; color: #fff7ec; }

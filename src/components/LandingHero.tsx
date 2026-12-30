@@ -336,7 +336,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             <Sparkline variant="dots" />
             <div className="hero-card-foot">
               <span>Compare premium vs cover</span>
-              <span>Day 2–3</span>
+              <span>Live quotes</span>
             </div>
           </article>
         </div>
@@ -383,7 +383,7 @@ export function LandingHero({ vehicle }: LandingHeroProps) {
             {detail === "quotes" && (<>
               <div className="hero-card-big">3<small> providers</small></div>
               <dl className="card-detail-rows">
-                <div><dt>Providers</dt><dd>3 simulated, quoted in parallel (Day 2)</dd></div>
+                <div><dt>Providers</dt><dd>3 simulated, quoted in parallel</dd></div>
                 <div><dt>Comparison</dt><dd>Premium vs IDV, deductible and add-ons (Day 3)</dd></div>
                 <div><dt>Current gaps</dt><dd>{gaps} protection gap{gaps === 1 ? "" : "s"} to compare</dd></div>
                 <div><dt>Golden rule</dt><dd>Never pick on premium alone — check what cover the cheaper quote drops.</dd></div>
