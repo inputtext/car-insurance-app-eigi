@@ -1229,3 +1229,13 @@ html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14
 /* Gauge size matched to reference */
 .gauge-wrap { width: min(560px, 100%) !important; }
 .landing-center { padding-top: 34px; }
+.landing-center { padding-top: 18px; }
+.landing-stats { margin-top: 6px; margin-bottom: 10px; }
+@media (max-height: 920px) and (min-width: 721px) {
+  .landing-stats { display: none; }
+  .landing-center { padding-top: 10px; }
+}
+@media (max-height: 800px) and (min-width: 721px) {
+  .landing-center p { display: none; }
+  .landing-center h1, .landing-title { font-size: 28px; }
+}
