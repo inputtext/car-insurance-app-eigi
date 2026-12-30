@@ -1216,3 +1216,12 @@ html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14
   .landing-stats { display: none; }
   .premium-chart svg { height: 76px; }
 }
+
+/* Big meter restored, height-aware */
+.gauge-wrap { width: min(540px, 100%, 64vh); }
+@media (max-height: 920px) and (min-width: 721px) {
+  .gauge-wrap { width: min(540px, 100%, 58vh); }
+}
+@media (max-height: 780px) and (min-width: 721px) {
+  .gauge-wrap { width: min(540px, 100%, 54vh); }
+}
