@@ -1,0 +1,11 @@
+{
+    "prm_amt": 9116,
+    "idv_val": 552500,
+    "ded_cd": 5000,
+    "addons_csv": "",
+    "eff_dt": "2027-01-01",
+    "exp_dt": "2028-01-01",
+    "cov": "COMP",
+    "label": "Simulated",
+    "currency": "INR"
+}

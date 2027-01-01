@@ -14,6 +14,7 @@ import { VehiclePreview } from "./components/VehiclePreview";
 import { CompareQuotes } from "./components/CompareQuotes";
 import { fetchAllQuotes, retryProvider, type QuoteResult } from "./lib/quoteService";
 import { PROVIDER_IDS, type ProviderId } from "./providers/mockProviders";
+import { vehicleSchema } from "./lib/vehicleSchema";
 import { DEFAULT_VEHICLE_DETAILS, type VehicleDetails } from "./types/quote";
 import { CAR_MODELS, type CarModelOption } from "./data/carModels";
 
@@ -32,7 +33,8 @@ function App() {
   const [quoteResults, setQuoteResults] = useState<QuoteResult[]>(
     PROVIDER_IDS.map((providerId) => ({ providerId, status: "loading" as const })),
   );
-  const [simulateFailure, setSimulateFailure] = useState(false);
+  const [failureMode, setFailureMode] = useState<"none" | "one" | "all">("none");
+  const [quoteError, setQuoteError] = useState("");
   const [hasQuoted, setHasQuoted] = useState(false);
 
   function applyResult(result: QuoteResult) {
@@ -40,7 +42,13 @@ function App() {
   }
   function getQuotes(values: VehicleDetails = vehicle) {
     setHasQuoted(true);
-    fetchAllQuotes(values, simulateFailure, applyResult);
+    const parsed = vehicleSchema.safeParse(values);
+    if (!parsed.success) {
+      setQuoteError("Fill all required fields correctly before generating quotes: " + parsed.error.issues.map((i) => i.message).join(", "));
+      return;
+    }
+    setQuoteError("");
+    fetchAllQuotes(values, failureMode, applyResult);
   }
 
   // Quotes follow the chosen car automatically (load + model/form change).
@@ -187,10 +195,10 @@ function App() {
           <div className="entry-score-meter" aria-label="Coverage score based on the form">
             <div className="entry-score-head">
               <span>Coverage Score</span>
-              <strong>{(vehicle.coverType === "comprehensive" ? 74 : 38) + vehicle.addOns.length * (vehicle.coverType === "comprehensive" ? 4 : 2)}</strong>
+              <strong>{(vehicle.coverType === "comprehensive" ? Math.min(98, 74 + vehicle.addOns.length * 4) : 38)}</strong>
             </div>
             <div className="entry-score-track">
-              <span style={{ width: `${Math.min(98, (vehicle.coverType === "comprehensive" ? 74 : 38) + vehicle.addOns.length * (vehicle.coverType === "comprehensive" ? 4 : 2))}%` }} />
+              <span style={{ width: `${Math.min(98, (vehicle.coverType === "comprehensive" ? Math.min(98, 74 + vehicle.addOns.length * 4) : 38))}%` }} />
             </div>
             <small>Fluctuates live on your form inputs</small>
           </div>
@@ -239,8 +247,9 @@ function App() {
         <CompareQuotes
           results={quoteResults}
           vehicle={vehicle}
-          simulateFailure={simulateFailure}
-          onToggleFailure={setSimulateFailure}
+          failureMode={failureMode}
+          onFailureMode={setFailureMode}
+          quoteError={quoteError}
           onRetry={(id: ProviderId) => retryProvider(id, vehicle, applyResult)}
           onGetQuotes={() => getQuotes()}
           hasQuoted={hasQuoted}

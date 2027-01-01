@@ -1256,3 +1256,8 @@ html[data-theme="dark"] select, html[data-theme="dark"] option { background: #14
 .entry-score-meter small { color: #a07a55; font-size: 12px; }
 html[data-theme="dark"] .entry-score-meter { background: #14100dcc; border-color: #ffffff14; color: #fff7ec; }
 html[data-theme="dark"] .entry-score-track { background: #ffffff14; }
+.quote-error { color: #c0392b; font-weight: 650; }
+.all-failed { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; padding: 18px 20px; border-radius: 18px; background: #ffe9d6; color: #8a4b12; font-weight: 600; }
+.all-failed button { padding: 11px 18px; border: 0; border-radius: 999px; cursor: pointer; color: #fff7ec; background: #d94f2a; font-weight: 700; }
+html[data-theme="dark"] .all-failed { background: #3a2410; color: #f6c98f; }
+.failure-switch select { padding: 8px 10px; border-radius: 999px; border: 1px solid #ecdcc2; background: #fffdf9; font-weight: 650; }

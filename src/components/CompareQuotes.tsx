@@ -14,14 +14,15 @@ const ALL_ADDONS = Object.keys(ADDON_LABELS) as AddOn[];
 interface Props {
   results: QuoteResult[];
   vehicle: VehicleDetails;
-  simulateFailure: boolean;
-  onToggleFailure: (value: boolean) => void;
+  failureMode: "none" | "one" | "all";
+  onFailureMode: (value: "none" | "one" | "all") => void;
+  quoteError: string;
   onRetry: (id: ProviderId) => void;
   onGetQuotes: () => void;
   hasQuoted: boolean;
 }
 
-export function CompareQuotes({ results, vehicle, simulateFailure, onToggleFailure, onRetry, onGetQuotes, hasQuoted }: Props) {
+export function CompareQuotes({ results, vehicle, failureMode, onFailureMode, quoteError, onRetry, onGetQuotes, hasQuoted }: Props) {
   const quotes = results.filter((r) => r.status === "success").map((r) => (r as Extract<QuoteResult, { status: "success" }>).quote);
   const cheapest = quotes.length ? Math.min(...quotes.map((q) => q.premium)) : 0;
   const maxIdv = quotes.length ? Math.max(...quotes.map((q) => q.idv)) : 0;
@@ -33,11 +34,22 @@ export function CompareQuotes({ results, vehicle, simulateFailure, onToggleFailu
           {hasQuoted ? "Refresh quotes" : "Get simulated quotes"}
         </button>
         <label className="failure-switch">
-          <input type="checkbox" checked={simulateFailure} onChange={(e) => onToggleFailure(e.target.checked)} />
-          Simulate provider failure (demo)
+          Simulate failure (demo)
+          <select value={failureMode} onChange={(e) => onFailureMode(e.target.value as "none" | "one" | "all")}>
+            <option value="none">None</option>
+            <option value="one">One provider</option>
+            <option value="all">All providers</option>
+          </select>
         </label>
       </div>
 
+      {quoteError && <p className="quote-error" role="alert">⚠ {quoteError}</p>}
+      {hasQuoted && results.every((r) => r.status === "failed") && (
+        <div className="all-failed" role="alert">
+          <strong>All three providers failed.</strong> No quotes could be generated — check the local backend API is running, then retry.
+          <button type="button" onClick={onGetQuotes}>Retry all providers</button>
+        </div>
+      )}
       {!hasQuoted && <p className="compare-tab-note">Save your car details above, then get quotes — all 3 simulated providers are asked together.</p>}
 
       <div className="quote-grid">

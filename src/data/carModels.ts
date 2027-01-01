@@ -22,7 +22,7 @@ export const CAR_MODELS: CarModelOption[] = [
     name: "Maruti Suzuki Swift VXi",
     vehicleModel: "Maruti Suzuki Swift VXi",
     fuelType: "petrol",
-    file: "/models/suzuki_swift.glb",
+    file: `${import.meta.env.BASE_URL}models/suzuki_swift.glb`,
     credit: {
       author: "Casacade Models",
       license: "CC BY 4.0",
@@ -35,7 +35,7 @@ export const CAR_MODELS: CarModelOption[] = [
     vehicleModel: "BMW M4 GT3 EVO",
     year: 2025,
     fuelType: "petrol",
-    file: "/models/bmw-m4-gt3-evo.glb",
+    file: `${import.meta.env.BASE_URL}models/bmw-m4-gt3-evo.glb`,
     credit: {
       author: "Ddiaz Design",
       license: "CC BY-NC-SA 4.0",
@@ -48,7 +48,7 @@ export const CAR_MODELS: CarModelOption[] = [
     vehicleModel: "BMW i4 M50 xDrive",
     year: 2021,
     fuelType: "electric",
-    file: "/models/bmw-i4-m50.glb",
+    file: `${import.meta.env.BASE_URL}models/bmw-i4-m50.glb`,
     credit: {
       author: "Ddiaz Design",
       license: "CC BY-NC-SA 4.0",
@@ -61,7 +61,7 @@ export const CAR_MODELS: CarModelOption[] = [
     vehicleModel: "BMW X5 M",
     year: 2016,
     fuelType: "petrol",
-    file: "/models/bmw-x5-m.glb",
+    file: `${import.meta.env.BASE_URL}models/bmw-x5-m.glb`,
     credit: {
       author: "Ddiaz Design",
       license: "CC BY-NC-SA 4.0",
@@ -74,7 +74,7 @@ export const CAR_MODELS: CarModelOption[] = [
     vehicleModel: "BMW X6 M",
     year: 2016,
     fuelType: "petrol",
-    file: "/models/bmw-x6-m.glb",
+    file: `${import.meta.env.BASE_URL}models/bmw-x6-m.glb`,
     credit: {
       author: "Ddiaz Design",
       license: "CC BY-NC-SA 4.0",
@@ -86,7 +86,7 @@ export const CAR_MODELS: CarModelOption[] = [
     name: "BMW X7 M60i",
     vehicleModel: "BMW X7 M60i",
     fuelType: "petrol",
-    file: "/models/bmw-x7-m60i.glb",
+    file: `${import.meta.env.BASE_URL}models/bmw-x7-m60i.glb`,
     credit: {
       author: "KOElkast1007",
       license: "Sketchfab Standard",

@@ -1,0 +1,28 @@
+{
+    "quote": {
+        "carrier": {
+            "name": "Crest Mutual"
+        },
+        "pricing": {
+            "total": {
+                "amount": 15925,
+                "currency": "INR"
+            }
+        },
+        "vehicle": {
+            "idv": 650000
+        },
+        "excess": {
+            "amount": 0
+        },
+        "extras": [],
+        "term": {
+            "from": "2027-01-01",
+            "to": "2028-01-01"
+        },
+        "cover": {
+            "kind": "comprehensive"
+        }
+    },
+    "label": "Simulated"
+}

@@ -1,0 +1,12 @@
+{
+    "providerName": "Aegis General",
+    "premiumAmount": 13650,
+    "insuredDeclaredValue": 650000,
+    "deductibleAmount": 1000,
+    "includedAddOns": [],
+    "policyStart": "2027-01-01",
+    "policyEnd": "2028-01-01",
+    "coverType": "comprehensive",
+    "label": "Simulated",
+    "currency": "INR"
+}

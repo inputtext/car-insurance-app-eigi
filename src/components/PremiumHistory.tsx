@@ -38,9 +38,9 @@ export function PremiumHistory() {
   const active = hover ?? data.length - 1;
 
   function labelFor(i: number) {
-    if (i === data.length - 1) return `$${data[i]} now`;
-    if (i === peakIndex) return `$${data[i]} peak`;
-    if (i === bundledIndex) return `$${data[i]} bundled`;
+    if (i === data.length - 1) return `₹${(data[i]*18).toLocaleString("en-IN")} now`;
+    if (i === peakIndex) return `₹${(data[i]*18).toLocaleString("en-IN")} peak`;
+    if (i === bundledIndex) return `₹${(data[i]*18).toLocaleString("en-IN")} bundled`;
     return null;
   }
 
@@ -71,7 +71,7 @@ export function PremiumHistory() {
 
       <div className="premium-chart" onMouseLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img"
-          aria-label={`Simulated premium, peak $${data[peakIndex]}, now $${data[data.length - 1]}`}>
+          aria-label={`Simulated premium, peak ₹${(data[peakIndex]*18).toLocaleString("en-IN")}, now ₹${(data[data.length-1]*18).toLocaleString("en-IN")}`}>
           {data.map((v, i) => (
             <g key={i}>
               <line
@@ -91,7 +91,7 @@ export function PremiumHistory() {
                 style={{ animationDelay: `${i * 16}ms` }}
                 tabIndex={0}
                 role="button"
-                aria-label={`${config.unit} ${i + 1}: $${v} simulated premium`}
+                aria-label={`${config.unit} ${i + 1}: ₹${(v*18).toLocaleString("en-IN")} simulated premium`}
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onClick={() => setHover(i)}
@@ -116,7 +116,7 @@ export function PremiumHistory() {
             style={{ left: `${(x(hover) / W) * 100}%`, top: `${(y(data[hover]) / H) * 100}%` }}
             role="status"
           >
-            <strong>${data[hover]}</strong> simulated · {config.unit} {hover + 1}
+            <strong>₹{(data[hover]*18).toLocaleString("en-IN")}</strong> simulated · {config.unit} {hover + 1}
             {hover === peakIndex ? " · peak" : hover === bundledIndex ? " · bundled" : hover === data.length - 1 ? " · now" : ""}
           </span>
         )}

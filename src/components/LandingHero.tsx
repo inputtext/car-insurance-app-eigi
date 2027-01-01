@@ -14,10 +14,13 @@ import type { VehicleDetails } from "../types/quote";
  * real insurer rating; every quote in this demo is Simulated.
  */
 
+const AVAILABLE_ADDONS = ["zero-depreciation", "roadside-assistance", "engine-protection", "return-to-invoice"];
 export function coverageScore(vehicle: VehicleDetails): number {
-  const base = vehicle.coverType === "comprehensive" ? 74 : 38;
-  const perAddOn = vehicle.coverType === "comprehensive" ? 4 : 2;
-  return Math.min(98, base + vehicle.addOns.length * perAddOn);
+  // Unavailable add-ons never raise the score: own-damage add-ons are
+  // unavailable on third-party-only cover.
+  if (vehicle.coverType !== "comprehensive") return 38;
+  const available = vehicle.addOns.filter((a) => AVAILABLE_ADDONS.includes(a)).length;
+  return Math.min(98, 74 + available * 4);
 }
 
 

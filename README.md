@@ -1,86 +1,67 @@
-# Eigi Car Insurance Comparison — Day 1
+# Eigi Car Insurance Comparison (Simulated)
 
-A local-first foundation for the Team 3 car insurance comparison assignment.
+Team 3 FDE intern assignment: enter car details once, compare quotes from three
+fictional providers, and spot when a cheaper premium means less cover.
+**Every quote is labelled "Simulated". Local demo only — no real providers,
+customer data, or payments.** All money is ₹ (INR) throughout, including
+Premium History.
 
-## Day 1 scope
+Starting scenario: new Maruti Suzuki Swift VXi, petrol, Pune, comprehensive,
+no add-ons → Aegis ₹13,650 (recommended, IDV ₹6,50,000) · Bharat Shield
+₹9,116 (cheapest, but IDV ₹5,52,500 and ₹5,000 deductible) · Crest Mutual
+₹15,925 (₹0 deductible). Bharat is ₹4,534 cheaper but covers ₹97,500 less.
 
-- Vehicle details form: model, year, fuel type, city, cover type, and add-ons.
-- Required-field validation with accessible inline feedback.
-- Shared provider-neutral quote contract in `src/types/quote.ts`.
-- Interactive Suzuki Swift 3D preview in the right-side panel.
-- No provider quote API, comparison results, or timeout simulation (those belong to later days).
+## Architecture
 
-## Run locally
+```
+Browser (React + Vite + TypeScript)
+  Landing (coverage-score gauge) → Entry (form + 3D car catalog) → Compare
+  src/lib/vehicleSchema.ts   Zod validation — quotes never generate on invalid input
+  src/lib/quoteService.ts    asks all 3 providers in parallel, retry, failure modes
+  src/providers/mockProviders.ts  adapters: each raw format → common Quote type
+        │  HTTP (falls back to local mocks only if backend is down, e.g. hosted demo)
+        ▼
+Backend API (separate local server, zero dependencies)
+  server/providers.mjs       POST /api/providers/{aegis|bharat|crest}/quotes
+                             GET  /api/health
+                             ?fail=bharat | ?fail=all  → deterministic 504 timeout
+                             422 on invalid vehicle details
+  Each provider replies in a deliberately different raw format
+  (neat fields / short codes / nested) — see samples/.
+```
 
-This project uses Vite, React 18, TypeScript, React Three Fiber, Three.js, and CSS.
+Coverage Score: comprehensive base 74, +4 per available add-on (max 98).
+Unavailable add-ons never raise it — own-damage add-ons don't count on
+third-party-only cover (score stays 38).
+
+Error handling: one provider failing keeps the other quotes visible with a
+Retry button; all three failing shows a proper error with "Retry all".
+
+## Setup
 
 ```bash
 npm install
-npm run dev
+npm run server   # terminal 1 — backend API on http://localhost:8787
+npm run dev      # terminal 2 — frontend (Vite prints the URL)
 ```
 
-Open the local URL printed by Vite.
+## Tests
 
-## Add the Suzuki Swift 3D asset
-
-The viewer loads this local file:
-
-```
-public/models/suzuki_swift.glb
+```bash
+npm test
 ```
 
-Download the optimized `suzuki_swift_optimized.glb` file from this chat, then run this from the project root in Windows PowerShell:
+Vitest, 9 tests, all passing: input validation (empty/invalid rejected),
+coverage score (unavailable add-ons don't count), premium calculations
+(blueprint prices + price moves with inputs), provider timeout + retry,
+all-provider failure, and the backend API (health, quote, 422, 504).
 
-```powershell
-New-Item -ItemType Directory -Force public\\models | Out-Null
-Copy-Item "$HOME\\Downloads\\suzuki_swift_optimized.glb" "public\\models\\suzuki_swift.glb"
-```
+## Sample responses & demo
 
-The viewer checks for the file at startup. If it is not present, the procedural hatchback remains as a fallback so the Day 1 form continues to work.
+- `samples/` — raw provider replies captured from the backend API.
+- `DEMO.md` — timed 5-minute demo script.
 
-The optimized model is reduced from the original Sketchfab download for a compact preview while preserving the original part/material structure and embedded texture. The viewer fits the model to the panel automatically.
-
-## 3D viewer controls
-
-- Drag horizontally to rotate the vehicle.
-- Drag vertically to adjust the viewing angle.
-- Scroll to zoom.
-- Focus the viewer and use the arrow keys.
-- Select **Reset view** to restore the initial camera.
-- The original fade-and-rise entrance transition is retained.
-
-## 3D model attribution
-
-**Suzuki Swift** by **Casacade Models**  
-Source: https://sketchfab.com/3d-models/suzuki-swift-218c3c0c6afd4d0eb343bd50d8868fd0  
-License: [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-
-The model represents a 2022 Suzuki Swift reference vehicle and may differ from the exact Swift VXi trim entered in the form. The model's creator, source, and license are also retained in the optimized GLB metadata.
-
-## Default demo inputs
-
-- Maruti Suzuki Swift VXi
-- Current-year default (editable)
-- Petrol
-- Pune
-- Comprehensive cover
-- No add-ons
-
-## Quote contract
-
-The common `Quote` type is the canonical shape that mock provider adapters can map into on Day 2. All provider quotes in this training demo must be labelled **Simulated**.
-
-## Branch: `feature/3d-swift-hero` — coverage landing redesign
-
-Warm cream/peach landing in the "coverage score" style: side cards, a live
-gauge that reacts to the form (comprehensive cover and add-ons raise the
-score), and a dark quote-journey strip. Beneath it, the actual entry section
-with the vehicle form and the interactive 3D Swift.
-
-The optimized model is committed at `public/models/suzuki_swift.glb`
-(~1.7 MB, simplified + meshopt-compressed from the 15.6 MB source), so no
-manual copy step is needed. Model credit: Suzuki Swift by Casacade Models,
-CC BY 4.0 (see `public/models/README.md`).
+## 3D model credits
 
 ### Selectable 3D cars
 
